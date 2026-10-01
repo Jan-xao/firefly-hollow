@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172e29">
+  <title>萤溪小筑 · 像素田园养成</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="js/farm.js"></script>
+  <script defer src="js/art.js"></script>
+  <script defer src="js/scene.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+<main id="game" aria-label="萤溪小筑农场">
+  <div id="map-viewport">
+    <div id="stage">
+      <canvas id="landscape" width="768" height="512" aria-hidden="true"></canvas>
+      <div id="spots" role="group" aria-label="农场里的菜地、住处和伙伴"></div>
+    </div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="loading" id="loading" role="status"><span data-icon="lantern"></span><span>正在点亮小屋…</span></div>
+
