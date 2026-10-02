@@ -11,3 +11,15 @@
   --bottom: max(24px, env(safe-area-inset-bottom));
   color: var(--paper);
   background: #1a302b;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; font: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid #ffe2a0; outline-offset: 3px; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+[data-icon] { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; }
+[data-icon] canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+#game { width: 100%; height: 100%; height: 100dvh; position: relative; isolation: isolate; overflow: hidden; user-select: none; }
