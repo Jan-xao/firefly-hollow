@@ -1,0 +1,13 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --paper: #f3ecd9;
+  --muted: #b4c0ab;
+  --gold: #dfc484;
+  --line: rgba(210, 202, 157, .26);
+  --display: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --edge: clamp(18px, 2.5vw, 44px);
+  --bottom: max(24px, env(safe-area-inset-bottom));
+  color: var(--paper);
+  background: #1a302b;
