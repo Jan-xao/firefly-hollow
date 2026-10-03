@@ -37,3 +37,16 @@ button:disabled { cursor: default; }
 .has-badge .ripe-hit { display:block; left:27px; top:-18px; width:20px; height:18px; border-radius:50%; }
 .plot-spot[data-op="plant"] { cursor: var(--cursor-plant, pointer); }
 .plot-spot[data-op="water"] { cursor: var(--cursor-water, pointer); }
+.plot-spot[data-op="harvest"] { cursor: var(--cursor-harvest, pointer); }
+.plot-spot[data-op="dew"] { cursor: var(--cursor-dew, pointer); }
+.plot-spot[data-op="care"] { cursor: var(--cursor-care, pointer); }
+.cottage-spot { clip-path:polygon(0 52%,22% 18%,74% 0,96% 47%,99% 76%,56% 99%,32% 99%,21% 83%,11% 77%); }
+.fox-spot { border-radius:45%; }
+.shop-spot { border-radius:10px; cursor: var(--cursor-shop, pointer); }
+.mail-spot { border-radius:8px; cursor: var(--cursor-mail, pointer); }
+.world-spot:focus-visible { outline:none; }
+.fox-spot:focus-visible,.cottage-spot:focus-visible,.shop-spot:focus-visible,.mail-spot:focus-visible { background:rgba(239,213,139,.11); }
+.vignette { pointer-events:none; background:linear-gradient(180deg,rgba(9,25,24,.70),rgba(9,25,24,.16) 12%,transparent 25%,transparent 68%,rgba(9,24,23,.16) 82%,rgba(9,24,23,.66)),radial-gradient(ellipse at 51% 46%,transparent 39%,rgba(11,27,25,.24) 100%); }
+.loading { position:absolute; inset:0; display:flex; flex-direction:column; gap:12px; align-items:center; justify-content:center; background:#20392e; font-size:14px; letter-spacing:.1em; z-index:4; }
+.loading [data-icon] { width:56px; height:56px; }
+.ready .loading { display:none; }
