@@ -8,6 +8,66 @@
     U:"#385a69", T:"#547e88", M:"#7faaa7", E:"#afcebf", C:"#d7e4ce",
     P:"#8e6d92", Q:"#b79bb4", Z:"#e3cdd4", X:"#965357", e:"#ed9778", h:"#cd7669"
   };
+  const patterns = {
+    lantern: [
+      ".......DDDDD.......","......DBAAABD......","......DA...AD......","......DB...BD......",
+      ".....DDDDDDDDD.....",".....DBNAAANBD.....","...DDBBBAAABBBBD...","..DBNNAAAAAANNBBD..",
+      "...DDDBBBBBDDDDD...","....DBYYYYYYABD....","....DNYYIIYYAND....","....DAYIIIYYAND....",
+      "....DAYIIIIYAND....","....DNYIIIYYOND....","....DNYYIYYYOND....","....DBYYYYAAOND....",
+      "....DBOAAAOOBBD....","...DDBBBBBBBBBDD...","...DBNNAAAAANNBD...","....DDDBBBBDDDD....",
+      ".......DBBD........"
+    ],
+    hand: [
+      ".........DD........","........DSSDD......",".....DD.DIWDWDD....","....DWSDDIWDWWSD...",
+      "...DWIWDWIWDWIWD...","...DSIWDWIWDWIWD...","...DSIWWWIWWWIWD...",
+      ".DDDSWWWWWWWWISD...",".DWWDWWWWWWWWISD...",".DSWWWWWWWWWISD....",
+      "..DSWWWWWWWWISD....","...DSWWWWWWISD.....","....DDSSSSSSD......",".....DVMMMTVD......",
+      ".....DVMETTVD......",".....DDDDDDDD......"
+    ],
+    seedbag: [
+      ".....DBD...DBD.....","....DRAABDBAAD.....",".....DRRAAAAD......","......DBBBBD.......",
+      ".....DAAYYAAD......","....DBBBBBBBBD.....","...DBNNRROORRBD....","...DNRRROOOAAND....",
+      "..DBRROOOJJOORND..","..DNRROOJGJOORND...","..DNRROOJGGOORND...",
+      "..DNRRLHGGJOORND...","..DBRRRGGGOOORND...","..DBRRROGROOORBD...","...DBRRRRROORBD....",
+      "....DBBNNNNNBD.....",".....DDDDDDDD......"
+    ],
+    can: [
+      "...........KKKKK....","..........KTMEMTK...","..........KMK..KTK..","......KKKKKTK..KTK..",
+      ".KKK.KTMMEETTKTMTK..","KMEUKKUMMMTTTKTUK...","KMMUKKTEEMMTTUKK....",".KUTUKTEEMMTTUK.....",
+      "..KTMKTMEMMTTUK.....","...KTKTEEMMTTUK.....","....KTTMMMMTTUK.....",".....KUMMMTTUUK.....",
+      "......KTTTTUUK......",".......KKKKKK......."
+    ],
+    basket: [
+      "......DDDDDDD......",".....DBNAAANBD.....",".....DAB...BAD.....","....DAB..L..BAD....",
+      "....DB.LGL.GDBD....","....DDGGLLOOGDD....","...DDORLJROARHDD...","..DOAARROOOARRAAD..",
+      ".DBNNAAAAAAAYYANNBD.",".DDBBBBBBBBBBBBBBDD.","..DBAANRAANRAAANBD..",
+      "..DBNRANNRANNRANBD..","...DBAANRAANRAABD...","...DBNRANNRANRNBD...","....DBNNNNNNNNBD....",
+      ".....DDDDDDDDDD....."
+    ],
+    pack: [
+      ".......DDDDD.......","......DBAAABD......","......DBD.DBD......","....DDDBBBBBBDD....",
+      "...DBNROOOOORRBD...","...DRROAAAOOORND...","..DBRRAAAAAOORRBD..","..DBRRAAAAOORRNBD..",
+      "..DBBBRRRRRBBBBBD..",".DBNRNBBBBBBNRRNBD.",".DBNRNORNNNORRNNBD.",
+      ".DBNRNAYNNNAYRNNBD.",".DBNRNABNNNABRNNBD.",".DBNNNRRROORRNNNBD.",
+      "..DBBBNRROORRNBBD..","...DBBNNNNNNNNBBD...",".....DDDDDDDDDD....."
+    ],
+    shop: [
+      "....DDDDDDDDDD....","...DRRWWAAWWRRD...","..DhhWWYAAYWWhhD..",".DhhhWWAAYYWWhhhD.",
+      ".DhhDWWDAADWWDhhD.","..DBN........NBD..","..DB..GL..YY..BD..","..DB.ORO.AYYA.BD..",
+      "..DDDDDDDDDDDDDD..","..DBNNNNNNNNNNBD..","..DBNRROOOORRNBD..","..DBBNNNNNNNNBBD..",
+      "..DBB........BBD..","..DDD........DDD.."
+    ],
+    book: [
+      ".....DDDDDDDDDDD..","....DNYYYYYYYYYBD.","...DNIIIIIYYYYYBD.","..DBBBBBBBBBBBBD..",
+      "..DBGLHLLLLLLGBD..","..DBGLJGLLLLLGBD..","..DBGLJGLLJHLGBD..","..DBGLJGLJHJLGBD..",
+      "..DBGLJGJHLLLGBD..","..DBGLJGHLLLLGBD..","..DBGLJGLLLLLGBD..","..DBGGGGGGGGGGBD..",
+      "..DBBBBBBBBBBBBD..","..DBSWWWSSSSSSBD..","...DBBBBBBBBBBBD..",".....DXXD........."
+    ],
+    coin: [
+      ".....BBBBB.....","...BBAAYAABB...","..BAYYYYYAANB..",".BAYAAAAAYAANB.",
+      ".BAYAYYJAYAANB.","BAYAAYJJAYAANNB","BAYAJGJAAYAANNB","BAYAGJJYAYAANNB",
+      "BAYAAGJAAYAANNB",".BAYAAAAAYAANB.",".BAYYYYYYAAANB.","..BAAAAAAANNB..","...BBNNNNNBB...",".....BBBBB....."
+    ],
   const sprites = new Map();
   const cursors = new Map();
   function sprite(rows) {
