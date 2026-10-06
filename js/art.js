@@ -1,0 +1,62 @@
+(() => {
+  "use strict";
+
+  const colors = {
+    K:"#242f31", D:"#483c34", B:"#70503a", N:"#966643", R:"#b67244", O:"#df9250",
+    A:"#edb65f", Y:"#ffdb85", I:"#fff1c3", W:"#f4e6cb", S:"#cab696", F:"#af9377",
+    V:"#384d46", G:"#526e4b", L:"#79965b", H:"#a4b76b", J:"#cbd284",
+    U:"#385a69", T:"#547e88", M:"#7faaa7", E:"#afcebf", C:"#d7e4ce",
+    P:"#8e6d92", Q:"#b79bb4", Z:"#e3cdd4", X:"#965357", e:"#ed9778", h:"#cd7669"
+  };
+  const sprites = new Map();
+  const cursors = new Map();
+  function sprite(rows) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(...rows.map(row => row.length)); canvas.height = rows.length;
+    const g = canvas.getContext("2d");
+    rows.forEach((row, y) => Array.from(row).forEach((c, x) => {
+      if (colors[c]) { g.fillStyle = colors[c]; g.fillRect(x, y, 1, 1); }
+    }));
+    return canvas;
+  }
+  for (const [name, rows] of Object.entries(patterns)) sprites.set(name, sprite(rows));
+
+  function poly(g, points, color) {
+    g.fillStyle = color; g.beginPath();
+    points.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.closePath(); g.fill();
+  }
+  function rect(g, x,y,w,h,color) { g.fillStyle=color; g.fillRect(x,y,w,h); }
+  function get(name) {
+    if(!sprites.has(name)) sprites.set(name,glyph(name));
+    return sprites.get(name);
+  }
+  function icons(root = document) {
+    root.querySelectorAll("[data-icon]").forEach(node => {
+      const name=node.dataset.icon;
+      if (node.dataset.drawn===name) return;
+      const src=get(name), c=document.createElement("canvas");
+      c.width=c.height=26; c.setAttribute("aria-hidden","true");
+      const g=c.getContext("2d");
+      g.drawImage(src,Math.round((26-src.width)/2),Math.round((26-src.height)/2));
+      node.replaceChildren(c); node.dataset.drawn=name;
+    });
+  }
+  function cursor(name, hx = 26, hy = 26, scale = 2) {
+    const key = `${name}:${hx},${hy}:${scale}`;
+    if (cursors.has(key)) return cursors.get(key);
+    const src = get(name), c = document.createElement("canvas");
+    c.width = c.height = 52;
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    g.shadowColor = "rgba(10, 22, 18, 0.75)";
+    g.shadowBlur = 3;
+    g.shadowOffsetY = 2;
+    const w = src.width * scale, h = src.height * scale;
+    g.drawImage(src, Math.round((52 - w) / 2), Math.round((52 - h) / 2), w, h);
+    const value = `url("${c.toDataURL("image/png")}") ${hx} ${hy}, pointer`;
+    cursors.set(key, value);
+    return value;
+  }
+  window.Pixel = {get, icons, sprite, poly, rect, cursor};
+})();
