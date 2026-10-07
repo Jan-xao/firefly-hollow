@@ -59,6 +59,60 @@
     try { return localStorage.getItem(KEY); }
     catch { return null; }
   }
+  function read(now = Date.now(), snapshotText = snapshot()) {
+    const base = start(now);
+    try {
+      const raw = JSON.parse(snapshotText);
+      if (!raw || (raw.version !== 1 && raw.version !== 2) || !Array.isArray(raw.plots) || raw.plots.length !== 6) return base;
+      for (const key of ["coins", "xp", "affection", "chapters"]) base[key] = whole(raw[key], base[key]);
+      base.chapters = Math.min(base.chapters, QUESTS.length);
+      base.affection = Math.min(100, base.affection);
+      for (const key of ["minute", "lastPet", "lastFoxInteract", "at", "weatherAge"]) {
+        if (Number.isFinite(raw[key]) && raw[key] >= 0) base[key] = raw[key];
+      }
+      for (const key of ["clockRuns", "weatherRuns", "lightsOn", "soundTouched"]) {
+        if (typeof raw[key] === "boolean") base[key] = raw[key];
+      }
+      if (base.soundTouched && typeof raw.sound === "boolean") base.sound = raw.sound;
+      base.clockMode = ["auto", "realtime", "manual"].includes(raw.clockMode) ? raw.clockMode : (base.clockRuns ? "auto" : "manual");
+      base.clockRuns = base.clockMode === "auto";
+      if (raw.mail && typeof raw.mail === "object") {
+        const u = Array.isArray(raw.mail.unlocked) ? raw.mail.unlocked.filter(id => LETTER_IDS.includes(id)) : ["welcome"];
+        const r = Array.isArray(raw.mail.read) ? raw.mail.read.filter(id => LETTER_IDS.includes(id)) : [];
+        base.mail = { unlocked: u.includes("welcome") ? u : ["welcome", ...u], read: r };
+      }
+      base.weatherAge %= WEATHER_MS;
+      base.weather = WEATHER[indexOf(WEATHER, raw.weather)].id;
+      if (raw.weatherParams && typeof raw.weatherParams === "object") {
+        for (const [wid, defs] of Object.entries(WEATHER_PARAMS)) {
+          const src = raw.weatherParams[wid];
+          if (!src || typeof src !== "object") continue;
+          const clean = {};
+          for (const def of defs) {
+            const num = Number(src[def.key]);
+            if (Number.isFinite(num)) clean[def.key] = clamp(Math.round(num), def.min, def.max);
+          }
+          if (Object.keys(clean).length) base.weatherParams[wid] = clean;
+        }
+      }
+      if (IDS.includes(raw.chosen)) base.chosen = raw.chosen;
+      for (const type of ["seeds", "goods", "collected", "rareGoods", "rareCollected"]) {
+        for (const id of IDS) base[type][id] = whole(raw[type]?.[id], base[type][id]);
+      }
+      if (raw.decor && typeof raw.decor === "object") {
+        for (const id of DECOR_IDS) base.decor[id] = raw.decor[id] === true;
+      }
+      for (const key of Object.keys(base.stats)) base.stats[key] = whole(raw.stats?.[key]);
+      base.plots = raw.plots.map(p => p && IDS.includes(p.crop) ? {
+        crop: p.crop, growth: clamp(Number(p.growth) || 0, 0, 1), wet: p.wet === true, tended: p.tended === true, dewed: p.dewed === true
+      } : null);
+
+      // v2 fields (with safe defaults when migrating from v1)
+      if (raw.profile && typeof raw.profile === "object") {
+        if (typeof raw.profile.name === "string" && raw.profile.name.trim()) base.profile.name = raw.profile.name.trim().slice(0, 16);
+        if (typeof raw.profile.bedtime === "string" && /^\d{2}:\d{2}$/.test(raw.profile.bedtime)) base.profile.bedtime = raw.profile.bedtime;
+        base.profile.restTickets = clamp(whole(raw.profile.restTickets, 1), 0, MAX_TICKETS);
+        for (const d of DIM_IDS) base.profile.dims[d] = whole(raw.profile.dims?.[d], 0);
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
