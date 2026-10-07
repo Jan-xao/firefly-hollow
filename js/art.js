@@ -68,6 +68,31 @@
       ".BAYAYYJAYAANB.","BAYAAYJJAYAANNB","BAYAJGJAAYAANNB","BAYAGJJYAYAANNB",
       "BAYAAGJAAYAANNB",".BAYAAAAAYAANB.",".BAYYYYYYAAANB.","..BAAAAAAANNB..","...BBNNNNNBB...",".....BBBBB....."
     ],
+    carrot: [
+      "...........VG..V..","...........VLGVLV.",".........VGVJVLHV.","..........VLHGLV..",
+      ".......DDDNVGGVVV.","......DROAONLLGV..",".....DROAAYORVV...","....DROBRRAOND....",
+      "....DOAAOOORND....","...DROOOOORND.....","...DOOBRRRND......","..DROAAORND.......",
+      "..DOOOORND........",".DROOORND.........",".DOOBBND..........","DROOORD...........",
+      "DRRND.............","DBD..............."
+    ],
+    bell: [
+      "......VGGGV.........","....VGLHHHLGV.......","...VGHJGGGHLGV......","...VLGV...VLGLGV....",
+      "..VLGV....VGGGGV....","..VGV....V..VGV.....","..VGV...PKK.KKK.....","..VGV..PZZQKPZQK....",
+      "..VGV..PZIQQPZQQK...","..VGV.PZIIQQPZIQK...","..VGV.KQPQPPKZIQPK..","..VGV..K..K.KPKK....",
+      "VGVGV...............","VLHGV..VGV..........",".VHLGVGLV...........","..VGGGHV............",
+      "...VGV..............","...VGV.............."
+    ],
+    berry: [
+      "........VGV.......",".......VGHGV......","...VVV.VGLGV......","..VGHHLGVLGVV.....",
+      "...VLLLGGGLHHV....","....VVVGVVGHGV....","......VGV.VV......","....VVGGGV........",
+      "...VGHVGLLV.......","..DBGGBVVLV.......",".DhhehDBBGB.......",".DeYYhhDhheD......",
+      ".DheehXDheeXD.....","..DhhXDDhYeXD.....","...DXXD.DhhXD.....","....DD...DXD......","..........D......."
+    ],
+    sprout: [
+      "...........VVV....","..........VJHGV...",".........VJHHLV...","..VVVV..VHLLGV....",
+      ".VHHHLGVLHGGV.....",".VLJHHLGLGVV......","..VGLLGGGV........","...VVGGGV.........",
+      "......VGV.........","......VGV.........","......VGV.........",".....DBBBD........"
+    ],
   const sprites = new Map();
   const cursors = new Map();
   function sprite(rows) {
