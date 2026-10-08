@@ -113,6 +113,59 @@
         if (typeof raw.profile.bedtime === "string" && /^\d{2}:\d{2}$/.test(raw.profile.bedtime)) base.profile.bedtime = raw.profile.bedtime;
         base.profile.restTickets = clamp(whole(raw.profile.restTickets, 1), 0, MAX_TICKETS);
         for (const d of DIM_IDS) base.profile.dims[d] = whole(raw.profile.dims?.[d], 0);
+      }
+      if (Array.isArray(raw.habits) && raw.habits.length) {
+        base.habits = raw.habits.slice(0, 24).map(makeHabit);
+      }
+      if (raw.daily && typeof raw.daily === "object" && typeof raw.daily.date === "string") {
+        base.daily = freshDaily(raw.daily.date);
+        if (raw.daily.counts && typeof raw.daily.counts === "object") {
+          for (const [k, v] of Object.entries(raw.daily.counts)) base.daily.counts[k] = whole(v, 0);
+        }
+        base.daily.focusMinutes = whole(raw.daily.focusMinutes, 0);
+        base.daily.xpEarned = whole(raw.daily.xpEarned, 0);
+        base.daily.microHalf = raw.daily.microHalf === true;
+        base.daily.sleepChecked = raw.daily.sleepChecked === true;
+        base.daily.mood = MOOD_IDS.includes(raw.daily.mood) ? raw.daily.mood : null;
+        base.daily.note = typeof raw.daily.note === "string" ? raw.daily.note.slice(0, 80) : "";
+      }
+      if (Number.isFinite(raw.dew)) base.dew = clamp(whole(raw.dew, 2), 0, MAX_DEW);
+      if (raw.focus && typeof raw.focus === "object") {
+        base.focus = {
+          active: raw.focus.active === true,
+          startedAt: Number.isFinite(raw.focus.startedAt) ? raw.focus.startedAt : 0,
+          durationSec: clamp(whole(raw.focus.durationSec, 1500), 60, 7200),
+          habitId: typeof raw.focus.habitId === "string" ? raw.focus.habitId : null,
+          label: typeof raw.focus.label === "string" && raw.focus.label.trim() ? raw.focus.label.trim().slice(0, 20) : "静心专注"
+        };
+      }
+      if (typeof raw.foxEvent === "string" && FOX_LINES.event[raw.foxEvent]) base.foxEvent = raw.foxEvent;
+      if (raw.history && typeof raw.history === "object") {
+        const keys = Object.keys(raw.history).sort().slice(-28);
+        for (const k of keys) {
+          const item = raw.history[k];
+          if (item && typeof item === "object") {
+            base.history[k] = {
+              done: whole(item.done, 0),
+              focusMin: whole(item.focusMin, 0),
+              mood: MOOD_IDS.includes(item.mood) ? item.mood : null,
+              note: typeof item.note === "string" ? item.note.slice(0, 80) : ""
+            };
+          }
+        }
+      }
+      base.version = 2;
+      rollover(base, now);
+      advance(base, now);
+      checkMail(base);
+    } catch { /* Storage can be unavailable in a private browsing session. */ }
+    return base;
+  }
+  function save(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); return true; }
+    catch { return false; }
+  }
+
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
