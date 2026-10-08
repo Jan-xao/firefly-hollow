@@ -167,6 +167,58 @@
   }
 
 
+  // Soil stays damp for the life of the crop. A dry crop grows at 40% speed.
+  function grow(s, ms, rainStartsIn = Infinity) {
+    const phase = calendar(s).phase.id;
+    const speedMul = (s.decor?.lantern && (phase === "dusk" || phase === "night")) ? 1.2 : 1;
+    for (const p of s.plots) {
+      if (!p) continue;
+      if (s.decor?.windmill) p.wet = true;
+      if (p.growth >= 1) continue;
+      const dryMs = p.wet ? 0 : Math.min(ms, rainStartsIn);
+      p.growth = Math.min(1, p.growth + ((ms - dryMs * 0.6) * speedMul) / (1000 * CROPS[p.crop].seconds));
+      if (rainStartsIn <= ms) p.wet = true;
+    }
+  }
+  function advanceGarden(s, ms) {
+    const wi = indexOf(WEATHER, s.weather);
+    let rainIn = isWetWeather(s.weather) ? 0 : Infinity;
+    if (s.weatherRuns) {
+      if (!isWetWeather(s.weather)) {
+        const nextWet = WEATHER.findIndex((w, idx) => idx > wi && w.wet);
+        const steps = nextWet >= 0 ? nextWet - wi : WEATHER.length - wi + WEATHER.findIndex(w => w.wet);
+        rainIn = steps * WEATHER_MS - s.weatherAge;
+      }
+      const age = s.weatherAge + ms;
+      s.weather = WEATHER[(wi + Math.floor(age / WEATHER_MS)) % WEATHER.length].id;
+      s.weatherAge = age % WEATHER_MS;
+    }
+    grow(s, ms, rainIn);
+  }
+  function advance(s, now = Date.now()) {
+    rollover(s, now);
+    const ms = Math.max(0, now - s.at);
+    s.at = now;
+    if (s.clockMode === "realtime") {
+      const d = new Date(now);
+      const day = Math.floor(s.minute / DAY);
+      s.minute = day * DAY + d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    } else if (s.clockMode === "auto" || (s.clockMode == null && s.clockRuns)) {
+      s.minute += ms / MINUTE_MS;
+    }
+    advanceGarden(s, ms);
+  }
+  function calendar(s) {
+    const day = Math.floor(s.minute / DAY);
+    const minute = Math.floor(s.minute % DAY);
+    const phase = minute < 300 || minute >= 1230 ? 3 : minute < 480 ? 0 : minute < 1020 ? 1 : 2;
+    return {
+      day: day + 1, season: SEASONS[Math.floor(day / 28) % 4],
+      time: [Math.floor(minute / 60), minute % 60].map(n => String(n).padStart(2, "0")).join(":"),
+      phase: PHASES[phase]
+    };
+  }
+
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
     MAX_DEW, DAILY_XP_CAP, MAX_TICKETS, MAX_HABITS,
