@@ -218,6 +218,55 @@
       phase: PHASES[phase]
     };
   }
+  }
+  const fail = text => ({ ok: false, text });
+  function plant(s, n, crop) {
+    if (!Number.isInteger(n) || n < 0 || n >= s.plots.length || !IDS.includes(crop)) return fail("请选择一块空菜地。");
+    if (s.plots[n]) return fail("这块菜地已经种下了作物。");
+    if (!s.seeds[crop]) return fail("这种种子用完了，可以在行囊里补给。");
+    s.seeds[crop]--;
+    s.chosen = crop;
+    s.plots[n] = { crop, growth: 0, wet: isWetWeather(s.weather) || Boolean(s.decor?.windmill), tended: false, dewed: false };
+    s.stats.planted++;
+    return { ok: true, text: "种下了" + CROPS[crop].name, icon: "sprout" };
+  }
+  function water(s, n) {
+    const p = s.plots[n];
+    if (!p) return fail("这里还是空地，先播下一粒种子吧。");
+    if (p.growth >= 1) return fail("作物已经成熟，可以收获了。");
+    if (p.tended) return fail("土壤很湿润，让它再长一会儿。");
+    p.tended = p.wet = true;
+    p.growth = Math.min(1, p.growth + 0.25);
+    s.stats.watered++;
+    return { ok: true, text: "浇好水了，生长进度 +25%", icon: "can" };
+  }
+  function harvest(s, n) {
+    const p = s.plots[n];
+    if (!p) return fail("这里还没有种下作物。");
+    const cropId = p.crop, c = CROPS[cropId];
+    if (p.growth < 1) return fail(c.name + "还在生长，约 " + remaining(p) + " 秒成熟。");
+    const isRare = Math.random() < rareChance(s, p);
+    if (isRare) {
+      s.rareGoods[cropId]++;
+      s.rareCollected[cropId]++;
+    } else {
+      s.goods[cropId]++;
+    }
+    s.collected[cropId]++; s.stats.harvested++;
+    const xpGain = isRare ? Math.round(c.xp * 1.5) : c.xp;
+    s.xp += xpGain;
+    const bonusCoins = s.decor?.jar ? 2 : 0;
+    if (bonusCoins) s.coins += bonusCoins;
+    s.plots[n] = null;
+    const label = isRare ? "✨ 稀有·" + c.rareName : c.name;
+    return {
+      ok: true,
+      text: label + " +1，已放入行囊" + (bonusCoins ? "（萤火瓶 +" + bonusCoins + " 叶币）" : ""),
+      icon: c.icon, xp: xpGain, rare: isRare, crop: cropId, bonusCoins
+    };
+  }
+  function remaining(p) {
+    return Math.ceil((1 - p.growth) * CROPS[p.crop].seconds / (p.wet ? 1 : 0.4));
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
