@@ -42,6 +42,99 @@
     [[453,137],[469,137],[468,149],[457,152]]
   ];
   const lights = [[208,177,25],[344,105,16],[366,167,27],[309,190,13],[331,169,19],[461,143,30]];
+  function landscape(image, phase, lit = true) {
+    const c=buffer(W,H), g=c.getContext("2d");
+    g.imageSmoothingEnabled=true;g.imageSmoothingQuality="medium";g.drawImage(image,0,0,W,H);
+    const tones = {
+      dawn:["#e5c9b4","rgba(175,121,128,.075)",0.65],
+      day:["#f6f2dc","rgba(142,164,123,.018)",0.25],
+      dusk:["#92a6ac","rgba(19,47,55,.23)",1],
+      night:["#667f98","rgba(15,31,56,.43)",1.45]
+    };
+    const [tint,wash,light]=tones[phase];
+    g.globalCompositeOperation="multiply";rect(g,0,0,W,H,tint);
+    g.globalCompositeOperation="source-over";rect(g,0,0,W,H,wash);
+    if (lit) {
+      g.save();
+      g.beginPath();
+      for(const shape of windowShapes) {
+        shape.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();
+      }
+      g.clip(); g.globalAlpha=Math.min(1,0.76+light*0.16);g.drawImage(image,0,0,W,H);g.restore();
+      g.globalCompositeOperation="screen";
+      for(const [x,y,r] of lights) glow(g,x,y,r,"rgba(255,170,58,"+(0.22*light)+")");
+      g.save();g.translate(318,239);g.scale(1,0.49);
+      glow(g,0,0,43,"rgba(255,170,60,"+(0.29*light)+")");g.restore();
+      g.save();g.translate(461,198);g.scale(1,0.57);
+      glow(g,0,0,37,"rgba(254,206,88,"+(0.17*light)+")");g.restore();
+    } else {
+      for(const shape of windowShapes) poly(g,shape,"rgba(14,29,38,.78)");
+      rect(g,0,0,W,H,"rgba(7,17,26,.42)");
+    }
+    return c;
+  }
+  const plantSprites={
+    shoot:Pixel.sprite([".....G..","....GLG.","GL..GHG.","GHL.GG..",".GLGG...","..GGG...","...G...."]),
+    young:Pixel.sprite([".......G....","......GHG...","..GG..GJL.G.","..GHG.GLGLHG","...GLGGLGHL.","GGG.GGLGLG..","GLHL.GGGL...","..GLGGGG....","....GGG.....",".....GG....."]),
+    carrot:Pixel.sprite([
+      ".......V.G........","....G.GH.GG..G....","...GH.GH.GL.GHG...","...GHLGHGJLGLHG...",
+      ".GG.GLGLGJGLGL..G.","..LHGLLLGHGLG.GHG.","...GLGGHGLGLGLHG..","....GGGLGHGLGLG...",
+      "......GGGGLGGG....","......DROAOR......",".....DROYAAON.....",".....DOOOORON.....",
+      "......DRBRRND.....",".......DRRND......","........DN........"
+    ]),
+    berry:Pixel.sprite([
+      ".......VGGV.......","...VV.VGHLGV......","..VHHGVGLGG..VV...","..VLLLGGLGVVGHGV..",
+      "...VGGGLGGHHLGV...","....DGGLGGLGGV....","...DeeDGGGDGGV....","...DhXDGGDeDGGV...",
+      "..VGDDGGGDehDGHLV.",".VHHGGDeD.DDGLLGV.",".VLLLDeehDGGGGV...","..VGGDhhXDGV......",
+      "....V.DDDGGV......",".......VGBV.......","........BD........"
+    ]),
+    bell:Pixel.sprite([
+      ".....GGG...GGG....","....GHLGG.GHLGG...","....GGV.GGGV.GG...","...PQQP..G...PQP..",
+      "...QWZQ..G..PZWQP.","..PZWZQP.G..QWWZQ.","..PQPZQP.G.PZWWZQP","...Q..Q..G.PQQPZQP",
+      "....VG...G..Q...Q.","....VHLG.G........",".....VLLGG...VLG..","......VGGG..VLHG..",
+      "........GG.VLHG...","........GGVGGV....","........GGG.......","........VG........"
+    ])
+  };
+  function bed(n,wet) {
+    const c=buffer(84,46),g=c.getContext("2d"),rand=random(612+n*87);
+    g.translate(42,19);
+    const point=(u,v)=>[24*u+12*v,-6*u+10*v];
+    const face=(a,b,h,color)=>poly(g,[a,b,[b[0],b[1]+h],[a[0],a[1]+h]],color);
+    const A=point(-1,-1), B=point(1,-1), C=point(1,1), D=point(-1,1);
+    poly(g,[[-38,-1],[13,-15],[39,7],[-11,22]],"rgba(23,34,27,.45)");
+    face(A,D,4,"#584736");face(D,C,4,"#4a3d33");
+    poly(g,[A,B,C,D],wet?"#68533d":"#816446");
+    poly(g,[point(-.94,-.88),point(.94,-.88),point(.94,.88),point(-.94,.88)],wet?"#473b32":"#644b36");
+    for(let j=0;j<4;j++){
+      const v=-.64+j*.42;
+      const [x1,y1]=point(-.89,v),[x2,y2]=point(.89,v);
+      line(g,x1,y1,x2,y2,wet?"#342f2b":"#4c3a2f");
+      line(g,x1,y1-1,x2,y2-1,wet?"#68503e":"#936e4a");
+    }
+    const soil=wet?["#473e32","#785e45","#514536","#322f2b","#8b7656"]:["#a27f58","#5d4936","#76573d","#8b6c48","#b08c63"];
+    for(let k=0;k<168;k++){const [x,y]=point((rand()-.5)*1.83,(rand()-.5)*1.68);rect(g,Math.round(x),Math.round(y),rand()>.75?2:1,1,soil[Math.floor(rand()*soil.length)]);}
+    for(const [a,b,col] of [[A,B,"#a48b61"],[B,C,"#7d694e"],[C,D,"#9a8159"],[D,A,"#786747"]])line(g,...a,...b,col);
+    for(let k=0;k<14;k++){const [x,y]=point(rand()*2-1,1);rect(g,Math.round(x),Math.round(y)+2,2,1,k%3?"#65523f":"#887256");}
+    [A,B,C,D].forEach(([x,y])=>{rect(g,x-1,y-1,3,2,"#9d8764");rect(g,x,y,1,1,"#4e493b");});
+    return c;
+  }
+  function drawPlants(g, p, n, time, wind = 1, windVec = 0) {
+    if (!p) return;
+    const {x,y}=plots[n];
+    const mag=Math.max(0.2,wind), lean=clamp(windVec*0.42,-1.6,1.6);
+    const offsets=[[-14,2],[0,1],[13,-5]];
+    offsets.forEach(([dx,dy],i)=>{
+      const px=x+dx,py=y+dy;
+      if(p.growth<.065){rect(g,px-1,py,4,1,"#342e25");rect(g,px,py-1,2,1,"#c6a16c");return;}
+      const stage=p.growth<.28?"shoot":p.growth<.67?"young":p.crop;
+      const src=plantSprites[stage], h=src.height-(stage===p.crop && p.growth<1?2:0)-(i+n)%2;
+      const sway=Math.round(lean+Math.sin(time*(0.9+mag*1.3)+i+n)*(mag>2?1.4:0.62));
+      rect(g,px-4,py-1,10,2,"rgba(24,36,26,.35)");
+      g.save();g.translate(px+sway,py);
+      if((i+n)%2)g.scale(-1,1);
+      g.drawImage(src,-Math.floor(src.width/2),-h,src.width,h);g.restore();
+    });
+  }
   class ForestScene {
     constructor(state, hooks) {
       this.state=state;this.hooks=hooks;
