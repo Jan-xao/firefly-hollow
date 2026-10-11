@@ -233,6 +233,25 @@
         this.sendFoxTo(wx,wy);
       });
     }
+    drawPlotBed(g,n){
+      const {x,y}=plots[n],p=this.state.plots[n];
+      const wet=p?p.wet:Farm.isWetWeather(this.state.weather);
+      g.drawImage(this.beds[n][wet?1:0],x-42,y-19);
+      if(this.hover===String(n)){
+        const points=[[-36,-4],[12,-16],[36,4],[-12,16]];
+        poly(g,points.map(([a,b])=>[x+a,y+b]),"rgba(245,216,144,.14)");
+        points.forEach(([a,b],i)=>{
+          const [c,d]=points[(i+1)%4],[e,f]=points[(i+3)%4];
+          for(const [u,v] of [[c,d],[e,f]])line(g,x+a,y+b,x+a+(u-a)*.21,y+b+(v-b)*.21,"#f1d791");
+        });
+      }
+      if(!p){
+        rect(g,x-2,y,5,1,"#ac966e");rect(g,x,y-2,1,5,"#ac966e");
+      }
+    }
+    drawPlotCrop(g,n,t,wind,windVec=0){
+      drawPlants(g,this.state.plots[n],n,t,wind,windVec);
+    }
   }
   window.ForestScene=ForestScene;
 })();
