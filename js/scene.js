@@ -323,6 +323,53 @@
         g.restore();
       }
     }
+    frame(ms){
+      requestAnimationFrame(t=>this.frame(t));
+      if(document.hidden || ms-this.lastFrame<1000/26)return;
+      const dt=this.lastFrame?Math.min(.12,(ms-this.lastFrame)/1000):0;
+      this.lastFrame=ms;const t=ms/1000,g=this.g;
+      if(!this.stillFox && this.hover!=="fox")this.foxTime+=dt;
+      const targetMin=((this.state.minute%1440)+1440)%1440;
+      let diff=targetMin-this.displayMin;
+      if(diff>720)diff-=1440;
+      if(diff<-720)diff+=1440;
+      if(Math.abs(diff)<0.25)this.displayMin=targetMin;
+      else this.displayMin=(this.displayMin+diff*Math.min(1,dt*3.8)+1440)%1440;
+      const mix=Farm.lightMix(this.displayMin);
+      const targetLight=this.state.lightsOn===false?0:1;
+      if(Math.abs(targetLight-this.lightLevel)<0.01)this.lightLevel=targetLight;
+      else this.lightLevel+=(targetLight-this.lightLevel)*Math.min(1,dt*4.5);
+
+      if(this.foxAct && t-this.foxAct.start>=this.foxAct.dur)this.foxAct=null;
+      if(this.foxGoto?.arrivedAt && t-this.foxGoto.arrivedAt>=this.foxGoto.stayDur)this.foxGoto=null;
+      if(this.foxVisit && t-this.foxVisit.start>=this.foxVisit.dur)this.foxVisit=null;
+      this.foxMode=this.foxGoto?"goto":this.foxVisit?"visit":this.state.focus.active?"focus":mix.nightness>0.78?"sleep":"patrol";
+      if(this.foxMode==="patrol"){
+        this.fox=foxPosition(this.foxTime);
+        this.foxPos={x:this.fox.x,y:this.fox.y};
+      actors.clearRect(0,0,W,H);
+      for(let n=0;n<plots.length;n++)this.drawPlotBed(actors,n);
+      const objects=plots.map((p,n)=>({y:p.y,n}));
+      objects.push({y:this.fox.y+8,n:-1});
+      objects.push({y:bigWindmillPos.y,n:-2});
+      objects.sort((a,b)=>a.y-b.y);
+      for(const o of objects){
+        if(o.n===-1)this.drawFox(actors,t);
+        else if(o.n===-2)this.drawBigWindmill(actors,t,wind,windVec,effLight,false);
+        else this.drawPlotCrop(actors,o.n,t,wind,windVec);
+      }
+      actors.globalCompositeOperation="source-atop";
+      const TINTS={day:[240,227,178,.035],dawn:[204,157,134,.10],dusk:[26,55,56,.18],night:[20,37,61,.39]};
+      const tf=TINTS[mix.from], tt=TINTS[mix.to];
+      const darkBoost=(1-this.lightLevel)*.22;
+      const rgba=[0,1,2].map(i=>Math.round((tf[i]+(tt[i]-tf[i])*mix.t)*(1-darkBoost*.55))).concat(Math.min(.68,tf[3]+(tt[3]-tf[3])*mix.t+darkBoost).toFixed(3));
+      rect(actors,0,0,W,H,"rgba("+rgba.join(",")+")");
+      actors.globalCompositeOperation="source-over";g.drawImage(this.actorLayer,0,0);
+      this.drawBigWindmill(g,t,wind,windVec,effLight,true);
+      this.drawDecorFront(g,t,effLight);
+      this.environment(t,mix,wind,windVec);this.drawPlotBadges(g,t);this.effects(t);
+      this.hooks.foxMove?.();
+    }
   }
   window.ForestScene=ForestScene;
 })();
