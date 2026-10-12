@@ -117,3 +117,94 @@
     const timer=setTimeout(()=>{el.hidden=true;},3600);
     if(panel)panelTimer=timer;else noticeTimer=timer;
   }
+  function finish(result,effect=null,target=null,meta=null) {
+    if(result.ok){
+      const reward=Farm.award(s);
+      if(reward)result={...result,text:result.text+" · 手记奖励 "+reward+" 叶币"};
+      if(effect&&target!==null&&scene)scene.effect(target,effect,meta);
+      if(s.sound)audio.chime(meta?.sound||effect,meta);
+      if(meta?.float)spawnFloat(meta.floatTarget??target,meta.float,meta.floatIcon??result.icon??"",meta.floatTone||"");
+      write();
+    }else if(s.sound && result?.text){
+      audio.chime("error");
+    }
+    renderHud();
+    if(panel)paintPanel();
+    feedback(result);
+  }
+  function chooseTool(id){
+    tool=id;
+    if(s.sound)audio.chime("click");
+    document.querySelectorAll("[data-tool]").forEach(b=>{
+      const active=b.dataset.tool===id;b.classList.toggle("chosen",active);b.setAttribute("aria-pressed",String(active));
+    });
+    renderHud();
+  }
+  function clickWorld(id){
+    if(quiet||panel)return;
+    sync();
+    if(id==="home"||id==="fox"||id==="shop"||id==="mail"){openPanel(id);return;}
+    const n=Number(id),p=s.plots[n],op=plotAction(n);
+    if(op==="dew"){finish(Farm.useDew(s,n),"dew",n,{float:"晨露 +35%",floatIcon:"dew",floatTone:"water"});return;}
+    if(op==="plant"){
+      if(s.seeds[s.chosen]>0){
+        const c=crops[s.chosen];
+        finish(Farm.plant(s,n,s.chosen),"plant",n,{float:"播下"+c.short,floatIcon:"sprout",floatTone:"green"});
+        return;
+      }
+      openPanel("seeds",n);return;
+    }
+    if(op==="harvest"){
+      const cropId=p.crop, c=crops[cropId], res=Farm.harvest(s,n);
+      if(res.ok && scene)scene.foxReact(n);
+      finish(res,"harvest",n,{
+        crop:cropId, rare:res.rare,
+        float:(res.rare?"✨ 稀有·"+c.rareName:c.name)+" +1",
+        floatIcon:c.icon, floatTone:"gold"
+      });
+      return;
+    }
+    if(op==="water"){finish(Farm.water(s,n),"water",n,{float:"润土 +25%",floatIcon:"can",floatTone:"water"});return;}
+    feedback({ok:true,icon:"timer",text:crops[p.crop].name+"正在生长，距离成熟还有 "+fmtSec(Farm.remaining(p))});
+  }
+
+  const spotsStyle=$("spots").style;
+  for(const [op,name,hx,hy] of [
+    ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
+  ])spotsStyle.setProperty("--cursor-"+op,Pixel.cursor(name,hx,hy));
+  Pixel.icons();renderHud();
+  scene=new ForestScene(s,{click:clickWorld,hover:showTip,foxMove:positionFoxSay,canWalk:()=>!panel,step:()=>{if(s.sound)audio.chime("walk");},thunder:()=>{if(s.sound)audio.thunder();},error:msg=>{$("loading").lastElementChild.textContent=msg;}});
+  if(!stored)write();
+  renderHud();
+  scheduleFoxSay(4800);
+  let skyKey="";
+  function tick(){
+    const now=Date.now();
+    Farm.advance(s,now);
+    if(s.focus.active && Farm.focusRemaining(s,now)<=0){
+      const res=Farm.finishFocus(s,now);
+      if(quiet)toggleQuiet();
+      finish(res,"heart","fox",{sound:"quest"});
+      return;
+    }
+    renderHud();
+    if(panel==="focus" && s.focus.active){
+      put("focus-panel-time",fmtSec(Farm.focusRemaining(s,now)));
+    }
+    if(panel==="sky"){
+      const cal=Farm.calendar(s);
+      put("sky-time-readout",cal.time+" · "+cal.phase.name);
+      const slider=body.querySelector("#time-slider");
+      const active=slidingTime||slidingWeather||document.activeElement===slider||Boolean(document.activeElement?.matches?.(".weather-slider"));
+      if(slider&&!active)slider.value=String(Math.floor(((s.minute%1440)+1440)%1440));
+      const key=cal.phase.id+"-"+s.weather+"-"+cal.season+"-"+(s.clockMode||"auto");
+      if(key!==skyKey&&!active){skyKey=key;paintPanel();}
+    }else skyKey="";
+  }
+  setInterval(()=>{if(!document.hidden)tick();},400);
+  window.addEventListener("storage",e=>{
+    if(e.key!==Farm.KEY && e.key!==null)return;
+    sync();renderHud();if(panel)paintPanel();
+  });
+  document.addEventListener("visibilitychange",()=>{sync();tick();audioState="";renderHud();});
+})();
