@@ -52,3 +52,68 @@
     if(!p.tended)return name+" · "+(p.wet?"可浇水（点击浇水）":"缺水（点击浇水）");
     return name+" · "+(growth<.28?"幼苗":growth<.67?"生长中":"快成熟了");
   }
+  function renderHud() {
+    const d=Farm.calendar(s), w=weather(), hs=Farm.habitSummary(s);
+    put("day-label",d.season+" · 第 "+d.day+" 天");put("clock-label",d.time);put("coins",s.coins);
+    put("dew-count",s.dew);
+    setIcon("phase-icon",d.phase.icon);setIcon("weather-icon",w.icon);put("weather-label",w.name);
+    $("clock-button").setAttribute("aria-label",d.season+"季，第 "+d.day+" 天 "+d.time+"，调整时段与天气");
+    $("sky-button").setAttribute("aria-label",w.name+"，调整天色与天气");
+    put("quest-title",hs.total?"今日契约":"林间手记");
+    put("quest-num",hs.done+"/"+hs.total);
+    $("quest-bar").style.width=(hs.total?(hs.done/hs.total*100):0)+"%";
+
+    const fp=$("focus-pill"), fb=$("focus-banner");
+    if(s.focus.active){
+      const rem=Farm.focusRemaining(s,Date.now());
+      const str=fmtSec(rem);
+      fp.classList.add("active"); put("focus-label",str);
+      put("focus-banner-title",s.focus.label); put("focus-banner-time",str);
+      fb.hidden=false;
+    }else{
+      fp.classList.remove("active"); put("focus-label","专注");
+      fb.hidden=true;
+    }
+
+    const soundName=s.sound?"关闭声音（M）":"开启声音（M）";
+    setIcon("sound-icon",s.sound?"sound":"mute");
+    $("sound").title=soundName;$("sound").setAttribute("aria-label",soundName);$("sound").setAttribute("aria-pressed",String(s.sound));
+    put("tool-hint",tool==="dew"?"滴下晨露催熟 +35%（剩余 "+s.dew+"/"+Farm.MAX_DEW+"）":hints[tool]);
+    $("seed-choice").hidden=tool!=="care";
+    put("seed-choice",crops[s.chosen].short+" ×"+s.seeds[s.chosen]+" ▾");
+    $("seed-choice").setAttribute("aria-label","切换种子，当前"+crops[s.chosen].name);
+    if(scene)scene.plotButtons.forEach((b,i)=>{
+      const p=s.plots[i], op=plotAction(i);
+      b.setAttribute("aria-label","第 "+(i+1)+" 块菜地，"+currentPlotLabel(i));
+      if(b.dataset.op!==op)b.dataset.op=op;
+      b.classList.toggle("planted",Boolean(p));
+      b.classList.toggle("ripe",Boolean(p && p.growth>=1));
+      b.classList.toggle("has-badge",!p || p.growth>=1 || !p.tended);
+    });
+    if(hoverId)showTip(hoverId);
+    positionFoxSay();
+    const wp=Farm.weatherParams(s);
+    const isNight=Farm.lightMix(s.minute).nightness>0.55;
+    const lightsOn=s.lightsOn!==false;
+    const nextAudio=s.weather+String(s.sound)+String(isNight)+String(lightsOn)+JSON.stringify(wp);
+    if(audioState!==nextAudio){audio.set(s.sound,s.weather,wp,{night:isNight,lightsOn});audioState=nextAudio;}
+    const lightsOff=s.lightsOn===false;
+    $("game").classList.toggle("lights-off",lightsOff);
+    const lt=$("lights-toggle");
+    if(lt){
+      lt.setAttribute("aria-pressed",String(lightsOff));
+      lt.title=lightsOff?"开灯（L）":"关灯模式（L）";
+      lt.classList.toggle("active",lightsOff);
+    }
+  }
+
+  function feedback(result) {
+    if(!result?.text)return;
+    const el=panel?$("panel-message"):$("notice");
+    clearTimeout(panel?panelTimer:noticeTimer);
+    el.hidden=false;el.classList.toggle("bad",result.ok===false);
+    el.innerHTML=(result.icon?icon(result.icon):"")+"<span></span>";
+    el.lastElementChild.textContent=result.text;Pixel.icons(el);
+    const timer=setTimeout(()=>{el.hidden=true;},3600);
+    if(panel)panelTimer=timer;else noticeTimer=timer;
+  }
