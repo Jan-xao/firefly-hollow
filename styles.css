@@ -141,3 +141,24 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .item-row,.seed-row,.friend-intro,.chapter-row,.stat-box,.shop-balance { display:flex; align-items:center; gap:12px; }
 .item-row,.seed-row { border:1px solid #b7bf9438; background:#1c322a9c; padding:9px 10px; border-radius:11px; min-height:58px; }
 .seed-row { width:100%; text-align:left; }
+.seed-row:hover:not(:disabled),.action:hover:not(:disabled),.arrow-button:hover,.tab:hover { border-color:#cfbd83; background-color:#435442; }
+.item-art { width:39px; height:39px; border-radius:8px; background:#52644848; }
+.item-copy { flex:1; min-width:0; }
+.item-name,.item-detail { display:block; }
+.item-name { font-size:14px; font-weight:600; }
+.item-detail { font-size:11px; margin-top:3px; }
+.item-qty,.counter { color:var(--gold); font:600 13px/1.4 var(--mono); white-space:nowrap; }
+.row-arrow { width:6px; height:6px; margin:0 4px; color:var(--muted); }
+.seed-row:disabled,.action:disabled,.chapter-row.locked .chapter-art { opacity:.5; }
+.action,.tab,.arrow-button { border:1px solid #b6b18a55; border-radius:8px; background:#40513f; padding:7px 11px; font-size:12px; }
+.action.primary { background:#c8b47c; color:#263c2e; border-color:#e2cd95; font-weight:650; }
+.action.primary:hover:not(:disabled) { background:#ddc993; }
+.action.full { width:100%; min-height:40px; margin-top:14px; }
+.panel-message { display:flex; align-items:center; gap:5px; margin-top:13px; padding:8px 11px; border-radius:8px; background:#d2c18d20; color:#efe0ab; font-size:12px; }
+.panel-message [data-icon] { width:22px; height:22px; }
+.panel-tabs { display:flex; padding:3px; gap:3px; width:max-content; max-width:100%; border:1px solid var(--line); border-radius:9px; background:#162e25; }
+.tab { padding:5px 11px; background:transparent; color:#aebca6; border-color:transparent; white-space:nowrap; }
+.tab.active { color:var(--paper); background:#455741; border-color:#a8a67b55; }
+.bag-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; gap:8px; }
+.shop-balance { gap:3px; color:var(--gold); font:600 14px/1 var(--mono); }
+.shop-balance [data-icon] { width:25px; height:25px; }
