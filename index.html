@@ -38,6 +38,13 @@
     </div>
   </header>
 
+  <div id="float-layer" class="float-layer" aria-hidden="true"></div>
+  <div id="world-tip" class="world-tip" aria-hidden="true" hidden></div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <div class="tool-area hud">
+    <div class="hint-row">
+      <span id="tool-hint" class="tool-hint">轻点菜地照料作物</span>
+      <button type="button" id="seed-choice" class="seed-choice" hidden>选择种子</button>
     <nav id="toolbelt" class="toolbelt surface" aria-label="农场工具">
       <button type="button" class="tool chosen" data-tool="care" aria-pressed="true" title="照料（1）"><kbd>1</kbd><span data-icon="hand"></span><span>照料</span></button>
       <button type="button" class="tool" data-tool="dew" aria-pressed="false" title="晨露催熟（2）"><kbd>2</kbd><span data-icon="dew"></span><span>晨露</span></button>
@@ -56,6 +63,17 @@
   <button type="button" id="leave-view" class="leave-view surface" hidden><span data-icon="view"></span>返回农场</button>
 </main>
 
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-shell">
+    <header class="panel-head">
+      <div class="panel-symbol" id="panel-icon" data-icon="book"></div>
+      <h2 id="panel-title"></h2>
+      <button type="button" id="close-panel" class="x-button" title="关闭（Esc）" aria-label="关闭窗口"></button>
+    </header>
+    <div class="panel-body" id="panel-body"></div>
+    <div id="panel-message" class="panel-message" role="status" aria-live="polite" hidden></div>
+  </div>
+</dialog>
 <noscript>请在浏览器中启用 JavaScript 来游玩《萤溪小筑》。</noscript>
 </body>
 </html>
