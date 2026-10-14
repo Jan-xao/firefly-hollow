@@ -182,3 +182,16 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .bag-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; gap:8px; }
 .shop-balance { gap:3px; color:var(--gold); font:600 14px/1 var(--mono); }
 .shop-balance [data-icon] { width:25px; height:25px; }
+.summary-strip { display:flex; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:10px; background:#162e2580; border:1px solid #a8af8240; margin-bottom:12px; font-size:12px; color:var(--muted); }
+.summary-strip strong { color:var(--gold); font-family:var(--mono); }
+.item-row.rare-row { border-color:rgba(229,199,124,.55); background:linear-gradient(145deg,rgba(49,64,41,.76),rgba(26,48,38,.78)); }
+.atlas-progress { margin:-4px 0 14px; }
+.atlas-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.atlas-card { display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:11px; border:1px solid #b7bf9438; background:#1c322a9c; min-width:0; }
+.atlas-card.rare { border-color:rgba(229,199,124,.48); background:linear-gradient(145deg,rgba(47,63,40,.72),rgba(25,46,36,.82)); }
+.atlas-card.locked { opacity:.7; border-style:dashed; }
+.atlas-art { width:34px; height:34px; border-radius:8px; background:#52644848; }
+.atlas-card.locked .atlas-art { filter:brightness(.18) saturate(0); }
+.atlas-copy { flex:1; min-width:0; }
+.atlas-copy strong { display:block; font-size:12px; font-weight:600; color:var(--paper); }
+.atlas-copy span { display:block; font-size:10px; line-height:1.4; color:var(--muted); margin-top:2px; }
