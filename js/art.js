@@ -93,6 +93,30 @@
       ".VHHHLGVLHGGV.....",".VLJHHLGLGVV......","..VGLLGGGV........","...VVGGGV.........",
       "......VGV.........","......VGV.........","......VGV.........",".....DBBBD........"
     ],
+    windmill: [
+      "......DD......",".DD..DBBD..DD.",".DAADDBBDDAAD.","..DAADNNDAAD..",
+      "...DANNANAD...","....DBYYBD....","...DANNANAD...","..DAADNNDAAD..",
+      ".DAADDBBDDAAD.",".DD..DBBD..DD.","....DBNNBD....","....DBNNBD....",
+      "...DBNDDNBD...","...DBNDDNBD...","..DBNNNNNNBD..","..DDDDDDDDDD.."
+    ],
+    stone_lantern: [
+      ".....KK.....","...KKMMKK...",".KKMGLEEMKK.","KMMCCCCCCMMK",
+      ".KKKKKKKKKK.","..KMYYYYMK..","..KMYIIYMK..","..KMYYYYMK..",
+      ".KKMEEEEMKK.","..KKMMMMKK..","....KMMK....","...KMEEMK...",
+      "...KMMMMK...",".KGMMEEMMGK.",".KKKKKKKKKK."
+    ],
+    firefly_jar: [
+      "...DDDDDD...","..DBNNNNBD..","...DDDDDD...","..KCCCCCCK..",
+      ".KCEEEEEECK.",".KCEMYYMECK.",".KCEEYYEECK.",".KCEEEEEECK.",
+      ".KCJYEEYJCK.",".KCEJYYJECK.",".KCEEEEEECK.",".KTMEEEEMTK.",
+      "..KKKKKKKK.."
+    ],
+    tea_table: [
+      "....C.........",".....C...C....","....C.........","...KKKK..DD...",
+      "...KWWK.DAAD..","...KGGK.DBBD..",".DDDDDDDDDDDD.","DRRROOOOOORRRD",
+      "DBNNNNNNNNNNBD",".DDDDDDDDDDDD.","..DBB....BBD..","..DBB....BBD..",
+      "..DDD....DDD.."
+    ],
   const sprites = new Map();
   const cursors = new Map();
   function sprite(rows) {
