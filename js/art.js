@@ -136,6 +136,35 @@
     g.closePath(); g.fill();
   }
   function rect(g, x,y,w,h,color) { g.fillStyle=color; g.fillRect(x,y,w,h); }
+  function glyph(name) {
+    const c = document.createElement("canvas"); c.width = c.height = 24;
+    const g = c.getContext("2d");
+    const r = (x,y,w,h,color) => rect(g,x,y,w,h,color);
+    const light = "#e8ddba", dim = "#a3b5a4", gold = "#e9c478";
+    function cloud(y = 0) {
+      r(3,y+11,17,4,"#688d90"); r(5,y+8,12,6,"#9eb8b5"); r(8,y+6,5,7,"#bdd0c2");
+      r(13,y+8,4,5,"#a8c1bb"); r(2,y+12,19,2,"#b5c8ba"); r(4,y+14,15,2,"#7b9b9b");
+    }
+    function sun(x,y) {
+      r(x-3,y-5,6,10,gold); r(x-5,y-3,10,6,gold); r(x-3,y-3,6,5,"#ffe1a0");
+      [[0,-9],[0,8],[-9,0],[8,0],[-7,-7],[6,-7],[-7,6],[6,6]].forEach(([a,b]) => r(x+a,y+b,2,2,gold));
+    }
+    if (name === "sun") sun(12,12);
+    if (name === "sunrise" || name === "sunset") {
+      sun(12,14); g.clearRect(0,15,24,9);
+      r(2,15,20,2,gold); r(5,18,13,1,"#c5ac80"); r(9,20,7,1,"#9a8b74");
+      if (name === "sunset") { r(4,9,7,2,"#9fa7a1"); r(1,11,7,1,"#afb5aa"); }
+    }
+    if (name === "moon") {
+      const rows=["......YYYY....","....YYYYY.....","...YYYYY......","..YYYYY.......",".YYYYYY.......",".YYYYYY.......",".YYYYYYY......",".AYYYYYYY.....","..AYYYYYYY...Y","..AAYYYYYYYYYY","...AAYYYYYYYY.","....AAYYYYYY..","......AAAA...."];
+      g.drawImage(sprite(rows),3,5); r(18,3,1,3,gold); r(17,4,3,1,gold); r(20,10,1,1,light);
+    }
+    if (name === "rain") { cloud(-2); [[6,16],[12,17],[18,15],[9,20],[15,20]].forEach(([x,y]) => {r(x,y,1,2,"#a8cbd0");r(x-1,y+2,1,1,"#799ea9");}); }
+    if (name === "mist") {cloud(-2); r(2,16,14,1,dim);r(8,18,14,1,light);r(4,20,13,1,dim);}
+    if (name === "cloudy") {
+      r(14,4,5,5,gold); r(15,5,3,3,"#ffe1a0"); r(16,2,1,2,gold); r(20,6,2,1,gold);
+      cloud(1);
+    }
   function get(name) {
     if(!sprites.has(name)) sprites.set(name,glyph(name));
     return sprites.get(name);
