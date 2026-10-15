@@ -8,6 +8,13 @@
     berry:  { name: "灯笼莓", short: "莓果", seconds: 110, buy: 8, sell: 23, xp: 10, icon: "berry", rareName: "双生灯笼莓", rareSell: 58, rareTip: "一枝结出两颗剔透暖光莓果的罕见丰收" }
   };
   const IDS = Object.keys(CROPS);
+  const DECOR = {
+    windmill: { id: "windmill", name: "木制小风车", cost: 36, icon: "windmill", tip: "微风引水，所有菜地自动保持湿润" },
+    lantern:  { id: "lantern", name: "溪畔石灯笼", cost: 48, icon: "stone_lantern", tip: "稀有作物概率 +15%，黄昏/星夜生长提速 +20%" },
+    jar:      { id: "jar", name: "萤火玻璃瓶", cost: 60, icon: "firefly_jar", tip: "稀有作物概率 +15%，每次收获额外 +2 叶币" },
+    table:    { id: "table", name: "溪边茶桌", cost: 78, icon: "tea_table", tip: "栗栗互动亲密度额外 +2，专注完成额外 +4 叶币" }
+  };
+  const DECOR_IDS = Object.keys(DECOR);
   const PHASES = [
     { id: "dawn", name: "晨曦", icon: "sunrise", minute: 380 },
     { id: "day", name: "白昼", icon: "sun", minute: 660 },
@@ -239,6 +246,17 @@
     p.growth = Math.min(1, p.growth + 0.25);
     s.stats.watered++;
     return { ok: true, text: "浇好水了，生长进度 +25%", icon: "can" };
+  }
+  function rareChance(s, p) {
+    const phase = calendar(s).phase.id;
+    let chance = 0.15;
+    if (p?.dewed) chance += 0.25;
+    if (phase === "dusk" || phase === "night") chance += 0.12;
+    if (s.decor?.lantern) chance += 0.15;
+    if (s.decor?.jar) chance += 0.15;
+    if (s.weather === "thunder") chance += 0.08;
+    if (s.weather === "rainbow") chance += 0.10;
+    return clamp(chance, 0, 0.85);
   }
   function harvest(s, n) {
     const p = s.plots[n];
