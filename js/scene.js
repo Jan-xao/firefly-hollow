@@ -3,6 +3,32 @@
   const W = 768, H = 512;
   const shopPos = { x: 510, y: 268 };
   const mailPos = { x: 414, y: 232 };
+  const shopStall = Pixel.sprite([
+    "....DDDDDDDDDDDDDDDDDD....",
+    "...DhhhWWOOOAAAWWWhhhhD...",
+    "..DhhhhWWOOOAAAWWWhhhhhD..",
+    ".DhhhhhWWOOOAAAWWWhhhhhhD.",
+    ".DhhDhhDWDWDOODAAADWDhhDD.",
+    "..DBN................NBD..",
+    "..DBN...D............NBD..",
+    "..DB...DYD..GL..PQ...NBD..",
+    "..DB...DID.ORO.PZZP..NBD..",
+    "..DB....D..OO..QQQ...NBD..",
+    "..DDDDDDDDDDDDDDDDDDDDDD..",
+    "..DBNNNNNNNNNNNNNNNNNNBD..",
+    "..DBNRROOOOOOOOOOOORRNBD..",
+    "..DBNRRAAYYYYYYYYAARRNBD..",
+    "..DBBNNNNNNNNNNNNNNNNBBD..",
+    "..DBBNNNNNNNNNNNNNNNNBBD..",
+    "..DBB................BBD..",
+    "..DBB................BBD..",
+    "..DDD................DDD.."
+  ]);
+  const decorPos = {
+    windmill: { x: 256, y: 276 },
+    table:    { x: 456, y: 256 },
+    lantern:  { x: 516, y: 328 },
+    jar:      { x: 268, y: 368 }
   const plots = Array.from({length:6}, (_,n) => ({
     x: 319 + (n % 3) * 55 + Math.floor(n / 3) * 28,
     y: 334 - (n % 3) * 14 + Math.floor(n / 3) * 24
