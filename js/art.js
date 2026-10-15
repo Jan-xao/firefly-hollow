@@ -165,6 +165,28 @@
       r(14,4,5,5,gold); r(15,5,3,3,"#ffe1a0"); r(16,2,1,2,gold); r(20,6,2,1,gold);
       cloud(1);
     }
+    if (name === "sound" || name === "mute") {
+      r(3,10,4,5,light);r(7,9,2,7,light);r(9,7,2,11,light);r(11,5,2,15,light);
+      if(name==="sound"){r(15,9,1,7,dim);r(16,10,1,5,light);r(18,6,1,2,dim);r(19,8,1,9,light);r(18,17,1,2,dim);}
+      else for(let i=0;i<5;i++){r(16+i,10+i,1,1,dim);r(20-i,10+i,1,1,dim);}
+    }
+    if(name==="sky") { r(3,13,18,1,dim); r(5,16,14,1,light); r(8,19,8,1,dim);sun(10,9); g.clearRect(0,13,24,9);r(2,14,20,2,dim);r(6,18,12,1,dim); }
+    if (name === "view") {
+      [[4,5,6,2],[4,5,2,6],[14,5,6,2],[18,5,2,6],[4,17,6,2],[4,13,2,6],[14,17,6,2],[18,13,2,6]].forEach(a=>r(...a,light));
+    }
+    if(name==="help"){r(8,5,7,2,light);r(6,7,2,3,light);r(15,7,2,5,light);r(13,12,2,2,light);r(11,14,2,2,light);r(11,18,2,2,gold);}
+    if(name==="check"){for(let i=0;i<4;i++)r(4+i,11+i,2,2,light);for(let i=0;i<10;i++)r(8+i,14-i,2,2,gold);}
+    if(name==="spark"){r(11,3,2,18,gold);r(3,11,18,2,gold);r(9,8,6,8,gold);r(8,9,8,6,gold);r(10,10,4,4,light);}
+    if(name==="dew"){
+      r(11,3,2,2,"#7faaa7");r(10,5,4,3,"#a8cbd0");r(8,8,8,4,"#a8cbd0");r(7,12,10,5,"#7faaa7");
+      r(8,17,8,3,"#547e88");r(10,20,4,1,"#385a69");r(9,10,2,4,"#e8f6f2");r(11,8,1,2,"#e8f6f2");
+    }
+    if(name==="timer"){
+      r(6,4,12,2,gold);r(6,18,12,2,gold);r(7,6,10,2,light);r(8,8,8,2,gold);r(10,10,4,2,gold);
+      r(10,12,4,2,light);r(8,14,8,2,light);r(7,16,10,2,gold);r(7,6,1,12,"#966643");r(16,6,1,12,"#966643");
+    }
+    return c;
+  }
   function get(name) {
     if(!sprites.has(name)) sprites.set(name,glyph(name));
     return sprites.get(name);
