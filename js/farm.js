@@ -285,6 +285,52 @@
   }
   function remaining(p) {
     return Math.ceil((1 - p.growth) * CROPS[p.crop].seconds / (p.wet ? 1 : 0.4));
+  }
+  function trade(s, crop, buy) {
+    if (!IDS.includes(crop)) return fail("请选择作物。");
+    const c = CROPS[crop];
+    if (buy) {
+      if (s.coins < c.buy) return fail("叶币不足，出售一些收成吧。");
+      s.coins -= c.buy; s.seeds[crop]++;
+      return { ok: true, text: c.name + "种子 +1", icon: "seedbag" };
+    }
+    if (s.goods[crop] <= 0) return fail("行囊里还没有这份收成。");
+    s.goods[crop]--; s.coins += c.sell;
+    return { ok: true, text: "售出" + c.name + "，叶币 +" + c.sell, icon: "coin" };
+  }
+
+  }
+  function sellRare(s, crop) {
+    if (!IDS.includes(crop)) return fail("请选择作物。");
+    if (!s.rareGoods[crop]) return fail("行囊里还没有这份稀有收成。");
+    const c = CROPS[crop];
+    s.rareGoods[crop]--; s.coins += c.rareSell;
+    return { ok: true, text: "售出稀有「" + c.rareName + "」，叶币 +" + c.rareSell, icon: "coin" };
+  }
+  function buyDecor(s, id) {
+    const item = DECOR[id];
+    if (!item) return fail("未找到这件风物。");
+    if (s.decor[id]) return fail("「" + item.name + "」已经摆在小筑里了。");
+    if (s.coins < item.cost) return fail("叶币不足，再种几茬收成吧。");
+    s.coins -= item.cost;
+    s.decor[id] = true;
+    if (id === "windmill") {
+      for (const p of s.plots) if (p) p.wet = true;
+    }
+    return { ok: true, text: "已购置「" + item.name + "」，已摆放到小筑中！", icon: item.icon };
+  }
+  function sellAll(s) {
+    let totalQty = 0, totalCoins = 0;
+    for (const id of IDS) {
+      const qty = s.goods[id] || 0;
+      const rQty = s.rareGoods[id] || 0;
+      totalQty += qty + rQty;
+      totalCoins += qty * CROPS[id].sell + rQty * CROPS[id].rareSell;
+    }
+    if (!totalQty) return fail("行囊里暂时没有可出售的收成。");
+    for (const id of IDS) { s.goods[id] = 0; s.rareGoods[id] = 0; }
+    s.coins += totalCoins;
+    return { ok: true, text: "一键售出 " + totalQty + " 份收成，叶币 +" + totalCoins, icon: "coin" };
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
