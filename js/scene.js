@@ -310,6 +310,56 @@
       const dir=(typeof target==="number" && target%2)?-9:9;
       this.fx.push({x:pos.x,y:pos.y-5,type,meta,dir,start:performance.now()/1000,dur});
     }
+    drawShopStall(g,t,light){
+      const {x,y}=shopPos;
+      g.save();
+      g.fillStyle="rgba(20,34,26,.42)";
+      g.beginPath();g.ellipse(x,y-1,15,4,0,0,Math.PI*2);g.fill();
+      g.drawImage(shopStall,x-Math.floor(shopStall.width/2),y-shopStall.height);
+      g.globalCompositeOperation="screen";
+      glow(g,x-5,y-11,14,"rgba(255,196,92,"+(0.22*light)+")");
+      g.restore();
+      if(this.hover==="shop"){
+        const x1=x-15,y1=y-shopStall.height-2,x2=x+15,y2=y+1;
+        for(const [cx,cy,dx,dy] of [[x1,y1,5,4],[x2,y1,-5,4],[x1,y2,5,-4],[x2,y2,-5,-4]]){
+          line(g,cx,cy,cx+dx,cy,"#f1d791");
+          line(g,cx,cy,cx,cy+dy,"#f1d791");
+        }
+      }
+    }
+    drawDecorBack(g,t,wind=1){
+      const d=this.state.decor;
+      if(!d)return;
+      if(d.windmill){
+        const {x,y}=decorPos.windmill, spr=decorSprites.windmillTower;
+        g.save();
+        g.fillStyle="rgba(20,34,26,.38)";
+        g.beginPath();g.ellipse(x,y-1,8,3,0,0,Math.PI*2);g.fill();
+        g.drawImage(spr,x-Math.floor(spr.width/2),y-spr.height);
+        const cx=x, cy=y-spr.height+2, ang=t*(1.2*Math.max(0.5,wind));
+        for(let i=0;i<4;i++){
+          const a=ang+i*Math.PI/2, tx=Math.round(cx+Math.cos(a)*10), ty=Math.round(cy+Math.sin(a)*10);
+          line(g,cx,cy,tx,ty,"#483c34");
+          const px=-Math.sin(a)*2, py=Math.cos(a)*2;
+          line(g,Math.round(cx+Math.cos(a)*3+px),Math.round(cy+Math.sin(a)*3+py),Math.round(tx+px),Math.round(ty+py),"#e3cca0");
+        }
+        rect(g,cx-1,cy-1,3,3,"#70503a");rect(g,cx,cy,1,1,"#ffdb85");
+        g.restore();
+      }
+      if(d.table){
+        const {x,y}=decorPos.table, spr=decorSprites.table;
+        g.save();
+        g.fillStyle="rgba(20,34,26,.38)";
+        g.beginPath();g.ellipse(x,y-1,9,3,0,0,Math.PI*2);g.fill();
+        g.drawImage(spr,x-Math.floor(spr.width/2),y-spr.height);
+        for(let i=0;i<3;i++){
+          const k=(t*.55+i/3)%1;
+          const sx=Math.round(x-3+Math.sin(t*2+i*2)*1.5), sy=Math.round(y-spr.height-2-k*7);
+          rect(g,sx,sy,1,1,"rgba(244,230,203,"+((1-k)*.65)+")");
+        }
+        g.restore();
+      }
+    }
     drawPlotBed(g,n){
       const {x,y}=plots[n],p=this.state.plots[n];
       const wet=p?p.wet:Farm.isWetWeather(this.state.weather);
