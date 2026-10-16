@@ -29,6 +29,31 @@
     table:    { x: 456, y: 256 },
     lantern:  { x: 516, y: 328 },
     jar:      { x: 268, y: 368 }
+  };
+  const decorSprites = {
+    windmillTower: Pixel.sprite([
+      "....DDDD....","...DBNNBD...","...DBYYBD...","...DBNNBD...",
+      "..DBNNNNBD..","..DBNDDNBD..","..DBNDDNBD..",".DBNNNNNNBD.",
+      ".DBBNNNNBBD.",".DDDDDDDDDD."
+    ]),
+    table: Pixel.sprite([
+      "..KKKK..DD..","..KWWK.DAAD.","..KGGK.DBBD.","DDDDDDDDDDDD",
+      "RROOOOOOOORR","BNNNNNNNNNNB",".DDDDDDDDDD.","..DBB..BBD..",
+      "..DBB..BBD..","..DDD..DDD.."
+    ]),
+    lantern: Pixel.sprite([
+      "....KK....","..KKMMKK..",".KMGLEEMK.","KCCCCCCCCK",
+      ".KKKKKKKK.","..KYYYYK..","..KYIIYK..","..KYYYYK..",
+      ".KMEEEEMK.","..KMMMMK..","...KMMK...","..KMEEMK..",
+      ".KGMMEEMK.",".KKKKKKKK."
+    ]),
+    jar: Pixel.sprite([
+      "...DDDDDD...","..DBNNNNBD..","...DDDDDD...","..KCCCCCCK..",
+      ".KCEEEEEECK.",".KCEEEEEECK.",".KCEEEEEECK.",".KCEEEEEECK.",
+      ".KCEEEEEECK.",".KTMEEEEMTK.","..DDDDDDDD..","..DBNNNNBD..",
+      "..DBBNNBBD..","...DDDDDD..."
+    ])
+  };
   const plots = Array.from({length:6}, (_,n) => ({
     x: 319 + (n % 3) * 55 + Math.floor(n / 3) * 28,
     y: 334 - (n % 3) * 14 + Math.floor(n / 3) * 24
