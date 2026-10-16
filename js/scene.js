@@ -146,6 +146,26 @@
       "........GG.VLHG...","........GGVGGV....","........GGG.......","........VG........"
     ])
   };
+  const plotBadges={
+    harvest:Pixel.sprite([
+      "..DDDDDDDDD..",".DYYYYYYYYYD.","DYYAAAIAAAYYD","DYAAAAIAAAAYD",
+      "DYAAYIIIYAAYD","DYAIIIIIIIAYD","DYAAYIIIYAAYD","DYAAAAIAAAAYD",
+      "DAAOAAIAAOAAD",".DOOOOOOOOOD.","..DDDAAADDD..","....DDADD....",
+      ".....DDD.....","......D......"
+    ]),
+    water:Pixel.sprite([
+      "..UUUUUUUUU..",".UCCCCCCCCCU.","UCCCCCUCCCCCU","UCCCCUTUCCCCU",
+      "UCCCUTTTUCCCU","UCCUTCMTTUCCU","UCCUTCMTTUCCU","UCCUTTTTTUCCU",
+      "UECCUUUUUCCEU",".UEEEEEEEEEU.","..UUUEEEUUU..","....UUEUU....",
+      ".....UUU.....","......U......"
+    ]),
+    plant:Pixel.sprite([
+      "..DDDDDDDDD..",".DWWWWWWWWWD.","DWWWHHWWLLWWD","DWWHLGGWGGHWD",
+      "DWWGGGVGGGWWD","DWWWWWGWWWWWD","DWWWWWGWWWWWD","DWWWWBBBWWWWD",
+      "DSSWBBBBBWSSD",".DSSSSSSSSSD.","..DDDSSSDDD..","....DDSDD....",
+      ".....DDD.....","......D......"
+    ])
+  };
   function bed(n,wet) {
     const c=buffer(84,46),g=c.getContext("2d"),rand=random(612+n*87);
     g.translate(42,19);
