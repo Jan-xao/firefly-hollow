@@ -360,6 +360,33 @@
         g.restore();
       }
     }
+    drawDecorFront(g,t,light){
+      const d=this.state.decor;
+      if(!d)return;
+      if(d.lantern){
+        const {x,y}=decorPos.lantern, spr=decorSprites.lantern;
+        g.save();
+        g.fillStyle="rgba(20,34,26,.40)";
+        g.beginPath();g.ellipse(x,y-1,7,2.5,0,0,Math.PI*2);g.fill();
+        g.drawImage(spr,x-Math.floor(spr.width/2),y-spr.height);
+        g.globalCompositeOperation="screen";
+        glow(g,x,y-8,18,"rgba(255,190,82,"+(0.25*light)+")");
+        g.restore();
+      }
+      if(d.jar){
+        const {x,y}=decorPos.jar, spr=decorSprites.jar;
+        g.save();
+        g.fillStyle="rgba(20,34,26,.38)";
+        g.beginPath();g.ellipse(x,y-1,7,2.5,0,0,Math.PI*2);g.fill();
+        g.drawImage(spr,x-Math.floor(spr.width/2),y-spr.height);
+        for(let i=0;i<3;i++){
+          const fx=Math.round(x+Math.sin(t*1.8+i*2.1)*3), fy=Math.round(y-8+Math.cos(t*2.2+i*1.7)*2);
+          glow(g,fx,fy,4,"rgba(235,235,120,.32)","rgba(216,229,124,0)");
+          rect(g,fx,fy,1,1,"#fff1c3");
+        }
+        g.restore();
+      }
+    }
     drawPlotBed(g,n){
       const {x,y}=plots[n],p=this.state.plots[n];
       const wet=p?p.wet:Farm.isWetWeather(this.state.weather);
