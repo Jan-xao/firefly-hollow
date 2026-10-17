@@ -117,6 +117,29 @@
     const timer=setTimeout(()=>{el.hidden=true;},3600);
     if(panel)panelTimer=timer;else noticeTimer=timer;
   }
+  function spawnFloat(target,text,iconName="",tone="") {
+    if(quiet||!text)return;
+    const layer=$("float-layer"); if(!layer)return;
+    let x=window.innerWidth/2, y=window.innerHeight/2;
+    if(target==="wallet"){
+      const r=$("wallet").getBoundingClientRect();
+      x=r.left+r.width/2; y=r.bottom+14;
+    }else if(scene && target!==null && target!==undefined){
+      const a=scene.anchor(String(target));
+      x=a.x; y=a.y-4;
+    }
+    x=Math.max(72,Math.min(window.innerWidth-72,x));
+    y=Math.max(54,Math.min(window.innerHeight-84,y));
+    const el=document.createElement("div");
+    el.className="float-pop"+(tone?" "+tone:"");
+    el.style.left=Math.round(x)+"px";
+    el.style.top=Math.round(y)+"px";
+    el.innerHTML=(iconName?icon(iconName):"")+"<span></span>";
+    el.lastElementChild.textContent=text;
+    if(iconName)Pixel.icons(el);
+    layer.append(el);
+    setTimeout(()=>el.remove(),1150);
+  }
   function finish(result,effect=null,target=null,meta=null) {
     if(result.ok){
       const reward=Farm.award(s);
