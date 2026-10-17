@@ -406,6 +406,30 @@
     drawPlotCrop(g,n,t,wind,windVec=0){
       drawPlants(g,this.state.plots[n],n,t,wind,windVec);
     }
+    drawPlotBadges(g,t){
+      if(this.game?.classList.contains("quiet"))return;
+      for(let n=0;n<plots.length;n++){
+        const {x,y}=plots[n],p=this.state.plots[n];
+        let badge=null,baseY=0,bob=0,alpha=1;
+        if(!p){
+          badge=plotBadges.plant;
+          baseY=y-18;
+          bob=Math.sin(t*2+n)>.5?1:0;
+          alpha=0.88;
+        }else if(p.growth>=1){
+          badge=plotBadges.harvest;
+          baseY=y-28;
+          bob=Math.sin(t*2.4+n)>.5?1:0;
+        }else if(!p.tended){
+          badge=plotBadges.water;
+          baseY=y-26;
+          bob=Math.sin((p.wet?2.2:4)*t+n)>.4?1:0;
+        }else{
+          const cy=y-24, remAngle=(1-p.growth)*Math.PI*2;
+          g.save();
+          g.globalAlpha=.9;
+          g.fillStyle="#483c34";
+          g.beginPath();g.arc(x,cy,6.2,0,Math.PI*2);g.fill();
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
