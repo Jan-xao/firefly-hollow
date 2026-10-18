@@ -196,6 +196,51 @@
     seeds:["种子袋","seedbag"], fox:["溪畔的栗栗","fox"], home:["林间小屋","lantern"], mail:["林间信箱","mail"],
     help:["游玩指南","book"], focus:["专注沙漏","timer"]
   };
+  function openPanel(name,arg=null){
+    sync();
+    if(!panel)lastFocus=document.activeElement;
+    panel=name;
+    if(name==="seeds")seedTarget=arg==="all"?"all":Number.isInteger(arg)?arg:null;
+    if(name==="bag")bagTab=arg==="seeds"?"seeds":"goods";
+    if(name==="shop")shopTab=["buy","sell","decor"].includes(arg)?arg:"buy";
+    if(name==="journal" && ["habits","growth","quests","atlas"].includes(arg))journalTab=arg;
+    if(name==="mail"){
+      Farm.checkMail(s);
+      newMailIds=s.mail.unlocked.filter(id=>!s.mail.read.includes(id));
+      Farm.markMailRead(s);
+      write();
+    }
+    if(name==="fox"){
+      const now=Date.now();
+      foxSpeech=Farm.foxTalk(s,lastFoxLine,now);
+      lastFoxLine=foxSpeech.line;
+      foxExpr=foxSpeech.whisper?"curious":s.daily.mood==="happy"?"happy":s.daily.mood==="tired"?"sleep":"normal";
+      foxPlayAct="";
+      Farm.markFoxInteract(s,now);
+      if(s.foxEvent)s.foxEvent=null;
+      write();
+    }
+    if(scene){scene.hover="";scene.stillFox=name==="fox";}
+    showTip("");positionFoxSay();$("notice").hidden=true;$("panel-message").hidden=true;
+    paintPanel();
+    if(!dialog.open)dialog.showModal();
+    if(s.sound)audio.chime(name==="fox"?"fox-happy":"open");
+    $("close-panel").focus({preventScroll:true});
+  }
+  function closePanel(){
+    if(shopConfirm?.open)shopConfirm.close();
+    if(!panel)return;
+    const closedPanel=panel;
+    panel="";scene.stillFox=false;seedTarget=null;
+    $("panel-message").hidden=true;dialog.close();
+    if(s.sound)audio.chime("close");
+    if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+    lastFocus=null;renderHud();positionFoxSay();
+    if(closedPanel==="fox"&&foxJustInteracted){
+      foxJustInteracted=false;
+      scheduleFoxSay(2200);
+    }
+  }
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
