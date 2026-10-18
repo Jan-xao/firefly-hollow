@@ -191,6 +191,11 @@
     feedback({ok:true,icon:"timer",text:crops[p.crop].name+"正在生长，距离成熟还有 "+fmtSec(Farm.remaining(p))});
   }
 
+  const titles={
+    sky:["天色与天气","sky"], bag:["我的行囊","pack"], shop:["林间集市","shop"], journal:["林间手记","book"],
+    seeds:["种子袋","seedbag"], fox:["溪畔的栗栗","fox"], home:["林间小屋","lantern"], mail:["林间信箱","mail"],
+    help:["游玩指南","book"], focus:["专注沙漏","timer"]
+  };
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
