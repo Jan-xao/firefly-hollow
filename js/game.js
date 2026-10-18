@@ -241,6 +241,75 @@
       scheduleFoxSay(2200);
     }
   }
+  function seedPanel(){
+    const emptyCount=s.plots.filter(p=>!p).length;
+    const isAll=seedTarget==="all";
+    const intro=isAll?"当前有 "+emptyCount+" 块空菜地，请先选择要一键播下的种子。":seedTarget===null?"选好种子后，轻点一块空菜地即可种下。":"为第 "+(seedTarget+1)+" 块菜地挑一包种子。";
+    return '<p class="intro">'+intro+'</p><div class="item-list">'+Farm.IDS.map(id=>{
+      const c=crops[id], qty=s.seeds[id];
+      if(!qty){
+        return '<div class="item-row">'+icon(c.icon,"item-art")+details(c.name,"已用完 · 单价 "+c.buy+" 叶币")+
+          action("quick-buy","买一包",'data-crop="'+id+'"',s.coins<c.buy)+'</div>';
+      }
+      const qtyLabel=isAll?"×"+qty+" · 播 "+Math.min(qty,emptyCount)+" 块":"×"+qty;
+      return '<button class="seed-row" data-action="pick-seed" data-crop="'+id+'">'+
+        icon(c.icon,"item-art")+details(c.name,"湿土约 "+c.seconds+" 秒成熟")+'<span class="item-qty">'+qtyLabel+'</span><i class="row-arrow"></i></button>';
+    }).join("")+'</div>'+action("open-shop","前往林间集市","",false,"full");
+  }
+  function goodsSummary(){
+    let totalQty=0, totalCoins=0;
+    for(const id of Farm.IDS){
+      const qty=s.goods[id]||0, rQty=s.rareGoods[id]||0;
+      totalQty+=qty+rQty;
+      totalCoins+=qty*crops[id].sell+rQty*crops[id].rareSell;
+    }
+    return {totalQty,totalCoins};
+  }
+  function rareRowsHtml(){
+    return Farm.IDS.filter(id=>s.rareGoods[id]>0).map(id=>{
+      const c=crops[id], qty=s.rareGoods[id];
+      return '<div class="item-row rare-row">'+icon(c.icon,"item-art")+
+        details("✨ "+c.rareName,"稀有持有 "+qty+" 份 · 售价 "+c.rareSell+" 叶币")+
+        action("sell-rare","售一份",'data-crop="'+id+'"')+'</div>';
+    }).join("");
+  }
+  function bagPanel(){
+    const isSeeds=bagTab==="seeds";
+    const strip='<div class="summary-strip"><span>晨露 <strong>'+s.dew+'/'+Farm.MAX_DEW+'</strong></span><span>休假券 <strong>'+s.profile.restTickets+'/'+Farm.MAX_TICKETS+'</strong></span></div>';
+    const {totalQty,totalCoins}=goodsSummary();
+    const listHtml=Farm.IDS.map(id=>{
+      const c=crops[id];
+      if(isSeeds){
+        const qty=s.seeds[id], active=s.chosen===id;
+        return '<div class="item-row">'+icon(c.icon,"item-art")+details(c.name,"持有 "+qty+" 包 · 湿土约 "+c.seconds+" 秒成熟")+
+          action("use-seed",active?"当前使用":"设为当前",'data-crop="'+id+'"',qty===0||active)+'</div>';
+      }
+      const qty=s.goods[id];
+      return '<div class="item-row">'+icon(c.icon,"item-art")+details(c.name,"持有 "+qty+" 份 · 售价 "+c.sell+" 叶币")+
+        action("sell","售一份",'data-crop="'+id+'"',qty===0)+'</div>';
+    }).join("")+(isSeeds?"":rareRowsHtml());
+    const footerBtn=isSeeds
+      ? action("open-shop","前往林间集市补货","",false,"full")
+      : (totalQty?action("sell-all","一键售出全部（+"+totalCoins+" 叶币）","",false,"full primary"):"");
+    return '<div class="bag-top"><div class="panel-tabs" aria-label="行囊分类">'+
+      ["goods","seeds"].map((t,i)=>'<button class="tab '+(bagTab===t?"active":"")+'" aria-pressed="'+(bagTab===t)+'" data-action="bag-tab" data-tab="'+t+'">'+["收成","种子"][i]+'</button>').join("")+
+      '</div><span class="shop-balance" aria-label="'+s.coins+' 叶币">'+icon("coin")+s.coins+'</span></div>'+
+      strip+'<div class="item-list">'+listHtml+'</div>'+footerBtn+
+      '<p class="footnote">'+(isSeeds?"每包种子可以播种一块菜地，可在底部切换当前使用的种子。":"收成可以换成叶币，也可以留一份萝卜或莓果喂给栗栗。")+'</p>';
+  }
+  function shopPanel(){
+    const {totalQty,totalCoins}=goodsSummary();
+    let listHtml="";
+    if(shopTab==="decor"){
+      listHtml=Farm.DECOR_IDS.map(id=>{
+        const item=Farm.DECOR[id], owned=Boolean(s.decor[id]);
+        return '<div class="item-row '+(owned?"rare-row":"")+'">'+icon(item.icon,"item-art")+
+          details(item.name,item.tip+" · "+(owned?"已摆在小筑中":item.cost+" 叶币"))+
+          action("buy-decor",owned?"已摆放":"购置摆放",'data-id="'+id+'"',owned||s.coins<item.cost,owned?"":"primary")+
+          '</div>';
+      }).join("");
+    }else if(shopTab==="sell"){
+      listHtml=Farm.IDS.map(id=>{
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
