@@ -370,6 +370,17 @@
       case "shop-tab": shopTab=tab;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
       case "journal-tab": journalTab=tab;showAddHabit=false;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
       case "habit-toggle-form": showAddHabit=!showAddHabit;paintPanel();return;
+      case "sell": case "buy": case "quick-buy": {
+        const isSell=act==="sell", delta=isSell?crops[crop].sell:crops[crop].buy;
+        const fromShop=act==="buy" && panel==="shop";
+        const res=Farm.trade(s,crop,!isSell);
+        finish(res,null,null,{
+          sound:"coin", floatTarget:"wallet",
+          float:(isSell?"+":"-")+delta+" 叶币", floatIcon:"coin", floatTone:isSell?"gold":"dim"
+        });
+        if(res.ok && fromShop)openShopConfirm(res);
+        return;
+      }
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
