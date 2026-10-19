@@ -310,6 +310,26 @@
       }).join("");
     }else if(shopTab==="sell"){
       listHtml=Farm.IDS.map(id=>{
+            action("buy","买一包",'data-crop="'+id+'"',s.coins<c.buy)+
+          '</div>'+
+        '</div>';
+      }).join("");
+    }
+    const cart=shopTab==="buy"?cartSummary():null;
+    const shortage=cart && cart.cost>s.coins;
+    const cartBar=shopTab==="buy"?'<div class="cart-bar">'+
+      '<button type="button" class="action cart-all-btn" data-action="cart-all">'+(cart.allChecked?"取消全选":"全选")+'</button>'+
+      '<div class="cart-meta">'+(cart.count?'已选 <strong>'+cart.count+'</strong> 包 · 合计 <strong>'+cart.cost+'</strong> 叶币'+(shortage?' <span class="shortage">（还差 '+(cart.cost-s.coins)+'）</span>':""):'勾选种子并选数量，可一键购买')+'</div>'+
+      action("cart-buy","一键购买","",!cart.count||shortage,"primary")+
+    '</div>':"";
+    const sellAllBtn=shopTab==="sell" && totalQty?action("sell-all","一键售出全部（+"+totalCoins+" 叶币）","",false,"full primary"):"";
+    const note=shopTab==="decor"?"购置的风物会真实出现在小筑中，并持续提供各种增益。":shopTab==="sell"?"收成可卖给林间小摊换叶币，也可以留在行囊喂给栗栗。":"勾选并调好数量可一键购入多种种子，也可点击「买一包」单次购买。";
+    return '<div class="bag-top"><div class="panel-tabs" aria-label="集市分类">'+
+      [["buy","种子铺"],["sell","收成收购"],["decor","小筑风物"]].map(([t,lbl])=>'<button class="tab '+(shopTab===t?"active":"")+'" aria-pressed="'+(shopTab===t)+'" data-action="shop-tab" data-tab="'+t+'">'+lbl+'</button>').join("")+
+      '</div><span class="shop-balance" aria-label="'+s.coins+' 叶币">'+icon("coin")+s.coins+'</span></div>'+
+      '<div class="item-list">'+listHtml+'</div>'+cartBar+sellAllBtn+
+      '<p class="footnote">'+note+'</p>';
+  }
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
