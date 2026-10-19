@@ -330,6 +330,46 @@
       '<div class="item-list">'+listHtml+'</div>'+cartBar+sellAllBtn+
       '<p class="footnote">'+note+'</p>';
   }
+  const panels={seeds:seedPanel,bag:bagPanel,shop:shopPanel,journal:journalPanel,sky:skyPanel,fox:foxPanel,home:homePanel,mail:mailPanel,help:helpPanel,focus:focusPanel};
+  function paintPanel(){
+    const focused=body.contains(document.activeElement)?{...document.activeElement.dataset}:null;
+    const [title,symbol]=titles[panel];
+    put("panel-title",title);$("panel-icon").dataset.icon=symbol;
+    body.innerHTML=panels[panel]();Pixel.icons(dialog);
+    if(focused?.action){
+      const same=Array.from(body.querySelectorAll("[data-action]")).find(b=>Object.entries(focused).every(([k,v])=>b.dataset[k]===v));
+      if(same&&!same.disabled)same.focus({preventScroll:true});
+    }
+  }
+  body.addEventListener("click",e=>{
+    const button=e.target.closest("button[data-action]");if(!button || button.disabled)return;
+    sync();
+    const {action:act,crop,tab,dir,id,mood,min}=button.dataset;
+    switch(act){
+      case "pick-seed": {
+        const n=seedTarget;
+        if(n==="all"){
+          const result=Farm.plantAll(s,crop);
+          if(result.ok){
+            closePanel();
+            if(scene)result.indices.forEach(idx=>scene.effect(idx,"plant"));
+            finish(result,null,null,{sound:"plant",floatTarget:result.indices[0],float:"一键播下 "+result.indices.length+" 块",floatIcon:"sprout",floatTone:"green"});
+          }else finish(result);
+        }else if(n!==null){
+          const result=Farm.plant(s,n,crop);
+          if(result.ok)closePanel();
+          finish(result,"plant",n,{float:"播下"+crops[crop].short,floatIcon:"sprout",floatTone:"green"});
+        }else{
+          s.chosen=crop;closePanel();if(tool!=="care")chooseTool("care");
+          finish({ok:true,text:"已选"+crops[crop].name+"种子",icon:"seedbag"});
+        }
+        return;
+      }
+      case "open-shop": openPanel("shop");return;
+      case "bag-tab": bagTab=tab;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
+      case "shop-tab": shopTab=tab;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
+      case "journal-tab": journalTab=tab;showAddHabit=false;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
+      case "habit-toggle-form": showAddHabit=!showAddHabit;paintPanel();return;
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
