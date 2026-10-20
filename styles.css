@@ -182,6 +182,14 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .bag-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; gap:8px; }
 .shop-balance { gap:3px; color:var(--gold); font:600 14px/1 var(--mono); }
 .shop-balance [data-icon] { width:25px; height:25px; }
+.stat-box { padding:11px 13px; background:#162e2580; border:1px solid #a8af8240; border-radius:10px; margin-bottom:13px; }
+.stat-box>[data-icon] { width:39px; height:39px; }
+.stat-box .track { margin-top:7px; height:4px; }
+.chapter-row { padding:10px 1px; border-bottom:1px solid #c5c79724; }
+.chapter-art { width:31px; height:31px; }
+.chapter-row.done .item-name,.chapter-row.locked .item-name { color:var(--muted); }
+.chapter-row .item-detail { margin-top:2px; }
+.chapter-row:last-child { border-bottom:0; }
 .summary-strip { display:flex; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:10px; background:#162e2580; border:1px solid #a8af8240; margin-bottom:12px; font-size:12px; color:var(--muted); }
 .summary-strip strong { color:var(--gold); font-family:var(--mono); }
 .item-row.rare-row { border-color:rgba(229,199,124,.55); background:linear-gradient(145deg,rgba(49,64,41,.76),rgba(26,48,38,.78)); }
