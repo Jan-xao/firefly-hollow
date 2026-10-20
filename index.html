@@ -34,9 +34,23 @@
       <span id="day-label">春 · 第 1 天</span><i class="divider"></i><time id="clock-label">18:40</time>
     </button>
     <div class="top-actions">
+      <button type="button" id="focus-pill" class="wallet focus-pill surface" title="开启或查看专注钟（F）"><span data-icon="timer"></span><strong id="focus-label">专注</strong></button>
+      <button type="button" id="dew-pill" class="wallet dew-pill surface" title="晨露库存，用于催熟作物（2）"><span data-icon="dew"></span><strong id="dew-count">2</strong><span class="sr">滴晨露</span></button>
       <button type="button" id="wallet" class="wallet surface" title="查看叶币并进入林间集市（S）"><span data-icon="coin"></span><strong id="coins">24</strong><span class="sr">叶币，进入集市</span></button>
     </div>
   </header>
+
+  <div id="focus-banner" class="focus-banner surface" role="status" aria-live="polite" hidden>
+    <span data-icon="timer"></span>
+    <span class="focus-meta"><strong id="focus-banner-title">静心专注</strong><time id="focus-banner-time">25:00</time></span>
+    <button type="button" id="focus-stop" class="action focus-stop">提前结束</button>
+  </div>
+
+  <button type="button" id="journal" class="quest-card surface hud" aria-label="查看林间手记">
+    <span class="quest-heading"><span data-icon="book"></span><span>林间手记</span><span class="quest-arrow" aria-hidden="true"></span></span>
+    <span class="quest-body"><span id="quest-title">今日契约</span><span id="quest-num">0/3</span></span>
+    <span class="track"><i id="quest-bar"></i></span>
+  </button>
 
   <div id="float-layer" class="float-layer" aria-hidden="true"></div>
   <div id="world-tip" class="world-tip" aria-hidden="true" hidden></div>
