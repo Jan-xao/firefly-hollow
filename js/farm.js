@@ -21,6 +21,26 @@
     { id: "dusk", name: "黄昏", icon: "sunset", minute: 1120 },
     { id: "night", name: "星夜", icon: "moon", minute: 1320 }
   ];
+  const QUESTS = [
+    { title: "播下第一粒种子", key: "planted", count: 1, reward: 4, tip: "轻点空菜地，挑一包种子。", icon: "seedbag" },
+    { title: "给作物浇一次水", key: "watered", count: 1, reward: 5, tip: "拿起水壶，给生长中的作物浇水。", icon: "can" },
+    { title: "收获三份作物", key: "harvested", count: 3, reward: 8, tip: "有金色标记的作物已经成熟。", icon: "basket" },
+    { title: "给栗栗送一份收成", key: "fed", count: 1, reward: 8, tip: "轻点小狐狸，从行囊里挑一份收成。", icon: "fox" },
+    { title: "亲手收齐三种作物", key: "varieties", count: 3, reward: 16, tip: "种下每一种种子，各收获一次。", icon: "book" }
+  ];
+  const DIMS = {
+    body:  { name: "体魄", tip: "饮水、运动与作息", icon: "sprout" },
+    focus: { name: "专注", tip: "番茄钟与深度学习", icon: "timer" },
+    order: { name: "秩序", tip: "整理、待办与复盘", icon: "book" },
+    mind:  { name: "心境", tip: "阅读、冥想与觉察", icon: "lantern" }
+  };
+  const DIM_IDS = Object.keys(DIMS);
+  const TIERS = {
+    micro:   { name: "微习惯", dimXp: 5, farmXp: 4, coins: 2, dew: 0, halfDew: true, affection: 1 },
+    regular: { name: "常规习惯", dimXp: 12, farmXp: 8, coins: 5, dew: 1, halfDew: false, affection: 3 },
+    deep:    { name: "深度专注", dimXp: 24, farmXp: 14, coins: 10, dew: 2, halfDew: false, affection: 5 }
+  };
+  const TIER_IDS = Object.keys(TIERS);
   const SEASONS = ["春", "夏", "秋", "冬"];
   const DAY = 1440;
   const MINUTE_MS = 1000;
