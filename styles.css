@@ -229,6 +229,13 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .history-date { font-family:var(--mono); color:var(--gold); white-space:nowrap; }
 .history-note { color:var(--muted); flex:1; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
+.focus-presets { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+.focus-preset { border:1px solid #b6b18a50; border-radius:10px; background:#1c322a9c; padding:10px 6px; text-align:center; }
+.focus-preset strong { display:block; font:700 18px/1.2 var(--mono); color:var(--gold); }
+.focus-preset span { font-size:11px; color:var(--muted); }
+.focus-preset.active { border-color:#e2cd95; background:#455741; }
+.focus-live-box { text-align:center; padding:18px 12px; border-radius:12px; border:1px solid #c7ba8655; background:#162b23b8; margin-bottom:14px; }
+.focus-live-time { display:block; font:700 38px/1.1 var(--mono); color:#ffe7a8; margin:8px 0 4px; }
 .summary-strip { display:flex; justify-content:space-between; gap:8px; padding:9px 12px; border-radius:10px; background:#162e2580; border:1px solid #a8af8240; margin-bottom:12px; font-size:12px; color:var(--muted); }
 .summary-strip strong { color:var(--gold); font-family:var(--mono); }
 .item-row.rare-row { border-color:rgba(229,199,124,.55); background:linear-gradient(145deg,rgba(49,64,41,.76),rgba(26,48,38,.78)); }
