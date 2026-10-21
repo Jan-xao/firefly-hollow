@@ -63,6 +63,39 @@
   const emptyDecor = () => ({ windmill: false, lantern: false, jar: false, table: false });
 
   function localDate(ts = Date.now()) {
+    const d = new Date(ts);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+  function dayDiff(a, b) {
+    if (!a || !b) return Infinity;
+    const pa = a.split("-").map(Number), pb = b.split("-").map(Number);
+    if (pa.length !== 3 || pb.length !== 3) return Infinity;
+    const ta = Date.UTC(pa[0], pa[1] - 1, pa[2]);
+    const tb = Date.UTC(pb[0], pb[1] - 1, pb[2]);
+    return Math.round((tb - ta) / 86400000);
+  }
+  function makeHabit(h) {
+    return {
+      id: String(h.id || "h_" + Math.random().toString(36).slice(2, 8)),
+      title: String(h.title || "日常小事").trim().slice(0, 24),
+      dim: DIM_IDS.includes(h.dim) ? h.dim : "mind",
+      tier: TIER_IDS.includes(h.tier) ? h.tier : "regular",
+      mode: ["check", "timer", "note"].includes(h.mode) ? h.mode : "check",
+      targetMin: clamp(whole(h.targetMin, 0), 0, 120),
+      dailyCap: clamp(whole(h.dailyCap, 1), 1, 10),
+      streak: whole(h.streak, 0),
+      bestStreak: whole(h.bestStreak, 0),
+      lastDoneDate: typeof h.lastDoneDate === "string" ? h.lastDoneDate : "",
+      archived: h.archived === true
+    };
+  }
+  function freshDaily(dateStr) {
+    return { date: dateStr, counts: {}, focusMinutes: 0, xpEarned: 0, microHalf: false, sleepChecked: false, mood: null, note: "" };
+  }
+
   function start(now = Date.now()) {
     return {
       version: 2, at: now, minute: 1120, clockRuns: true, clockMode: "auto", weather: "rain", weatherAge: 0,
