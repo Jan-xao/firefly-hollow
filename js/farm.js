@@ -41,6 +41,11 @@
     deep:    { name: "深度专注", dimXp: 24, farmXp: 14, coins: 10, dew: 2, halfDew: false, affection: 5 }
   };
   const TIER_IDS = Object.keys(TIERS);
+  const DEFAULT_HABITS = [
+    { id: "h_water", title: "喝够一杯温水", dim: "body", tier: "micro", mode: "check", targetMin: 0, dailyCap: 3 },
+    { id: "h_focus", title: "静心专注 25 分钟", dim: "focus", tier: "deep", mode: "timer", targetMin: 25, dailyCap: 3 },
+    { id: "h_read",  title: "阅读或写一句今日复盘", dim: "mind", tier: "regular", mode: "note", targetMin: 0, dailyCap: 1 }
+  ];
   const SEASONS = ["春", "夏", "秋", "冬"];
   const DAY = 1440;
   const MINUTE_MS = 1000;
