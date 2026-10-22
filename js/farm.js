@@ -231,6 +231,38 @@
     catch { return false; }
   }
 
+  function rollover(s, now = Date.now()) {
+    const today = localDate(now);
+    if (s.daily.date === today) return false;
+    const prevDate = s.daily.date;
+    const totalDone = Object.values(s.daily.counts).reduce((a, b) => a + b, 0);
+    if (prevDate && (totalDone > 0 || s.daily.focusMinutes > 0 || s.daily.mood || s.daily.note)) {
+      s.history[prevDate] = {
+        done: totalDone, focusMin: s.daily.focusMinutes, mood: s.daily.mood, note: s.daily.note
+      };
+      const keys = Object.keys(s.history).sort();
+      while (keys.length > 28) delete s.history[keys.shift()];
+    }
+    let needTicket = false;
+    for (const h of s.habits) {
+      if (h.archived || !h.streak || !h.lastDoneDate) continue;
+      const gap = dayDiff(h.lastDoneDate, today);
+      if (gap === 2) needTicket = true;
+      else if (gap > 2) h.streak = 0;
+    }
+    if (needTicket) {
+      if (s.profile.restTickets > 0) {
+        s.profile.restTickets--;
+        s.foxEvent = "ticketUsed";
+      } else {
+        for (const h of s.habits) {
+          if (!h.archived && h.lastDoneDate && dayDiff(h.lastDoneDate, today) >= 2) h.streak = 0;
+        }
+      }
+    }
+    s.daily = freshDaily(today);
+    return true;
+  }
 
   // Soil stays damp for the life of the crop. A dry crop grows at 40% speed.
   function grow(s, ms, rainStartsIn = Infinity) {
