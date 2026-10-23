@@ -355,6 +355,17 @@
     s.stats.watered++;
     return { ok: true, text: "浇好水了，生长进度 +25%", icon: "can" };
   }
+  function useDew(s, n) {
+    const p = s.plots[n];
+    if (!p) return fail("这里还是空地，先播下种子再用晨露吧。");
+    if (p.growth >= 1) return fail("作物已经成熟，可以直接收获了。");
+    if (s.dew <= 0) return fail("晨露用完了，完成日常习惯或专注就能收集晨露。");
+    s.dew--;
+    p.wet = true;
+    p.dewed = true;
+    p.growth = Math.min(1, p.growth + 0.35);
+    return { ok: true, text: "滴下晨露，生长进度 +35%" + (p.growth >= 1 ? "，已成熟！" : ""), icon: "dew" };
+  }
   function rareChance(s, p) {
     const phase = calendar(s).phase.id;
     let chance = 0.15;
