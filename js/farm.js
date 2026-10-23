@@ -315,6 +315,24 @@
       phase: PHASES[phase]
     };
   }
+  function sleep(s, now = Date.now()) {
+    rollover(s, now);
+    const next = (Math.floor(s.minute / DAY) + 1) * DAY + 390;
+    advanceGarden(s, (next - s.minute) * MINUTE_MS);
+    s.minute = next;
+    const d = new Date(now);
+    const [bh, bm] = s.profile.bedtime.split(":").map(Number);
+    const nowMin = d.getHours() * 60 + d.getMinutes();
+    const bedMin = bh * 60 + bm;
+    if (!s.daily.sleepChecked && nowMin >= 18 * 60 && nowMin <= bedMin) {
+      s.daily.sleepChecked = true;
+      s.profile.dims.body += TIERS.regular.dimXp;
+      if (s.dew < MAX_DEW) s.dew++;
+      for (const p of s.plots) if (p) p.wet = true;
+      s.foxEvent = "sleepGood";
+      return { ok: true, text: "按时入睡打卡成功！晨露 +1，菜地已获好梦润土。", icon: "sunrise" };
+    }
+    return { ok: true, text: "天亮了，去菜地看看吧。", icon: "sunrise" };
   }
   const fail = text => ({ ok: false, text });
   function plant(s, n, crop) {
