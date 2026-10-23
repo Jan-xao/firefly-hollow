@@ -450,6 +450,26 @@
     for (const id of IDS) { s.goods[id] = 0; s.rareGoods[id] = 0; }
     s.coins += totalCoins;
     return { ok: true, text: "一键售出 " + totalQty + " 份收成，叶币 +" + totalCoins, icon: "coin" };
+  // Habit & growth functions
+  function dimLevel(xp) {
+    return Math.floor(Math.sqrt(Math.max(0, xp) / 10 + 1));
+  }
+  function dimProgress(xp) {
+    const lv = dimLevel(xp);
+    const base = 10 * (lv * lv - 1);
+    const next = 10 * ((lv + 1) * (lv + 1) - 1);
+    const cur = Math.max(0, xp - base);
+    const span = next - base;
+    return { level: lv, current: cur, span, pct: Math.round((cur / span) * 100) };
+  }
+  function activeHabits(s) {
+    return s.habits.filter(h => !h.archived);
+  }
+  function addHabit(s, cfg) {
+    if (activeHabits(s).length >= MAX_HABITS) return fail("契约最多保留 " + MAX_HABITS + " 条，先专注做好眼前的吧。");
+    const title = String(cfg?.title || "").trim().slice(0, 24);
+    if (!title) return fail("请先写下习惯名称。");
+    const h = makeHabit({ ...cfg, title, id: "h_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) });
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
