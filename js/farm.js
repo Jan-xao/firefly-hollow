@@ -527,6 +527,45 @@
       const gap = dayDiff(h.lastDoneDate, today);
       h.streak = (gap === 1 || (gap === 2 && h.streak > 0)) ? h.streak + 1 : 1;
       h.bestStreak = Math.max(h.bestStreak, h.streak);
+      h.lastDoneDate = today;
+      if (h.streak === 3) {
+        const bonusCrop = IDS[Math.floor(Math.random() * IDS.length)];
+        s.seeds[bonusCrop]++;
+        s.foxEvent = "streakMilestone";
+        milestone = " · 连击3天赠" + CROPS[bonusCrop].short + "种子";
+      } else if (h.streak % 7 === 0) {
+        if (s.profile.restTickets < MAX_TICKETS) {
+          s.profile.restTickets++;
+          milestone = " · 连击" + h.streak + "天赠休假券";
+        } else {
+          s.coins += 6;
+          milestone = " · 连击" + h.streak + "天赠6叶币";
+        }
+        s.foxEvent = "streakMilestone";
+      }
+    }
+
+    const r = grantTierReward(s, h.dim, h.tier);
+    const parts = [DIMS[h.dim].name + " +" + r.dimXp];
+    if (r.coins) parts.push("叶币 +" + r.coins);
+    if (r.dew) parts.push("晨露 +" + r.dew);
+    if (r.capped) parts.push("今日田园收益已达上限");
+    return { ok: true, text: "已完成「" + h.title + "」：" + parts.join("，") + milestone, icon: r.dew ? "dew" : "check" };
+  }
+
+  // Focus timer (Pomodoro)
+  function startFocus(s, minutes = 25, habitId = null, label = "静心专注", now = Date.now()) {
+    rollover(s, now);
+    if (s.focus.active) return fail("正在专注中，先完成当前时段吧。");
+    const mins = clamp(whole(minutes, 25), 1, 90);
+    s.focus = {
+      active: true,
+      startedAt: now,
+      durationSec: mins * 60,
+      habitId: habitId || null,
+      label: String(label || "静心专注").trim().slice(0, 20) || "静心专注"
+    };
+    return { ok: true, text: "已开启 " + mins + " 分钟专注，小筑陪你静心片刻。", icon: "timer" };
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
