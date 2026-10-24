@@ -489,6 +489,44 @@
       s.xp += gainedFarmXp;
       s.daily.xpEarned += gainedFarmXp;
       gainedCoins = t.coins;
+      s.coins += gainedCoins;
+      let dewToAdd = t.dew;
+      if (t.halfDew) {
+        if (s.daily.microHalf) { dewToAdd += 1; s.daily.microHalf = false; }
+        else s.daily.microHalf = true;
+      }
+      if (dewToAdd > 0 && s.dew < MAX_DEW) {
+        gainedDew = Math.min(dewToAdd, MAX_DEW - s.dew);
+        s.dew += gainedDew;
+      }
+    }
+    const affRoom = 100 - s.affection;
+    if (affRoom > 0) {
+      s.affection += Math.min(affRoom, t.affection);
+    } else if (gainedFarmXp > 0) {
+      s.coins += t.affection;
+      gainedCoins += t.affection;
+    }
+    return { dimXp: t.dimXp, farmXp: gainedFarmXp, coins: gainedCoins, dew: gainedDew, capped: gainedFarmXp === 0 };
+  }
+  function completeHabit(s, id, now = Date.now(), note = "") {
+    rollover(s, now);
+    const h = s.habits.find(item => item.id === id && !item.archived);
+    if (!h) return fail("未找到这条习惯契约。");
+    const done = s.daily.counts[id] || 0;
+    if (done >= h.dailyCap) return fail("今天已经完成这项契约了，明天继续吧。");
+    const cleanNote = String(note || "").trim().slice(0, 80);
+    if (h.mode === "note" && cleanNote.length < 2) return fail("请写下简短的一句收获或心得再打卡。");
+
+    const today = s.daily.date;
+    s.daily.counts[id] = done + 1;
+    if (cleanNote) s.daily.note = cleanNote;
+
+    let milestone = "";
+    if (h.lastDoneDate !== today) {
+      const gap = dayDiff(h.lastDoneDate, today);
+      h.streak = (gap === 1 || (gap === 2 && h.streak > 0)) ? h.streak + 1 : 1;
+      h.bestStreak = Math.max(h.bestStreak, h.streak);
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
