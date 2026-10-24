@@ -470,6 +470,25 @@
     const title = String(cfg?.title || "").trim().slice(0, 24);
     if (!title) return fail("请先写下习惯名称。");
     const h = makeHabit({ ...cfg, title, id: "h_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) });
+    s.habits.push(h);
+    return { ok: true, text: "已立下契约「" + h.title + "」", icon: "book", habit: h };
+  }
+  function archiveHabit(s, id) {
+    const h = s.habits.find(item => item.id === id && !item.archived);
+    if (!h) return fail("未找到这条契约。");
+    h.archived = true;
+    return { ok: true, text: "已归档契约「" + h.title + "」", icon: "book" };
+  }
+  function grantTierReward(s, dim, tierKey) {
+    const t = TIERS[tierKey] || TIERS.regular;
+    s.profile.dims[dim] += t.dimXp;
+    const room = Math.max(0, DAILY_XP_CAP - s.daily.xpEarned);
+    const gainedFarmXp = Math.min(room, t.farmXp);
+    let gainedCoins = 0, gainedDew = 0;
+    if (gainedFarmXp > 0) {
+      s.xp += gainedFarmXp;
+      s.daily.xpEarned += gainedFarmXp;
+      gainedCoins = t.coins;
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
