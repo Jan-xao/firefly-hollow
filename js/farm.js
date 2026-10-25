@@ -613,6 +613,17 @@
 
   const bond = s => s.affection >= 75 ? "形影不离" : s.affection >= 40 ? "溪畔伙伴" : s.affection >= 10 ? "渐渐熟悉" : "初次相识";
   const level = s => Math.floor(s.xp / 24) + 1;
+  }
+  function award(s) {
+    let reward = 0;
+    while (s.chapters < QUESTS.length) {
+      const q = QUESTS[s.chapters];
+      if (count(s, q) < q.count) break;
+      s.chapters++; s.coins += q.reward; reward += q.reward;
+    }
+    checkMail(s);
+    return reward;
+  }
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
