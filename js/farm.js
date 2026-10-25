@@ -566,6 +566,44 @@
       label: String(label || "静心专注").trim().slice(0, 20) || "静心专注"
     };
     return { ok: true, text: "已开启 " + mins + " 分钟专注，小筑陪你静心片刻。", icon: "timer" };
+  }
+  function focusRemaining(s, now = Date.now()) {
+    if (!s.focus.active) return 0;
+    const elapsed = Math.max(0, Math.floor((now - s.focus.startedAt) / 1000));
+    return Math.max(0, s.focus.durationSec - elapsed);
+  }
+  function finishFocus(s, now = Date.now()) {
+    if (!s.focus.active) return fail("当前没有进行中的专注。");
+    rollover(s, now);
+    const mins = Math.max(1, Math.round(s.focus.durationSec / 60));
+    const linkedId = s.focus.habitId;
+    s.focus.active = false;
+    s.focus.startedAt = 0;
+    s.daily.focusMinutes += mins;
+    s.foxEvent = "focusDone";
+    if (s.weather === "rain") s.weather = "clear";
+
+    if (linkedId) {
+      const h = s.habits.find(item => item.id === linkedId && !item.archived);
+      if (h && (s.daily.counts[linkedId] || 0) < h.dailyCap) {
+        const res = completeHabit(s, linkedId, now);
+        s.foxEvent = "focusDone";
+        return { ok: true, text: "专注 " + mins + " 分钟完成！" + res.text, icon: "dew" };
+      }
+    }
+    const tier = mins >= 25 ? "deep" : "regular";
+    const r = grantTierReward(s, "focus", tier);
+    const parts = ["专注 +" + r.dimXp];
+    if (r.coins) parts.push("叶币 +" + r.coins);
+    if (s.decor?.table) { s.coins += 4; parts.push("茶桌 +4 叶币"); }
+    if (r.dew) parts.push("晨露 +" + r.dew);
+    return { ok: true, text: "专注 " + mins + " 分钟完成！" + parts.join("，"), icon: "dew" };
+  }
+  function cancelFocus(s) {
+    if (!s.focus.active) return fail("当前没有进行中的专注。");
+    s.focus.active = false;
+    s.focus.startedAt = 0;
+    return { ok: true, text: "已提前结束本次专注，随时可以重新开始。", icon: "timer" };
 
   window.Farm = {
     KEY, CROPS, IDS, DECOR, DECOR_IDS, LETTERS, LETTER_IDS, PHASES, WEATHER, WEATHER_PARAMS, QUESTS, DIMS, DIM_IDS, TIERS, TIER_IDS, MOODS, MOOD_IDS,
