@@ -392,6 +392,68 @@
         <label class="form-field"><span>习惯名称</span><input type="text" name="title" class="field-input" placeholder="例如：拉伸 10 分钟、背 20 个单词" maxlength="24" required></label>
         <div class="form-grid">
           <label class="form-field"><span>成长维度</span><select name="dim" class="field-select">${Farm.DIM_IDS.map(d=>'<option value="'+d+'">'+Farm.DIMS[d].name+'（'+Farm.DIMS[d].tip+'）</option>').join("")}</select></label>
+          <label class="form-field"><span>投入档位</span><select name="tier" class="field-select">${Farm.TIER_IDS.map(t=>'<option value="'+t+'">'+Farm.TIERS[t].name+'</option>').join("")}</select></label>
+          <label class="form-field"><span>完成方式</span><select name="mode" class="field-select"><option value="check">一键勾选</option><option value="timer">番茄专注</option><option value="note">写一句心得</option></select></label>
+          <label class="form-field"><span>每日次数上限</span><select name="dailyCap" class="field-select"><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="5">5 次</option></select></label>
+        </div>
+        <div class="habit-note-row">${action("habit-save","保存契约","",false,"primary")}${action("habit-toggle-form","取消")}</div>
+      </form>`:action("habit-toggle-form","+ 立下新契约","",list.length>=Farm.MAX_HABITS,"full");
+
+      return tabs+strip+'<div class="item-list">'+rows+'</div>'+addForm+
+        '<p class="footnote">完成习惯可收集晨露（按 5 催熟菜地 +35%）。连击满 7 天赠送细雨休假券，漏签自动保连击。</p>';
+    }
+
+    if(journalTab==="growth"){
+      const xp=s.xp%24;
+      const dimsHtml=Farm.DIM_IDS.map(id=>{
+        const d=Farm.DIMS[id], p=Farm.dimProgress(s.profile.dims[id]);
+        return '<div class="dim-card"><div class="dim-head"><strong>'+d.name+'</strong><span>Lv.'+p.level+'</span></div>'+
+          track(p.pct)+'<div class="dim-sub"><span>'+d.tip+'</span><span>'+p.current+'/'+p.span+'</span></div></div>';
+      }).join("");
+      const histKeys=Object.keys(s.history).sort().reverse().slice(0,5);
+      const histHtml=histKeys.length?histKeys.map(day=>{
+        const item=s.history[day];
+        const moodStr=item.mood?(" · "+Farm.MOODS[item.mood].name):"";
+        return '<div class="history-row"><span class="history-date">'+day.slice(5)+'</span><span>打卡 '+item.done+' 次 · 专注 '+item.focusMin+'m'+moodStr+'</span><span class="history-note">'+esc(item.note||"")+'</span></div>';
+      }).join(""):'<p class="intro">跨日后这里会记录你最近 28 天的林间足迹。</p>';
+      return tabs+'<div class="stat-box">'+icon("sprout")+'<div class="item-copy"><span class="item-name">农场等级 '+Farm.level(s)+' · 今日专注 '+s.daily.focusMinutes+' 分钟</span>'+
+        track(xp/24*100)+'</div><span class="counter">'+xp+' / 24</span></div>'+
+        '<span class="section-name">四维个人成长</span><div class="dim-grid">'+dimsHtml+'</div>'+
+        '<span class="section-name">近期足迹（保留 28 天）</span>'+histHtml+
+        '<p class="footnote">今日田园习惯收益：'+s.daily.xpEarned+' / '+Farm.DAILY_XP_CAP+' XP（达上限后仍累计维度经验与连击）。</p>';
+    }
+
+    const xp=s.xp%24;
+    return tabs+'<div class="stat-box">'+icon("sprout")+ '<div class="item-copy"><span class="item-name">农场等级 '+Farm.level(s)+'</span>'+track(xp/24*100)+'</div><span class="counter">'+xp+' / 24</span></div>'+
+      Farm.QUESTS.map((q,i)=>{
+        const done=i<s.chapters, active=i===s.chapters;
+        return '<div class="chapter-row '+(done?"done":active?"current":"locked")+'">'+icon(done?"check":q.icon,"chapter-art")+
+          details(q.title,active?q.tip:done?"已领取 "+q.reward+" 叶币":"奖励 "+q.reward+" 叶币")+
+          '<span class="counter">'+(done?"✓":Farm.count(s,q)+"/"+q.count)+'</span></div>';
+      }).join("");
+  }
+  function focusPanel(){
+    if(s.focus.active){
+      const rem=Farm.focusRemaining(s,Date.now());
+      return '<div class="focus-live-box"><span class="pill-tag">'+esc(s.focus.label)+'</span>'+
+        '<strong class="focus-live-time" id="focus-panel-time">'+fmtSec(rem)+'</strong>'+
+        '<p class="intro">专注完成后自动收获晨露、叶币与专注维度经验。</p></div>'+
+        action("focus-quiet","切入静赏风景专注","",false,"full primary")+
+        action("focus-cancel","提前结束本次专注","",false,"full");
+    }
+    const timerHabits=Farm.activeHabits(s).filter(h=>h.mode==="timer");
+    const habitOpts='<option value="">自由专注（独立结算）</option>'+timerHabits.map(h=>
+      '<option value="'+esc(h.id)+'" '+(focusHabitId===h.id?"selected":"")+'>关联契约：'+esc(h.title)+'</option>'
+    ).join("");
+    return '<p class="intro">挑一段不被打扰的光阴，听着林间细雨完成现实中的专注任务。</p>'+
+      '<div class="focus-presets">'+[15,25,45].map(m=>
+        '<button type="button" class="focus-preset '+(focusMin===m?"active":"")+'" data-action="focus-preset" data-min="'+m+'"><strong>'+m+'m</strong><span>'+(m===15?"轻度热身":m===25?"标准番茄":"深度心流")+'</span></button>'
+      ).join("")+'</div>'+
+      '<div class="habit-form"><label class="form-field"><span>专注主题</span><input type="text" id="focus-title-input" class="field-input" value="'+esc(s.focus.label||"静心专注")+'" maxlength="20"></label>'+
+      '<label class="form-field"><span>关联习惯契约</span><select id="focus-habit-select" class="field-select">'+habitOpts+'</select></label></div>'+
+      action("focus-start","开启 "+focusMin+" 分钟专注并静赏","",false,"full primary")+
+      '<p class="footnote">开启后会自动进入静赏风景，刷新或切换标签页也不会中断计时。</p>';
+  }
   const panels={seeds:seedPanel,bag:bagPanel,shop:shopPanel,journal:journalPanel,sky:skyPanel,fox:foxPanel,home:homePanel,mail:mailPanel,help:helpPanel,focus:focusPanel};
   function paintPanel(){
     const focused=body.contains(document.activeElement)?{...document.activeElement.dataset}:null;
