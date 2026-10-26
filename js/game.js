@@ -330,6 +330,37 @@
       '<div class="item-list">'+listHtml+'</div>'+cartBar+sellAllBtn+
       '<p class="footnote">'+note+'</p>';
   }
+  function journalPanel(){
+    const tabs='<div class="bag-top"><div class="panel-tabs" aria-label="手记分页">'+
+      [["habits","每日契约"],["growth","成长档案"],["quests","林间章回"],["atlas","博物志"]].map(([t,lbl])=>
+        '<button class="tab '+(journalTab===t?"active":"")+'" aria-pressed="'+(journalTab===t)+'" data-action="journal-tab" data-tab="'+t+'">'+lbl+'</button>'
+      ).join("")+'</div></div>';
+
+    if(journalTab==="atlas"){
+      const normalUnlocked=Farm.IDS.filter(id=>s.collected[id]>0).length;
+      const rareUnlocked=Farm.IDS.filter(id=>s.rareCollected[id]>0).length;
+      const cropCount=normalUnlocked+rareUnlocked;
+      const decorCount=Farm.DECOR_IDS.filter(id=>s.decor[id]).length;
+      const pct=Math.round(((cropCount+decorCount)/10)*100);
+      const cropCards=Farm.IDS.flatMap(id=>{
+        const c=crops[id], nOk=s.collected[id]>0, rOk=s.rareCollected[id]>0;
+        return [
+          '<div class="atlas-card '+(nOk?"":"locked")+'">'+icon(c.icon,"atlas-art")+'<div class="atlas-copy"><strong>'+(nOk?c.name:"未发现作物")+'</strong><span>'+
+            (nOk?"已收获 "+s.collected[id]+" 份 · 售价 "+c.sell:"种下并收获后点亮")+'</span></div></div>',
+          '<div class="atlas-card rare '+(rOk?"":"locked")+'">'+icon(c.icon,"atlas-art")+'<div class="atlas-copy"><strong>'+(rOk?"✨ "+c.rareName:"稀有变种·???")+'</strong><span>'+
+            (rOk?c.rareTip+" · 售价 "+c.rareSell:"晨露催熟或星夜收获提升概率")+'</span></div></div>'
+        ];
+      }).join("");
+      const decorCards=Farm.DECOR_IDS.map(id=>{
+        const item=Farm.DECOR[id], ok=Boolean(s.decor[id]);
+        return '<div class="atlas-card '+(ok?"rare":"locked")+'">'+icon(item.icon,"atlas-art")+'<div class="atlas-copy"><strong>'+item.name+'</strong><span>'+
+          (ok?item.tip:"可在林间集市购置（"+item.cost+" 叶币）")+'</span></div></div>';
+      }).join("");
+      return tabs+'<div class="summary-strip"><span>作物图鉴 <strong>'+cropCount+'/6</strong></span><span>风物收藏 <strong>'+decorCount+'/4</strong></span><span>总收集 <strong>'+pct+'%</strong></span></div>'+
+        '<div class="atlas-progress">'+track(pct)+'</div>'+
+        '<span class="section-name">田园作物与稀有变种</span><div class="atlas-grid">'+cropCards+'</div>'+
+        '<span class="section-name">小筑风物收藏</span><div class="atlas-grid">'+decorCards+'</div>';
+    }
   const panels={seeds:seedPanel,bag:bagPanel,shop:shopPanel,journal:journalPanel,sky:skyPanel,fox:foxPanel,home:homePanel,mail:mailPanel,help:helpPanel,focus:focusPanel};
   function paintPanel(){
     const focused=body.contains(document.activeElement)?{...document.activeElement.dataset}:null;
