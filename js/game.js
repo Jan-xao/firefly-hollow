@@ -512,6 +512,46 @@
       case "shop-tab": shopTab=tab;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
       case "journal-tab": journalTab=tab;showAddHabit=false;$("panel-message").hidden=true;if(s.sound)audio.chime("click");paintPanel();return;
       case "habit-toggle-form": showAddHabit=!showAddHabit;paintPanel();return;
+      case "habit-save": {
+        const form=body.querySelector("#habit-form");if(!form)return;
+        const fd=new FormData(form);
+        const res=Farm.addHabit(s,{
+          title:fd.get("title"), dim:fd.get("dim"), tier:fd.get("tier"),
+          mode:fd.get("mode"), dailyCap:Number(fd.get("dailyCap")),
+          targetMin:fd.get("mode")==="timer"?25:0
+        });
+        if(res.ok)showAddHabit=false;
+        finish(res);return;
+      }
+      case "habit-done": {
+        const noteEl=body.querySelector('[data-note-for="'+id+'"]');
+        const note=noteEl?noteEl.value:"";
+        finish(Farm.completeHabit(s,id,Date.now(),note),"heart","fox");return;
+      }
+      case "habit-del": finish(Farm.archiveHabit(s,id));return;
+      case "habit-focus": {
+        const h=Farm.activeHabits(s).find(x=>x.id===id);
+        focusHabitId=id; focusMin=h?.targetMin||25; s.focus.label=h?.title||"静心专注";
+        openPanel("focus");return;
+      }
+      case "focus-preset": focusMin=Number(min)||25;paintPanel();return;
+      case "focus-start": {
+        const titleInput=body.querySelector("#focus-title-input");
+        const habitSel=body.querySelector("#focus-habit-select");
+        const lbl=titleInput?titleInput.value:"静心专注";
+        const hid=habitSel?habitSel.value||null:null;
+        const res=Farm.startFocus(s,focusMin,hid,lbl,Date.now());
+        if(res.ok){
+          closePanel();
+          if(!quiet)toggleQuiet();
+        }
+        finish(res);return;
+      }
+      case "focus-quiet": closePanel();if(!quiet)toggleQuiet();return;
+      case "focus-cancel": {
+        const res=Farm.cancelFocus(s);
+        closePanel();finish(res);return;
+      }
       case "sell": case "buy": case "quick-buy": {
         const isSell=act==="sell", delta=isSell?crops[crop].sell:crops[crop].buy;
         const fromShop=act==="buy" && panel==="shop";
