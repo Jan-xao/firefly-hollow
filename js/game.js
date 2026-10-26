@@ -361,6 +361,37 @@
         '<span class="section-name">田园作物与稀有变种</span><div class="atlas-grid">'+cropCards+'</div>'+
         '<span class="section-name">小筑风物收藏</span><div class="atlas-grid">'+decorCards+'</div>';
     }
+
+    if(journalTab==="habits"){
+      const list=Farm.activeHabits(s), hs=Farm.habitSummary(s);
+      const strip='<div class="summary-strip"><span>今日契约 <strong>'+hs.done+'/'+hs.total+'</strong></span><span>晨露 <strong>'+s.dew+'/'+Farm.MAX_DEW+'</strong></span><span>休假券 <strong>'+s.profile.restTickets+'/'+Farm.MAX_TICKETS+'</strong></span></div>';
+      const rows=list.length?list.map(h=>{
+        const done=s.daily.counts[h.id]||0, finished=done>=h.dailyCap;
+        const dim=Farm.DIMS[h.dim], tier=Farm.TIERS[h.tier];
+        const btn=finished
+          ? action("noop","已完成","",true)
+          : h.mode==="timer"
+            ? action("habit-focus","去专注",'data-id="'+esc(h.id)+'"',false,"primary")
+            : h.mode==="note"
+              ? ""
+              : action("habit-done","打卡",'data-id="'+esc(h.id)+'"',false,"primary");
+        const noteRow=(!finished && h.mode==="note")
+          ? '<div class="habit-note-row"><input type="text" class="field-input" data-note-for="'+esc(h.id)+'" placeholder="写一句今日收获或复盘…" maxlength="80">'+action("habit-done","打卡",'data-id="'+esc(h.id)+'"',false,"primary")+'</div>'
+          : "";
+        return '<div class="habit-card '+(finished?"done":"")+'"><div class="habit-top">'+
+          '<div class="item-copy"><span class="item-name">'+esc(h.title)+'</span><div class="habit-meta">'+
+          '<span class="pill-tag">'+dim.name+' · '+tier.name+'</span>'+
+          (h.streak?'<span class="pill-tag streak">连击 '+h.streak+' 天</span>':'')+
+          '<span class="pill-tag">'+done+'/'+h.dailyCap+'</span>'+
+          '</div></div>'+btn+
+          '<button type="button" class="habit-del" data-action="habit-del" data-id="'+esc(h.id)+'" title="归档此习惯" aria-label="归档'+esc(h.title)+'">×</button>'+
+          '</div>'+noteRow+'</div>';
+      }).join(""):'<p class="intro">还没有立下习惯契约，点击下方添加一条吧。</p>';
+
+      const addForm=showAddHabit?`<form class="habit-form" id="habit-form">
+        <label class="form-field"><span>习惯名称</span><input type="text" name="title" class="field-input" placeholder="例如：拉伸 10 分钟、背 20 个单词" maxlength="24" required></label>
+        <div class="form-grid">
+          <label class="form-field"><span>成长维度</span><select name="dim" class="field-select">${Farm.DIM_IDS.map(d=>'<option value="'+d+'">'+Farm.DIMS[d].name+'（'+Farm.DIMS[d].tip+'）</option>').join("")}</select></label>
   const panels={seeds:seedPanel,bag:bagPanel,shop:shopPanel,journal:journalPanel,sky:skyPanel,fox:foxPanel,home:homePanel,mail:mailPanel,help:helpPanel,focus:focusPanel};
   function paintPanel(){
     const focused=body.contains(document.activeElement)?{...document.activeElement.dataset}:null;
