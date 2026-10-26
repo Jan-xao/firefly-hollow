@@ -454,6 +454,24 @@
       action("focus-start","开启 "+focusMin+" 分钟专注并静赏","",false,"full primary")+
       '<p class="footnote">开启后会自动进入静赏风景，刷新或切换标签页也不会中断计时。</p>';
   }
+  function homePanel(){
+    const d=Farm.calendar(s);
+    return '<div class="stat-box">'+icon("lantern")+details("小筑的第 "+d.day+" 天","农场等级 "+Farm.level(s)+" · 累计收获 "+s.stats.harvested+" 份")+'</div>'+
+      '<p class="intro">在小屋歇一晚。醒来时是次日清晨，菜地里的作物也会继续生长。每晚 18:00 至 '+s.profile.bedtime+' 间休息可触发「好梦晨露」打卡。</p>'+
+      action("rest","休息到明早","",false,"full primary")+
+      action("toggle-lights",s.lightsOn===false?"点亮小屋暖灯":"进入关灯模式","",false,"full")+
+      '<p class="footnote">'+
+      (storageOK?"进度已保存在此浏览器，离开期间作物与专注钟也会持续推进。":"此浏览器暂时无法保存，当前进度仅在本次游玩中有效。")+'</p>';
+  }
+  function helpPanel(){
+    return [
+      ["book","在「林间手记」立下现实习惯契约，完成打卡可积累四维成长、叶币与晨露。"],
+      ["dew","按 2 切换「晨露」轻点菜地，可润湿土壤并立即推进 35% 生长进度。"],
+      ["timer","点击顶部「专注」（快捷键 F）开启 15/25/45 分钟番茄钟，听着细雨完成专注任务。"],
+      ["fox","点击小狐狸栗栗记录今日心情，它会根据你的情绪、专注和连击天数给出不同陪伴话语。"]
+    ].map(([i,tip])=>'<div class="help-row">'+icon(i)+'<p class="help-text">'+tip+'</p></div>').join("")+
+      '<p class="keys">1–2 切换工具　F 专注　B 行囊　S 集市<br>J 手记　T 天气　L 关灯　M 声音　V 静赏　H 指南</p>';
+  }
   const panels={seeds:seedPanel,bag:bagPanel,shop:shopPanel,journal:journalPanel,sky:skyPanel,fox:foxPanel,home:homePanel,mail:mailPanel,help:helpPanel,focus:focusPanel};
   function paintPanel(){
     const focused=body.contains(document.activeElement)?{...document.activeElement.dataset}:null;
