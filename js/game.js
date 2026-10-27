@@ -617,6 +617,10 @@
     const key=e.key.toLowerCase();
     if(quiet){if(key==="v"||key==="escape"){e.preventDefault();toggleQuiet();}else if(key==="l"){e.preventDefault();toggleLights();}else if(key==="m"){e.preventDefault();toggleSoundButton();}return;}
     if("12".includes(key)&&key.length===1){e.preventDefault();chooseTool(toolNames[Number(key)-1]);return;}
+    if(key==="v"){toggleQuiet();return;}
+    const target={b:"bag",s:"shop",j:"journal",t:"sky",h:"help",f:"focus"}[key];
+    if(target){e.preventDefault();openPanel(target);}
+  });
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
