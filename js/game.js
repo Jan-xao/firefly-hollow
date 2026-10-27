@@ -588,6 +588,22 @@
         finish({ok:true,text:"已切换为"+crops[crop].name+"种子",icon:"seedbag"});return;
       }
       case "rest": {const r=Farm.sleep(s,Date.now());closePanel();finish(r,null,null,{sound:"dew"});return;}
+  function toggleQuiet(){
+    quiet=!quiet;
+    $("game").classList.toggle("quiet",quiet);$("leave-view").hidden=!quiet;$("spots").inert=quiet;
+    showTip("");if(scene)scene.hover="";$("notice").hidden=true;
+    (quiet?$("leave-view"):$("view-mode")).focus({preventScroll:true});
+  }
+  $("toolbelt").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b)chooseTool(b.dataset.tool);});
+  $("dew-pill").addEventListener("click",()=>chooseTool("dew"));
+  $("focus-stop").addEventListener("click",()=>{
+    sync();const res=Farm.cancelFocus(s);
+    if(quiet)toggleQuiet();
+    finish(res);
+  });
+  for(const [el,name,arg] of [
+    ["clock-button","sky"],["sky-button","sky"],["journal","journal","habits"],["bag","bag"],["shop","shop"],["wallet","shop"],["help","help"],["seed-choice","seeds"],["focus-pill","focus"]
+  ])$(el).addEventListener("click",()=>openPanel(name,arg));
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
