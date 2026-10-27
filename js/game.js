@@ -604,6 +604,14 @@
   for(const [el,name,arg] of [
     ["clock-button","sky"],["sky-button","sky"],["journal","journal","habits"],["bag","bag"],["shop","shop"],["wallet","shop"],["help","help"],["seed-choice","seeds"],["focus-pill","focus"]
   ])$(el).addEventListener("click",()=>openPanel(name,arg));
+  $("view-mode").addEventListener("click",toggleQuiet);$("leave-view").addEventListener("click",toggleQuiet);
+  $("close-panel").addEventListener("click",closePanel);
+  dialog.addEventListener("cancel",e=>{e.preventDefault();closePanel();});
+  dialog.addEventListener("click",e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel();
+  });
   const spotsStyle=$("spots").style;
   for(const [op,name,hx,hy] of [
     ["plant","seedbag",26,26],["water","can",12,30],["harvest","basket",26,26],["dew","dew",26,26],["care","hand",22,20],["shop","shop",26,26],["mail","mail",26,26]
