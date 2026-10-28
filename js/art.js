@@ -93,6 +93,19 @@
       ".VHHHLGVLHGGV.....",".VLJHHLGLGVV......","..VGLLGGGV........","...VVGGGV.........",
       "......VGV.........","......VGV.........","......VGV.........",".....DBBBD........"
     ],
+    fox: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOOOKOOKORK....","KWWWSK..KROOWWWWWWWWOK....",
+      "KWWOAOK.KROWIWWKKWWIOK....",".KSOAORK.KOOWWWSWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    heart: [
+      "..DDD..DDD..",".DhehDDhehD.","DheeehheehhD","DheeheeehhhD","DheeeeehhhhD",".DheeehhhhD.",
+      "..DheehhhD..","...DhhhhD...","....DhhD....",".....DD....."
+    ],
     windmill: [
       "......DD......",".DD..DBBD..DD.",".DAADDBBDDAAD.","..DAADNNDAAD..",
       "...DANNANAD...","....DBYYBD....","...DANNANAD...","..DAADNNDAAD..",
