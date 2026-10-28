@@ -130,6 +130,20 @@
       "DBNNNNNNNNNNBD",".DDDDDDDDDDDD.","..DBB....BBD..","..DBB....BBD..",
       "..DDD....DDD.."
     ],
+    mail: [
+      "..DDDDDDDDDDDD..",
+      ".DWWWWWWWWWWWWD.",
+      ".DWWDDDDDDDDWWD.",
+      ".DWDWWWWWWWWDWD.",
+      ".DWWDWWhhWWDWWD.",
+      ".DWWWDhhhWDWWWD.",
+      ".DWWWDhXhWDWWWD.",
+      ".DWWWDWWWWWDWWD.",
+      ".DWDWWWWWWWWDWD.",
+      ".DWWWWWWWWWWWWD.",
+      "..DDDDDDDDDDDD.."
+    ]
+  };
   const sprites = new Map();
   const cursors = new Map();
   function sprite(rows) {
