@@ -565,6 +565,23 @@
     for (const id of IDS) { s.goods[id] = 0; s.rareGoods[id] = 0; }
     s.coins += totalCoins;
     return { ok: true, text: "一键售出 " + totalQty + " 份收成，叶币 +" + totalCoins, icon: "coin" };
+  }
+  function pet(s, now) {
+    s.lastFoxInteract = now;
+    if (now - s.lastPet < 15000) return fail("栗栗正舒服地眯着眼睛。");
+    if (s.affection >= 100) return fail("栗栗亲昵地蹭了蹭你的手。");
+    const gain = Math.min(2 + (s.decor?.table ? 2 : 0), 100 - s.affection);
+    s.lastPet = now; s.affection += gain;
+    return { ok: true, text: "栗栗蹭了蹭你的手，亲密度 +" + gain, icon: "heart" };
+  }
+  function feed(s, crop, now = Date.now()) {
+    if (!["carrot", "berry"].includes(crop) || !s.goods[crop]) return fail("先从菜地里收获一份萝卜或莓果吧。");
+    if (s.affection >= 100) return fail("栗栗吃饱了，正依偎在你身边。");
+    const gain = Math.min(8 + (s.decor?.table ? 2 : 0), 100 - s.affection);
+    s.goods[crop]--; s.stats.fed++; s.affection += gain;
+    s.lastFoxInteract = now;
+    return { ok: true, text: "栗栗收下了" + CROPS[crop].name + "，亲密度 +" + gain, icon: "heart" };
+  }
   // Habit & growth functions
   function dimLevel(xp) {
     return Math.floor(Math.sqrt(Math.max(0, xp) / 10 + 1));
