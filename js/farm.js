@@ -41,6 +41,46 @@
     deep:    { name: "深度专注", dimXp: 24, farmXp: 14, coins: 10, dew: 2, halfDew: false, affection: 5 }
   };
   const TIER_IDS = Object.keys(TIERS);
+  const MOODS = {
+    calm:    { name: "平静", tag: "微风缓流" },
+    happy:   { name: "开心", tag: "晴日生辉" },
+    tired:   { name: "疲惫", tag: "歇脚听雨" },
+    anxious: { name: "焦虑", tag: "慢下来吧" }
+  };
+  const MOOD_IDS = Object.keys(MOODS);
+  const LETTERS = {
+    welcome: {
+      id: "welcome", title: "初见小筑", from: "小狐狸 · 栗栗", icon: "fox",
+      tip: "来到萤溪小筑的第一天收到",
+      body: "欢迎来到萤溪小筑！门口的几块菜地我已经替你松过土了。不用着急赶路，想种花就种花，想听雨就发会儿呆，我一直都在溪边陪你。",
+      check: () => true
+    },
+    first_rare: {
+      id: "first_rare", title: "星辉下的收成", from: "溪畔花匠", icon: "spark",
+      tip: "首次收获任意稀有变异作物",
+      body: "听说你在萤溪的土里种出了会发光的稀有作物！那是清晨的露水与夜晚的微光一同留下的礼物，记得把这份惊喜记进林间博物志里。",
+      check: s => IDS.some(id => (s.rareCollected?.[id] || 0) > 0)
+    },
+    decor_collector: {
+      id: "decor_collector", title: "风车与灯火", from: "猫头鹰邮差", icon: "lantern",
+      tip: "在集市购置至少 2 件小筑风物",
+      body: "昨晚飞过小筑屋顶时，看见木风车正吱呀呀地转动，石灯笼把溪边照得暖融融的。这里越来越像一个真正安稳的小家了。",
+      check: s => DECOR_IDS.filter(id => s.decor?.[id]).length >= 2
+    },
+    focus_friend: {
+      id: "focus_friend", title: "静水光阴", from: "小狐狸 · 栗栗", icon: "timer",
+      tip: "累计专注达到 25 分钟",
+      body: "你安静做事的时候，时间好像也跟着慢了下来。连溪里的萤火虫都喜欢趴在窗台外，陪着你一起把一段专注好好走完。",
+      check: s => (s.daily?.focusMinutes || 0) >= 25 || Object.values(s.history || {}).some(h => (h.focusMin || 0) >= 25)
+    },
+    bond_deep: {
+      id: "bond_deep", title: "溪畔的约定", from: "小狐狸 · 栗栗", icon: "heart",
+      tip: "与栗栗的亲密度达到 30",
+      body: "谢谢你每天都来看我、和我分享心情。不管是晴朗还是细雨，只要你在小筑点起那盏灯，我就永远不会孤单。",
+      check: s => (s.affection || 0) >= 30
+    }
+  };
+  const LETTER_IDS = Object.keys(LETTERS);
   const DEFAULT_HABITS = [
     { id: "h_water", title: "喝够一杯温水", dim: "body", tier: "micro", mode: "check", targetMin: 0, dailyCap: 3 },
     { id: "h_focus", title: "静心专注 25 分钟", dim: "focus", tier: "deep", mode: "timer", targetMin: 25, dailyCap: 3 },
