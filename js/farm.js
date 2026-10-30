@@ -743,6 +743,31 @@
     s.daily.mood = mood;
     return { ok: true, text: "已记录今日心情：" + MOODS[mood].name, icon: "heart" };
   }
+  function foxTalk(s, lastLine = "", now = Date.now()) {
+    const active = activeHabits(s);
+    const maxStreak = active.reduce((m, h) => Math.max(m, h.streak), 0);
+    const mins = s.daily.focusMinutes;
+    const prefix = s.affection >= 75 ? "栗栗安心地把下巴搁在你手心里："
+      : s.affection >= 40 ? "栗栗晃着蓬松的尾巴靠在你身旁："
+      : s.affection >= 10 ? "栗栗小跑过来蹭了蹭你的靴子："
+      : "栗栗歪着脑袋看你：";
+
+    if (s.foxEvent && FOX_LINES.event[s.foxEvent]) {
+      const pool = FOX_LINES.event[s.foxEvent];
+      const tag = s.foxEvent === "focusDone" ? "专注回响" : s.foxEvent === "ticketUsed" ? "细雨撑伞" : s.foxEvent === "sleepGood" ? "好梦晨露" : "连击纪念";
+      const candidates = pool.length > 1 ? pool.filter(t => t !== lastLine) : pool;
+      const raw = candidates[Math.floor(Math.random() * candidates.length)];
+      return { prefix, line: raw.replace("{minutes}", String(mins || Math.round(s.focus.durationSec / 60))).replace("{streak}", String(maxStreak || 1)), tag, whisper: false };
+    }
+    if (s.daily.mood && FOX_LINES.mood[s.daily.mood] && Math.random() < 0.45) {
+      const pool = FOX_LINES.mood[s.daily.mood];
+      const candidates = pool.length > 1 ? pool.filter(t => t !== lastLine) : pool;
+      return { prefix, line: candidates[Math.floor(Math.random() * candidates.length)], tag: "今日心情 · " + MOODS[s.daily.mood].name, whisper: false };
+    }
+    if (Math.random() < 0.65) {
+      const amb = foxAmbientLine(s, now, lastLine);
+      return { prefix: amb.whisper ? "栗栗凑近了些，压低声音：" : prefix, line: amb.line, tag: amb.tag, whisper: amb.whisper };
+  }
   function habitSummary(s) {
     const list = activeHabits(s);
     const done = list.filter(h => (s.daily.counts[h.id] || 0) >= h.dailyCap).length;
