@@ -767,6 +767,30 @@
     if (Math.random() < 0.65) {
       const amb = foxAmbientLine(s, now, lastLine);
       return { prefix: amb.whisper ? "栗栗凑近了些，压低声音：" : prefix, line: amb.line, tag: amb.tag, whisper: amb.whisper };
+    }
+
+    let pool = FOX_LINES.ambient[s.weather] || FOX_LINES.ambient.rain;
+    let tag = "溪畔闲聊";
+    if (mins >= 60) {
+      pool = FOX_LINES.focus.high; tag = "今日专注";
+    } else if (mins >= 25) {
+      pool = FOX_LINES.focus.mid; tag = "今日专注";
+    } else if (maxStreak >= 14) {
+      pool = FOX_LINES.streak.long; tag = "长久相伴";
+    } else if (maxStreak >= 7) {
+      pool = FOX_LINES.streak.mid; tag = "习惯成林";
+    } else if (maxStreak >= 3) {
+      pool = FOX_LINES.streak.early; tag = "初露新芽";
+    } else if (mins === 0) {
+      pool = FOX_LINES.focus.zero; tag = "专注邀约";
+    }
+
+    const candidates = pool.length > 1 ? pool.filter(t => t !== lastLine) : pool;
+    const raw = candidates[Math.floor(Math.random() * candidates.length)];
+    const line = raw
+      .replace("{minutes}", String(mins || Math.round(s.focus.durationSec / 60)))
+      .replace("{streak}", String(maxStreak || 1));
+    return { prefix, line, tag, whisper: false };
   }
   function habitSummary(s) {
     const list = activeHabits(s);
