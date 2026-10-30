@@ -737,6 +737,12 @@
     s.focus.startedAt = 0;
     return { ok: true, text: "已提前结束本次专注，随时可以重新开始。", icon: "timer" };
   }
+  function setMood(s, mood, now = Date.now()) {
+    rollover(s, now);
+    if (!MOOD_IDS.includes(mood)) return fail("请选择一种心情。");
+    s.daily.mood = mood;
+    return { ok: true, text: "已记录今日心情：" + MOODS[mood].name, icon: "heart" };
+  }
   function habitSummary(s) {
     const list = activeHabits(s);
     const done = list.filter(h => (s.daily.counts[h.id] || 0) >= h.dailyCap).length;
