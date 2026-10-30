@@ -800,6 +800,27 @@
 
   const bond = s => s.affection >= 75 ? "形影不离" : s.affection >= 40 ? "溪畔伙伴" : s.affection >= 10 ? "渐渐熟悉" : "初次相识";
   const level = s => Math.floor(s.xp / 24) + 1;
+  const count = (s, q) => Math.min(q.count, q.key === "varieties" ? IDS.filter(id => s.collected[id] > 0).length : s.stats[q.key]);
+  function checkMail(s) {
+    if (!s.mail) s.mail = { unlocked: ["welcome"], read: [] };
+    let added = 0;
+    for (const id of LETTER_IDS) {
+      if (!s.mail.unlocked.includes(id) && LETTERS[id].check(s)) {
+        s.mail.unlocked.push(id);
+        added++;
+      }
+    }
+    return added;
+  }
+  function unreadMailCount(s) {
+    if (!s.mail) return 0;
+    return s.mail.unlocked.filter(id => !s.mail.read.includes(id)).length;
+  }
+  function markMailRead(s) {
+    if (!s.mail) return;
+    for (const id of s.mail.unlocked) {
+      if (!s.mail.read.includes(id)) s.mail.read.push(id);
+    }
   }
   function award(s) {
     let reward = 0;
