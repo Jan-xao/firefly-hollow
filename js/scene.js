@@ -3,6 +3,31 @@
   const W = 768, H = 512;
   const shopPos = { x: 510, y: 268 };
   const mailPos = { x: 414, y: 232 };
+  const mailboxSprite = Pixel.sprite([
+    "...DDDDDD...",
+    "..DBRRRRBD..",
+    ".DBRROORRBD.",
+    ".DDDDDDDDDD.",
+    "..DBWWWWBD..",
+    "..DBWDDWBD..",
+    "..DBWWWWBD..",
+    "..DDDDDDDD..",
+    "....DBBD....",
+    "....DBBD....",
+    "....DBBD....",
+    "....DBBD....",
+    "...DDDDDD..."
+  ]);
+  const lotusUmbrella = Pixel.sprite([
+    "...VVVVVV...",
+    ".VVGLLLLGVV.",
+    "VGLLHHJJLLGV",
+    "VGGLLLLLLGGV",
+    ".VVVVDDVVVV.",
+    ".....DD.....",
+    ".....DD.....",
+    ".....DD....."
+  ]);
   const shopStall = Pixel.sprite([
     "....DDDDDDDDDDDDDDDDDD....",
     "...DhhhWWOOOAAAWWWhhhhD...",
@@ -206,6 +231,7 @@
       g.drawImage(src,-Math.floor(src.width/2),-h,src.width,h);g.restore();
     });
   }
+  const foxRoute=[[281,319],[293,307],[300,296],[292,308],[275,320],[259,333],[248,327],[263,316]];
   class ForestScene {
     constructor(state, hooks) {
       this.state=state;this.hooks=hooks;
