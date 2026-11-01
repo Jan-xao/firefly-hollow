@@ -489,6 +489,29 @@
           g.globalAlpha=.9;
           g.fillStyle="#483c34";
           g.beginPath();g.arc(x,cy,6.2,0,Math.PI*2);g.fill();
+    drawFox(g,t){
+      const p=this.fox,mode=this.foxMode,fa=this.foxAct;
+      const u=fa?clamp((t-fa.start)/fa.dur,0,1):0, act=fa&&!p.walking?fa.act:"";
+      let sx=1, sy=1, rot=0, dy=0, flipX=!p.right;
+      if(act==="hop"){
+        const hp=(u*2)%1; dy=Math.round(Math.sin(hp*Math.PI)*7);
+        sy=hp<.15?0.88:1+Math.sin(hp*Math.PI)*.08; sx=2-sy;
+      }else if(act==="spin"){
+        if(Math.floor(u*4)%2)flipX=!flipX;
+        dy=Math.round(Math.abs(Math.sin(u*Math.PI*2))*3);
+      }else if(act==="stretch"){
+        const k=Math.sin(u*Math.PI); sx=1+k*.18; sy=1-k*.16; rot=p.right?k*.07:-k*.07;
+      }else if(act==="sit"){
+        const k=Math.min(1,u*4,(1-u)*4); sx=1+k*.06; sy=1-k*.11; dy=Math.sin(t*3)>.6?1:0;
+      }else if(act==="sniff"){
+        rot=(p.right?.1:-.1)*Math.sin(u*Math.PI); dy=Math.sin(u*Math.PI*4)>0?1:0;
+      }else if(act==="startle"){
+        dy=Math.round(Math.max(0,Math.sin(u*Math.PI*2))*6);
+        sx=u<.3?.92:1.03; sy=u<.3?1.12:.98; rot=u<.35?Math.sin(t*45)*.09:0;
+      }else if(act==="blush"){
+        rot=Math.sin(u*Math.PI*4)*.06; sx=1+Math.sin(u*Math.PI)*.04; sy=1-Math.sin(u*Math.PI)*.03;
+      }else if(mode==="sleep"&&!p.walking){
+        const br=Math.sin(t*2.1)*.04; sx=1+br; sy=.8-br;
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
