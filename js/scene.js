@@ -336,11 +336,38 @@
         this.sendFoxTo(wx,wy);
       });
     }
+    foxReact(plotIdx){
+      const target=plots[plotIdx]; if(!target)return;
+      this.foxGoto=null;
+      this.foxVisit={targetX:target.x-25,targetY:target.y+4,start:performance.now()/1000,dur:4.5};
+      this.foxAction("hop","happy","emote_sparkle",2.0);
+    }
     effect(target,type,meta=null){
       const pos=target==="fox"?this.fox:target==="shop"?shopPos:target==="mail"?mailPos:plots[target];if(!pos)return;
       const dur=type==="harvest"?1.0:type==="water"?0.9:type==="dew"?1.05:type==="plant"?0.8:1.15;
       const dir=(typeof target==="number" && target%2)?-9:9;
       this.fx.push({x:pos.x,y:pos.y-5,type,meta,dir,start:performance.now()/1000,dur});
+    }
+    drawMailbox(g,t){
+      const {x,y}=mailPos;
+      g.save();
+      g.fillStyle="rgba(20,34,26,.38)";
+      g.beginPath();g.ellipse(x,y-1,7,2.5,0,0,Math.PI*2);g.fill();
+      g.drawImage(mailboxSprite,x-Math.floor(mailboxSprite.width/2),y-mailboxSprite.height);
+      if(Farm.unreadMailCount(this.state)>0 && !this.game?.classList.contains("quiet")){
+        const mail=Pixel.get("mail"), bob=Math.sin(t*3.6)>0.3?-1:0;
+        const mx=x-6, my=y-mailboxSprite.height-12+bob;
+        glow(g,x,my+4,9,"rgba(255,219,133,.32)");
+        g.drawImage(mail,mx,my,12,9);
+      }
+      g.restore();
+      if(this.hover==="mail"){
+        const x1=x-9,y1=y-mailboxSprite.height-2,x2=x+9,y2=y+1;
+        for(const [cx,cy,dx,dy] of [[x1,y1,4,3],[x2,y1,-4,3],[x1,y2,4,-3],[x2,y2,-4,-3]]){
+          line(g,cx,cy,cx+dx,cy,"#f1d791");
+          line(g,cx,cy,cx,cy+dy,"#f1d791");
+        }
+      }
     }
     drawShopStall(g,t,light){
       const {x,y}=shopPos;
