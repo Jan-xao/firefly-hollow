@@ -512,6 +512,48 @@
         rot=Math.sin(u*Math.PI*4)*.06; sx=1+Math.sin(u*Math.PI)*.04; sy=1-Math.sin(u*Math.PI)*.03;
       }else if(mode==="sleep"&&!p.walking){
         const br=Math.sin(t*2.1)*.04; sx=1+br; sy=.8-br;
+      if(rot)g.rotate(rot);
+      g.scale(flipX?-sx:sx,sy);
+      g.drawImage(src,-Math.floor(src.width/2),-src.height);
+      g.restore();
+      if(mode==="focus"&&!p.walking){
+        const lx=p.x+14, ly=p.y-2;
+        rect(g,lx-2,ly-5,5,5,"#483c34");rect(g,lx-1,ly-4,3,3,"#ffdb85");
+        glow(g,lx,ly-3,13,"rgba(255,205,105,.38)");
+      }
+      if(["rain","heavy_rain","thunder","hail","typhoon"].includes(this.state.weather)&&mode!=="sleep"&&mode!=="focus"){
+        const lean=this.state.weather==="typhoon"?Math.round(Math.sin(t*12)):0;
+        g.drawImage(lotusUmbrella,p.x-(p.right?4:8)+lean,p.y-Math.round(src.height*sy)-8-dy);
+      }
+      const emoteSpr=fa?.emote?Pixel.get(fa.emote):null;
+      if(emoteSpr){
+        const pop=Math.min(1,(t-fa.start)*6), fadeOut=u>.82?clamp((1-u)/.18,0,1):1;
+        const ex=Math.round(p.x+13), ey=Math.round(p.y-Math.round(src.height*sy)-dy-9+Math.sin(t*5)*1.2);
+        g.save();g.globalAlpha=fadeOut;g.translate(ex,ey);g.scale(pop,pop);
+        rect(g,-6,-7,12,1, "rgba(229,205,134,.78)");
+        rect(g,-6,5,12,1,  "rgba(229,205,134,.78)");
+        rect(g,-7,-6,1,11, "rgba(229,205,134,.78)");
+        rect(g,6,-6,1,11,  "rgba(229,205,134,.78)");
+        rect(g,-6,-6,12,11,"rgba(21,39,32,.88)");
+        g.drawImage(emoteSpr,-Math.floor(emoteSpr.width/2),-Math.floor(emoteSpr.height/2));
+        g.restore();
+      }else if(mode==="sleep"&&!p.walking){
+        const f=(t*.55)%1;
+        g.save();g.globalAlpha=1-f;
+        const zx=Math.round(p.x+6+Math.sin(t*2)*2), zy=Math.round(p.y-16-f*12);
+        const zSpr=Pixel.get("emote_zzz");
+        if(zSpr)g.drawImage(zSpr,zx,zy-5);
+        g.restore();
+      }else if(mode==="visit"&&!p.walking){
+        const syPos=p.y-src.height-11+(Math.sin(t*5)>.2?1:0);
+        rect(g,p.x-1,syPos,3,1,"#ffe097");rect(g,p.x,syPos-1,1,3,"#ffe097");
+      }else if(this.state.foxEvent){
+        const hy=p.y-src.height-11+(Math.sin(t*3.2)>.4?1:0);
+        const heart=Pixel.get("heart");
+        g.drawImage(heart,p.x-4,hy,9,8);
+      }
+      this.foxSpot.style.transform="translate("+(p.x-foxRoute[0][0])+"px,"+(p.y-foxRoute[0][1])+"px)";
+    }
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
