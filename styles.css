@@ -190,6 +190,25 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .chapter-row.done .item-name,.chapter-row.locked .item-name { color:var(--muted); }
 .chapter-row .item-detail { margin-top:2px; }
 .chapter-row:last-child { border-bottom:0; }
+.friend-intro { margin:0 0 17px; }
+.friend-portrait { width:70px; height:70px; padding:5px; border-radius:14px; border:1px solid #b9ae785e; background:radial-gradient(ellipse at 60% 70%,#72805a,#374f40); }
+.friend-intro .track { margin-top:9px; }
+.friend-intro .track i { background:#d48d77; }
+.section-name { display:block; font-size:13px; font-weight:600; color:#ded0a6; margin:17px 0 8px; }
+.postcard { display:flex; align-items:flex-start; gap:11px; padding:11px 12px; border-radius:12px; border:1px solid #b7bf9442; background:#1c322aac; }
+.postcard.new { border-color:rgba(241,212,144,.68); background:linear-gradient(145deg,rgba(49,64,41,.82),rgba(25,46,36,.88)); }
+.postcard.locked { opacity:.68; border-style:dashed; }
+.postcard-body { flex:1; min-width:0; }
+.postcard-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:5px; }
+.postcard-head strong { font-size:13px; color:var(--paper); display:inline-flex; align-items:center; gap:6px; }
+.postcard-head span { font-size:11px; color:var(--gold); white-space:nowrap; }
+.new-badge { font-style:normal; font-size:10px; padding:1px 6px; border-radius:999px; background:#c8b47c; color:#23372a; font-weight:700; }
+.postcard-text { font-size:12px; line-height:1.6; color:var(--muted); }
+.help-row { display:grid; grid-template-columns:31px 1fr; align-items:center; gap:9px; margin-bottom:13px; }
+.help-row>[data-icon] { width:31px; height:31px; }
+.help-text { font-size:13px; line-height:1.6; }
+.keys { font:12px/1.7 var(--mono); color:#dfcf9f; border-top:1px solid var(--line); padding-top:11px; }
+
 /* v2 Habit, Dew, Focus & Fox Dialogue additions */
 .dew-pill strong { color:#a8dfd7; }
 .focus-pill strong { font-size:13px; letter-spacing:.04em; color:var(--paper); }
