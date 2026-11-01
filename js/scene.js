@@ -232,6 +232,12 @@
     });
   }
   const foxRoute=[[281,319],[293,307],[300,296],[292,308],[275,320],[259,333],[248,327],[263,316]];
+  function foxPosition(t) {
+    const index=Math.floor(t/8)%foxRoute.length, step=t%8;
+    const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
+    const f=clamp((step-3.1)/4.9,0,1);
+    return {x:Math.round(a[0]+(b[0]-a[0])*f),y:Math.round(a[1]+(b[1]-a[1])*f),right:b[0]>=a[0],walking:f>0};
+  }
   class ForestScene {
     constructor(state, hooks) {
       this.state=state;this.hooks=hooks;
