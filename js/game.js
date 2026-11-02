@@ -586,6 +586,19 @@
         const res=Farm.cancelFocus(s);
         closePanel();finish(res);return;
       }
+      case "set-mood": {
+        const now=Date.now(), res=Farm.setMood(s,mood,now);
+        if(res.ok){
+          Farm.markFoxInteract(s,now);foxJustInteracted=true;foxPlayAct="";
+          foxSpeech=Farm.foxTalk(s,lastFoxLine,now);
+          lastFoxLine=foxSpeech.line;
+          const moodMap={happy:["spin","happy","emote_music"],calm:["sit","happy","emote_music"],tired:["stretch","sleep","emote_sparkle"],anxious:["blush","blush","heart"]};
+          const mAct=moodMap[mood]||["hop","happy","emote_sparkle"];
+          foxExpr=mAct[1];
+          if(scene)scene.foxAction(mAct[0],mAct[1],mAct[2],2.2);
+        }
+        finish(res,"heart","fox");return;
+      }
       case "sell": case "buy": case "quick-buy": {
         const isSell=act==="sell", delta=isSell?crops[crop].sell:crops[crop].buy;
         const fromShop=act==="buy" && panel==="shop";
