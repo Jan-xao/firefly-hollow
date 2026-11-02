@@ -454,6 +454,40 @@
       action("focus-start","开启 "+focusMin+" 分钟专注并静赏","",false,"full primary")+
       '<p class="footnote">开启后会自动进入静赏风景，刷新或切换标签页也不会中断计时。</p>';
   }
+  function mailPanel(){
+    const unlocked=s.mail?.unlocked||["welcome"];
+    const list=Farm.LETTER_IDS.map(id=>{
+      const l=Farm.LETTERS[id], ok=unlocked.includes(id), isNew=newMailIds.includes(id);
+      if(!ok){
+        return '<div class="postcard locked">'+icon(l.icon,"item-art")+
+          '<div class="postcard-body"><div class="postcard-head"><strong>未开启的信笺</strong><span>线索</span></div>'+
+          '<p class="postcard-text">'+esc(l.tip)+'</p></div></div>';
+      }
+      return '<div class="postcard '+(isNew?"new":"")+'">'+icon(l.icon,"item-art")+
+        '<div class="postcard-body"><div class="postcard-head"><strong>'+esc(l.title)+(isNew?'<em class="new-badge">新信</em>':"")+'</strong><span>'+esc(l.from)+'</span></div>'+
+        '<p class="postcard-text">'+esc(l.body)+'</p></div></div>';
+    }).join("");
+    return '<p class="intro">林间风物与伙伴的来信，共收藏 '+unlocked.length+'/'+Farm.LETTER_IDS.length+' 封。</p><div class="item-list">'+list+'</div>';
+  }
+  function foxPanel(){
+    if(!foxSpeech)foxSpeech=Farm.foxTalk(s,lastFoxLine);
+    const exprIcon=foxExpr==="normal"?"fox":"fox_"+foxExpr;
+    const moodBtns=Farm.MOOD_IDS.map(id=>{
+      const m=Farm.MOODS[id], active=s.daily.mood===id;
+      return '<button type="button" class="mood-btn '+(active?"active":"")+'" data-action="set-mood" data-mood="'+id+'" aria-pressed="'+active+'">'+m.name+'</button>';
+    }).join("");
+    ).join("");
+    return '<div class="friend-intro">'+icon(exprIcon,"friend-portrait"+(foxPlayAct?" react":""))+'<div class="item-copy"><span class="item-name">'+Farm.bond(s)+
+      '</span><span class="item-detail">亲密度 '+s.affection+' / 100</span>'+track(s.affection)+'</div></div>'+
+      '<div class="fox-bubble'+(foxSpeech.whisper?" whisper":"")+'"><div class="fox-bubble-head"><span class="fox-tag">'+esc(foxSpeech.tag)+'</span>'+
+      '<button type="button" class="fox-refresh" data-action="fox-next">再说一句 ↻</button></div>'+
+      '<span class="fox-prefix">'+esc(foxSpeech.prefix)+'</span><p class="fox-line">「'+esc(foxSpeech.line)+'」</p></div>'+
+      '<span class="section-name">记录今日心情</span><div class="mood-row">'+moodBtns+'</div>'+
+      '<span class="section-name">和栗栗玩耍</span><div class="play-row">'+playBtns+'</div>'+
+      action("pet","摸摸栗栗","",false,"full primary")+'<span class="section-name">喂一份收成</span><div class="item-list">'+
+      ["carrot","berry"].map(id=>'<div class="item-row">'+icon(crops[id].icon,"item-art")+details(crops[id].name,"行囊里有 "+s.goods[id]+" 份")+
+        action("feed","喂食",'data-crop="'+id+'"',!s.goods[id]||s.affection>=100)+'</div>').join("")+'</div>';
+  }
   function homePanel(){
     const d=Farm.calendar(s);
     return '<div class="stat-box">'+icon("lantern")+details("小筑的第 "+d.day+" 天","农场等级 "+Farm.level(s)+" · 累计收获 "+s.stats.harvested+" 份")+'</div>'+
