@@ -634,6 +634,22 @@
         s.chosen=crop;closePanel();if(tool!=="care")chooseTool("care");
         finish({ok:true,text:"已切换为"+crops[crop].name+"种子",icon:"seedbag"});return;
       }
+      case "pet": {
+        const now=Date.now(), res=Farm.pet(s,now);
+        foxJustInteracted=true;foxExpr="blush";foxPlayAct="blush";
+        if(scene)scene.foxAction(res.ok?"hop":"blush","blush","heart",2.2);
+        if(res.ok){foxSpeech=Farm.foxTalk(s,lastFoxLine,now);lastFoxLine=foxSpeech.line;}
+        finish(res,"heart","fox",{float:"栗栗很开心",floatIcon:"heart",floatTone:"pink"});return;
+      }
+      case "feed": {
+        const now=Date.now(), res=Farm.feed(s,crop,now);
+        if(res.ok){
+          foxJustInteracted=true;foxExpr="happy";foxPlayAct="hop";
+          if(scene)scene.foxAction("hop","happy","emote_music",2.3);
+          foxSpeech=Farm.foxTalk(s,lastFoxLine,now);lastFoxLine=foxSpeech.line;
+        }
+        finish(res,"heart","fox",{float:"栗栗吃得好香",floatIcon:"heart",floatTone:"pink"});return;
+      }
       case "rest": {const r=Farm.sleep(s,Date.now());closePanel();finish(r,null,null,{sound:"dew"});return;}
   function toggleQuiet(){
     quiet=!quiet;
