@@ -216,6 +216,29 @@
       r(3,6,11,1,"#a8cbd0"); r(6,9,13,1,"#e8f6f2"); r(4,12,14,1,"#a8cbd0");
       [[5,7],[16,7],[11,11],[7,15],[14,15],[4,18],[11,19],[18,17],[8,21]].forEach(([x,y]) => r(x,y,2,2,"#f4e6cb"));
     }
+    if (name === "hail") {
+      cloud(-3);
+      [[6,15],[12,16],[17,14],[9,19],[15,20]].forEach(([x,y]) => {
+        r(x,y,2,2,"#e8f6f2"); r(x+1,y+1,1,1,"#7faaa7");
+      });
+    }
+    if (name === "typhoon") {
+      r(7,4,10,2,"#7faaa7"); r(4,6,5,2,"#a8cbd0"); r(15,6,4,2,"#7faaa7");
+      r(3,8,3,4,"#a8cbd0"); r(8,9,8,2,"#e8f6f2"); r(18,8,3,4,"#7faaa7");
+      r(6,11,4,2,"#7faaa7"); r(10,11,4,2,"#fff1c3"); r(14,11,4,2,"#a8cbd0");
+      r(3,12,3,4,"#7faaa7"); r(8,14,8,2,"#a8cbd0"); r(18,12,3,4,"#7faaa7");
+      r(5,16,5,2,"#7faaa7"); r(15,16,4,2,"#a8cbd0"); r(7,18,10,2,"#7faaa7");
+    }
+    if (name === "rainbow") {
+      const bands=[[4,"#cd7669"],[6,"#df9250"],[8,"#ffdb85"],[10,"#79965b"],[12,"#7faaa7"]];
+      for(const [rad,col] of bands){
+        for(let a=Math.PI;a<=Math.PI*2;a+=0.14){
+          const x=Math.round(12+Math.cos(a)*(14-rad)), y=Math.round(17+Math.sin(a)*(12-rad*.7));
+          r(x,y,2,2,col);
+        }
+      }
+      r(2,15,6,4,"#e8f6f2"); r(16,15,6,4,"#e8f6f2"); r(3,14,4,2,"#ffffff"); r(17,14,4,2,"#ffffff");
+    }
     if (name === "sound" || name === "mute") {
       r(3,10,4,5,light);r(7,9,2,7,light);r(9,7,2,11,light);r(11,5,2,15,light);
       if(name==="sound"){r(15,9,1,7,dim);r(16,10,1,5,light);r(18,6,1,2,dim);r(19,8,1,9,light);r(18,17,1,2,dim);}
