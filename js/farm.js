@@ -41,6 +41,25 @@
     clear: [
       { key: "sunbeams", label: "光束强度", min: 0, max: 100, step: 5, def: 55, type: "percent" },
       { key: "breeze",   label: "微风强度", min: 0, max: 100, step: 5, def: 30, type: "percent" },
+      { key: "warmth",   label: "晴空暖度", min: 0, max: 100, step: 5, def: 45, type: "percent" }
+    ],
+    cloudy: [
+      { key: "cloudCover", label: "云层覆盖", min: 10, max: 100, step: 5, def: 55, type: "percent" },
+      { key: "cloudSpeed", label: "云行速度", min: 10, max: 100, step: 5, def: 40, type: "percent" },
+      { key: "wind",       label: "微风强度", min: 0,  max: 100, step: 5, def: 35, type: "percent" }
+    ],
+    overcast: [
+      { key: "gloom",      label: "阴沉浓度", min: 10, max: 100, step: 5, def: 55, type: "percent" },
+      { key: "cloudDrift", label: "低云流动", min: 0,  max: 100, step: 5, def: 45, type: "percent" },
+      { key: "wind",       label: "凉风强度", min: 0,  max: 100, step: 5, def: 40, type: "percent" }
+    ],
+    mist: [
+      { key: "density",  label: "雾气浓度", min: 10, max: 100, step: 5, def: 60, type: "percent" },
+      { key: "drift",    label: "雾气流动", min: 0,  max: 100, step: 5, def: 35, type: "percent" },
+      { key: "humidity", label: "水汽微光", min: 0,  max: 100, step: 5, def: 50, type: "percent" }
+    ],
+    rain: [
+      { key: "intensity", label: "雨量密度", min: 10,   max: 100, step: 5, def: 50,  type: "percent" },
   const QUESTS = [
     { title: "播下第一粒种子", key: "planted", count: 1, reward: 4, tip: "轻点空菜地，挑一包种子。", icon: "seedbag" },
     { title: "给作物浇一次水", key: "watered", count: 1, reward: 5, tip: "拿起水壶，给生长中的作物浇水。", icon: "can" },
