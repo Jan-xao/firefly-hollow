@@ -60,6 +60,45 @@
     ],
     rain: [
       { key: "intensity", label: "雨量密度", min: 10,   max: 100, step: 5, def: 50,  type: "percent" },
+      { key: "wind",      label: "风速倾角", min: -100, max: 100, step: 5, def: -25, type: "wind" },
+      { key: "splash",    label: "水花涟漪", min: 0,    max: 100, step: 5, def: 55,  type: "percent" }
+    ],
+    heavy_rain: [
+      { key: "intensity", label: "暴雨倾泻", min: 20,   max: 100, step: 5, def: 80,  type: "percent" },
+      { key: "wind",      label: "阵风倾角", min: -100, max: 100, step: 5, def: -45, type: "wind" },
+      { key: "splash",    label: "溅水雾汽", min: 0,    max: 100, step: 5, def: 80,  type: "percent" }
+    ],
+    thunder: [
+      { key: "intensity", label: "雷雨强度", min: 20,   max: 100, step: 5, def: 80,  type: "percent" },
+      { key: "wind",      label: "狂风倾角", min: -100, max: 100, step: 5, def: -50, type: "wind" },
+      { key: "lightning", label: "闪电频率", min: 0,    max: 100, step: 5, def: 65,  type: "percent" }
+    ],
+    snow: [
+      { key: "density",   label: "飘雪密度", min: 10,   max: 100, step: 5, def: 50,  type: "percent" },
+      { key: "wind",      label: "侧风飘移", min: -100, max: 100, step: 5, def: -15, type: "wind" },
+      { key: "flakeSize", label: "雪花蓬松", min: 20,   max: 100, step: 5, def: 50,  type: "percent" }
+    ],
+    blizzard: [
+      { key: "density",  label: "暴雪浓度", min: 20,   max: 100, step: 5, def: 85,  type: "percent" },
+      { key: "wind",     label: "凛风烈度", min: -100, max: 100, step: 5, def: -75, type: "wind" },
+      { key: "whiteout", label: "风雪白雾", min: 0,    max: 100, step: 5, def: 55,  type: "percent" }
+    ],
+    hail: [
+      { key: "intensity", label: "冰雹密度", min: 15,   max: 100, step: 5, def: 65,  type: "percent" },
+      { key: "wind",      label: "风速倾角", min: -100, max: 100, step: 5, def: -35, type: "wind" },
+      { key: "bounce",    label: "弹跳力度", min: 0,    max: 100, step: 5, def: 70,  type: "percent" }
+    ],
+    typhoon: [
+      { key: "intensity", label: "暴风骤雨", min: 30,   max: 100, step: 5, def: 90,  type: "percent" },
+      { key: "wind",      label: "台风风力", min: -100, max: 100, step: 5, def: -85, type: "wind" },
+      { key: "debris",    label: "飞叶卷风", min: 0,    max: 100, step: 5, def: 80,  type: "percent" }
+    ],
+    rainbow: [
+      { key: "vividness", label: "彩虹明度", min: 15, max: 100, step: 5, def: 75, type: "percent" },
+      { key: "sunshower", label: "太阳雨滴", min: 0,  max: 100, step: 5, def: 25, type: "percent" },
+      { key: "sunbeams",  label: "晴霁微光", min: 0,  max: 100, step: 5, def: 60, type: "percent" }
+    ]
+  };
   const QUESTS = [
     { title: "播下第一粒种子", key: "planted", count: 1, reward: 4, tip: "轻点空菜地，挑一包种子。", icon: "seedbag" },
     { title: "给作物浇一次水", key: "watered", count: 1, reward: 5, tip: "拿起水壶，给生长中的作物浇水。", icon: "can" },
