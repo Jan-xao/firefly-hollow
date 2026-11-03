@@ -21,6 +21,26 @@
     { id: "dusk", name: "黄昏", icon: "sunset", minute: 1120 },
     { id: "night", name: "星夜", icon: "moon", minute: 1320 }
   ];
+  const WEATHER = [
+    { id: "clear",      name: "晴朗",   icon: "sun",        wet: false, wind: 0.6, detail: "晴朗明媚，记得常给幼苗浇水。" },
+    { id: "cloudy",     name: "多云",   icon: "cloudy",     wet: false, wind: 0.8, detail: "云影缓缓掠过林间草地。" },
+    { id: "overcast",   name: "阴天",   icon: "overcast",   wet: false, wind: 0.9, detail: "天色微沉，微风带有一丝凉意。" },
+    { id: "mist",       name: "薄雾",   icon: "mist",       wet: false, wind: 0.4, detail: "薄雾沿着溪水慢慢散开。" },
+    { id: "rain",       name: "细雨",   icon: "rain",       wet: true,  wind: 1.0, detail: "细雨轻落，会自动润湿菜地。" },
+    { id: "heavy_rain", name: "大雨",   icon: "heavy_rain", wet: true,  wind: 1.6, detail: "雨势倾盆，菜地迅速被雨水浸透。" },
+    { id: "thunder",    name: "雷阵雨", icon: "thunder",    wet: true,  wind: 2.1, detail: "电闪雷鸣，稀有作物出现概率 +8%。" },
+    { id: "snow",       name: "小雪",   icon: "snow",       wet: false, wind: 0.7, detail: "细碎雪花在屋檐与田埂间飘落。" },
+    { id: "blizzard",   name: "暴雪",   icon: "blizzard",   wet: false, wind: 2.4, detail: "寒风卷着大雪纷飞，记得多照看小屋。" },
+    { id: "hail",       name: "冰雹",   icon: "hail",       wet: true,  wind: 2.0, detail: "罕见冰雹噼啪落下，融水也会润湿泥土。" },
+    { id: "typhoon",    name: "台风",   icon: "typhoon",    wet: true,  wind: 3.6, detail: "狂风暴雨呼啸而过，风车飞速旋转！" },
+    { id: "rainbow",    name: "彩虹",   icon: "rainbow",    wet: false, wind: 0.5, detail: "雨霁虹现，稀有作物出现概率 +10%。" }
+  ];
+  const isWetWeather = id => Boolean(WEATHER.find(w => w.id === id)?.wet);
+  // 每类天气可由用户拖拽微调的物理/视觉参数配置
+  const WEATHER_PARAMS = {
+    clear: [
+      { key: "sunbeams", label: "光束强度", min: 0, max: 100, step: 5, def: 55, type: "percent" },
+      { key: "breeze",   label: "微风强度", min: 0, max: 100, step: 5, def: 30, type: "percent" },
   const QUESTS = [
     { title: "播下第一粒种子", key: "planted", count: 1, reward: 4, tip: "轻点空菜地，挑一包种子。", icon: "seedbag" },
     { title: "给作物浇一次水", key: "watered", count: 1, reward: 5, tip: "拿起水壶，给生长中的作物浇水。", icon: "can" },
