@@ -508,6 +508,32 @@
       phase: PHASES[phase]
     };
   }
+  }
+  function setWeather(s, id) {
+    if (!WEATHER.some(w => w.id === id)) return;
+    s.weather = id;
+    s.weatherAge = 0;
+    s.weatherRuns = false;
+    if (isWetWeather(s.weather)) grow(s, 0, 0);
+  }
+  // 获取指定天气的参数对象（默认值与用户自定义微调合并）
+  function weatherParams(s, id = s.weather) {
+    const wid = WEATHER_PARAMS[id] ? id : "rain";
+    const out = {};
+    const saved = s?.weatherParams?.[wid];
+    for (const def of WEATHER_PARAMS[wid]) {
+      const raw = saved && saved[def.key] !== undefined ? Number(saved[def.key]) : def.def;
+      out[def.key] = Number.isFinite(raw) ? clamp(Math.round(raw), def.min, def.max) : def.def;
+    }
+    return out;
+  }
+  function setWeatherParam(s, weatherId, key, value) {
+    const defs = WEATHER_PARAMS[weatherId];
+    const def = defs?.find(d => d.key === key);
+    if (!def) return;
+    if (!s.weatherParams || typeof s.weatherParams !== "object") s.weatherParams = {};
+    if (!s.weatherParams[weatherId] || typeof s.weatherParams[weatherId] !== "object") s.weatherParams[weatherId] = {};
+    s.weatherParams[weatherId][key] = clamp(Math.round(Number(value)), def.min, def.max);
   function sleep(s, now = Date.now()) {
     rollover(s, now);
     const next = (Math.floor(s.minute / DAY) + 1) * DAY + 390;
