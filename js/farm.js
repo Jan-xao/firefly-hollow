@@ -534,6 +534,31 @@
     if (!s.weatherParams || typeof s.weatherParams !== "object") s.weatherParams = {};
     if (!s.weatherParams[weatherId] || typeof s.weatherParams[weatherId] !== "object") s.weatherParams[weatherId] = {};
     s.weatherParams[weatherId][key] = clamp(Math.round(Number(value)), def.min, def.max);
+  }
+  function resetWeatherParams(s, weatherId = s.weather) {
+    if (s.weatherParams && typeof s.weatherParams === "object") {
+      delete s.weatherParams[weatherId];
+    }
+  }
+  // 根据当前天气及微调参数计算风力强度与有向风矢量
+  function weatherWind(s) {
+    const w = WEATHER.find(item => item.id === s.weather) || WEATHER[0];
+    const defs = WEATHER_PARAMS[w.id] || [];
+    const wp = weatherParams(s, w.id);
+    const windDef = defs.find(d => d.type === "wind");
+    if (windDef) {
+      const v = wp[windDef.key];
+      const mag = clamp(0.28 + (Math.abs(v) / 100) * 3.7, 0.2, 4.2);
+      const vec = (v / 100) * 3.6;
+      return { mag, vec };
+    }
+    const calmKey = defs.find(d => d.key === "wind" || d.key === "breeze")?.key;
+    if (calmKey) {
+      const val = wp[calmKey];
+      const mag = clamp(0.24 + (val / 100) * 1.45, 0.2, 4.2);
+      return { mag, vec: mag * 0.45 };
+    }
+    return { mag: clamp(w.wind || 0.6, 0.2, 4.2), vec: (w.wind || 0.6) * 0.35 };
   function sleep(s, now = Date.now()) {
     rollover(s, now);
     const next = (Math.floor(s.minute / DAY) + 1) * DAY + 390;
