@@ -643,6 +643,20 @@
       if(this.foxMode==="patrol"){
         this.fox=foxPosition(this.foxTime);
         this.foxPos={x:this.fox.x,y:this.fox.y};
+      }
+
+      g.drawImage(this.maps[mix.from],0,0);
+      if(mix.t>0.005){
+        g.save();g.globalAlpha=mix.t;g.drawImage(this.maps[mix.to],0,0);g.restore();
+      }
+      if(this.lightLevel<0.995){
+        const darkA=1-this.lightLevel;
+        g.save();
+        g.globalAlpha=darkA*(1-mix.t);g.drawImage(this.darkMaps[mix.from],0,0);
+        if(mix.t>0.005){g.globalAlpha=darkA*mix.t;g.drawImage(this.darkMaps[mix.to],0,0);}
+        g.restore();
+      }
+      const wInfo=Farm.weatherWind(this.state);
       actors.clearRect(0,0,W,H);
       for(let n=0;n<plots.length;n++)this.drawPlotBed(actors,n);
       const objects=plots.map((p,n)=>({y:p.y,n}));
