@@ -559,6 +559,10 @@
       return { mag, vec: mag * 0.45 };
     }
     return { mag: clamp(w.wind || 0.6, 0.2, 4.2), vec: (w.wind || 0.6) * 0.35 };
+  }
+  function changeWeather(s, delta) {
+    setWeather(s, WEATHER[(indexOf(WEATHER, s.weather) + delta + WEATHER.length) % WEATHER.length].id);
+  }
   function sleep(s, now = Date.now()) {
     rollover(s, now);
     const next = (Math.floor(s.minute / DAY) + 1) * DAY + 390;
