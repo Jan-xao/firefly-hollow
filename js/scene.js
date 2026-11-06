@@ -554,6 +554,23 @@
       }
       this.foxSpot.style.transform="translate("+(p.x-foxRoute[0][0])+"px,"+(p.y-foxRoute[0][1])+"px)";
     }
+    environment(t,mix,wind=1,windVec=0){
+      const g=this.g, weather=this.state.weather, season=Farm.calendar(this.state).season;
+      const wp=Farm.weatherParams(this.state,weather);
+      this.drawStream(g,t,mix,wind);
+      for(let i=0;i<7;i++){
+        const k=(t*.145+i/7)%1, x=Math.round(237+k*(windVec*11-3)+Math.sin(k*5)*2), y=Math.round(35-k*29);
+        const w=2+Math.floor(k*6);
+        rect(g,x-w/2|0,y,w,2+Math.floor(k*2),"rgba(171,180,167,"+((1-k)*.22)+")");
+        rect(g,x-w/2+1|0,y-1,w-2,1,"rgba(171,180,167,"+((1-k)*.17)+")");
+      }
+      if(weather==="clear"){
+        const beams=(wp.sunbeams??55)/100, breeze=(wp.breeze??30)/100, warmth=(wp.warmth??45)/100;
+        if(mix.nightness<0.6){
+          const dayFade=1-mix.nightness/0.6;
+          if(warmth>0.05)rect(g,0,0,W,H,"rgba(255,220,145,"+(0.08*warmth*dayFade)+")");
+          if(beams>0.03){
+            g.save();g.globalCompositeOperation="screen";
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
