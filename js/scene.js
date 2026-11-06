@@ -657,6 +657,19 @@
         g.restore();
       }
       const wInfo=Farm.weatherWind(this.state);
+      const gust=1+Math.sin(t*.72)*.14+Math.sin(t*1.85)*.08;
+      const wind=wInfo.mag*gust, windVec=wInfo.vec*gust;
+      const windSign=Math.abs(windVec)<0.01?0:(windVec>0?1:-1);
+      const targetSpin=windSign===0?0:windSign*(0.48+Math.min(3.8,Math.abs(windVec))*1.15);
+      this.windmillVel+=(targetSpin-this.windmillVel)*Math.min(1,dt*3.2);
+      this.windmillAngle=(this.windmillAngle+this.windmillVel*dt)%(Math.PI*2);
+      const effLight=mix.light*this.lightLevel;
+      this.drawMailbox(g,t);
+      this.drawShopStall(g,t,effLight);
+      this.drawDecorBack(g,t,wind);
+      this.drawFoxRoute(g,t);
+      // Draw all raised soil beds first, then depth-sort crops, big windmill, and fox above them.
+      const actors=this.actors;
       actors.clearRect(0,0,W,H);
       for(let n=0;n<plots.length;n++)this.drawPlotBed(actors,n);
       const objects=plots.map((p,n)=>({y:p.y,n}));
