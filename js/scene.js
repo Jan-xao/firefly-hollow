@@ -587,6 +587,22 @@
           }
         }
       }else if(weather==="cloudy"){
+        const cover=(wp.cloudCover??55)/100, speed=(wp.cloudSpeed??40)/100;
+        const nClouds=Math.max(2,Math.round(2+cover*7)), spd=6+speed*28;
+        g.save();
+        for(let i=0;i<nClouds;i++){
+          const cx=((i*137+t*spd)%1040)-130, cy=78+(i*83)%340;
+          g.fillStyle="rgba(14,28,32,"+(0.05+cover*0.13)+")";
+          g.beginPath();g.ellipse(cx,cy,88+(i%3)*26,28+(i%2)*8,0,0,Math.PI*2);g.fill();
+        }
+        g.restore();
+      }else if(weather==="overcast"){
+        const gloom=(wp.gloom??55)/100, drift=(wp.cloudDrift??45)/100;
+        rect(g,0,0,W,H,"rgba(20,38,46,"+(0.06+gloom*0.24)+")");
+        if(drift>0.04){
+          g.save();
+          for(let i=0;i<5;i++){
+            const cx=((i*210+t*(4+drift*18))%1060)-140, cy=65+(i*91)%330;
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
