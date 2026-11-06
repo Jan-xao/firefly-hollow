@@ -603,6 +603,22 @@
           g.save();
           for(let i=0;i<5;i++){
             const cx=((i*210+t*(4+drift*18))%1060)-140, cy=65+(i*91)%330;
+            g.fillStyle="rgba(18,34,42,"+(0.06+gloom*0.1)+")";
+            g.beginPath();g.ellipse(cx,cy,130,36,0,0,Math.PI*2);g.fill();
+          }
+          g.restore();
+        }
+      }else if(weather==="rain"||weather==="heavy_rain"||weather==="thunder"){
+        const heavy=weather!=="rain", ratio=clamp((wp.intensity??50)/100,0.1,1);
+        const wDir=clamp((wp.wind??-25)/100,-1,1), tilt=wDir*0.62;
+        const count=Math.max(12,Math.round(this.rain.length*ratio*(heavy?1:0.78)));
+        for(let i=0;i<count;i++){
+          const r=this.rain[i], layer=r.depth<.34?0:r.depth<.72?1:2;
+          const spdMul=(heavy?1.48:1)*(0.72+layer*.28), spd=r.speed*spdMul;
+          const y=(r.y+t*spd)%H, x=((r.x+t*spd*tilt)%W+W)%W;
+          const px=Math.floor(x), py=Math.floor(y), len=Math.round((heavy?4:2.5)+layer*(heavy?2.5:1.5)+r.k*2.5);
+          const alpha=(0.09+layer*.08+r.k*.14)*(0.65+ratio*.45);
+          const col="rgba(172,206,216,"+alpha+")";
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
