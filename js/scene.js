@@ -571,6 +571,22 @@
           if(warmth>0.05)rect(g,0,0,W,H,"rgba(255,220,145,"+(0.08*warmth*dayFade)+")");
           if(beams>0.03){
             g.save();g.globalCompositeOperation="screen";
+            for(let i=0;i<4;i++){
+              const x=120+i*165+Math.sin(t*(.18+breeze*.35)+i)*14;
+              poly(g,[[x,0],[x+62,0],[x+228,H],[x+112,H]],"rgba(255,228,160,"+(0.075*beams*dayFade)+")");
+            }
+            g.restore();
+          }
+        }
+        if(breeze>0.04){
+          const dustN=Math.round(28*breeze);
+          for(let i=0;i<dustN;i++){
+            const r=this.rain[i], x=(r.x+t*(12+breeze*28)*(0.5+r.depth))%W;
+            const y=(r.y+Math.sin(t*1.1+r.k*6.28)*14+H)%H;
+            rect(g,Math.round(x),Math.round(y),1,1,"rgba(255,244,198,"+(0.28+r.k*.35)+")");
+          }
+        }
+      }else if(weather==="cloudy"){
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
