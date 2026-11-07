@@ -651,6 +651,38 @@
             if(flash1||flash2){
               if(cycleIdx!==this.lastBoltCycle){
                 this.lastBoltCycle=cycleIdx;
+                this.hooks.thunder?.();
+                if(this.foxMode!=="sleep"&&this.foxMode!=="focus")this.foxAction("startle","surprised","emote_exclaim",1.5);
+              }
+              rect(g,0,0,W,H,flash1?"rgba(225,242,255,.28)":"rgba(225,242,255,.15)");
+              if(flash1){
+                let bx=120+((cycleIdx*173)%520), by=0;
+                const pts=[[bx,by]];
+                for(let s=1;s<=7;s++){
+                  const dir=((cycleIdx*37+s*53)%11)-5;
+                  bx=clamp(bx+dir*6,40,W-40); by=s*28;
+                  pts.push([bx,by]);
+                }
+                g.save();
+                g.strokeStyle="rgba(180,224,255,.45)";g.lineWidth=3;
+                g.beginPath();pts.forEach(([x,y],idx)=>idx?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+                g.strokeStyle="#f4fbff";g.lineWidth=1;g.stroke();
+                if(pts.length>4){
+                  const [sx,sy]=pts[3];
+                  line(g,sx,sy,sx+(cycleIdx%2?26:-26),sy+38,"rgba(220,242,255,.85)");
+                }
+                g.restore();
+              }
+            }
+          }
+        }
+      }else if(weather==="mist"){
+        const density=(wp.density??60)/100, drift=(wp.drift??35)/100, humidity=(wp.humidity??50)/100;
+        const speed=2+drift*18;
+        g.save();g.scale(1,.35);
+        for(let i=0;i<10;i++){
+          const x=((i*125+t*speed*(i%2?1:.65))%1040)-130, y=(92+(i*67)%390)/.35;
+          glow(g,x,y,105+density*45,"rgba(192,212,200,"+(0.07+density*0.21)+")","rgba(180,203,197,0)");
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
