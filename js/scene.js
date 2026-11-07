@@ -683,6 +683,38 @@
         for(let i=0;i<10;i++){
           const x=((i*125+t*speed*(i%2?1:.65))%1040)-130, y=(92+(i*67)%390)/.35;
           glow(g,x,y,105+density*45,"rgba(192,212,200,"+(0.07+density*0.21)+")","rgba(180,203,197,0)");
+        }
+        g.restore();
+        if(humidity>0.04){
+          const nMote=Math.round(32*humidity);
+          for(let i=0;i<nMote;i++){
+            const m=this.rain[i], x=(m.x+Math.sin(t*.4+m.k*6.28)*14+W)%W, y=140+(m.y%320);
+            const a=(0.14+Math.sin(t*1.6+m.k*5)*.1)*humidity;
+            rect(g,Math.round(x),Math.round(y),1,1,"rgba(220,240,235,"+clamp(a,0,.45)+")");
+          }
+        }
+      }else if(weather==="snow"||weather==="blizzard"){
+        const hard=weather==="blizzard", ratio=clamp((wp.density??(hard?85:50))/100,0.1,1);
+        const wDir=clamp((wp.wind??(hard?-75:-15))/100,-1,1);
+        const flakeScale=hard?1.25:0.65+((wp.flakeSize??50)/100)*0.85;
+        const count=Math.max(12,Math.round(this.rain.length*ratio*(hard?1:0.55)));
+        if(hard){
+          const whiteout=(wp.whiteout??55)/100;
+          rect(g,0,0,W,H,"rgba(205,225,234,"+(whiteout*0.22)+")");
+        }
+        for(let i=0;i<count;i++){
+          const r=this.rain[i], layer=r.depth<.34?0:r.depth<.72?1:2;
+          const spd=(hard?r.speed*1.05:r.speed*.28)*(0.7+layer*.25);
+          const flutter=Math.sin(t*(1.1+layer*.4)+r.k*6.28)*(hard?5:9*flakeScale);
+          const x=((r.x+t*spd*wDir*1.15+flutter)%W+W)%W, y=(r.y+t*spd)%H;
+          const sz=r.k>(hard?0.45:0.7-flakeScale*0.18)?2:1;
+          const alpha=(0.35+layer*0.22)*(hard?.9:.82);
+          rect(g,Math.round(x),Math.round(y),sz,sz,"rgba(244,246,240,"+clamp(alpha,0.2,0.92)+")");
+        }
+      }else if(weather==="hail"){
+        const ratio=clamp((wp.intensity??65)/100,0.15,1), wDir=clamp((wp.wind??-35)/100,-1,1);
+        const bounceRatio=clamp((wp.bounce??70)/100,0,1), count=Math.round(115*ratio);
+        rect(g,0,0,W,H,"rgba(18,36,44,"+(0.06+ratio*0.1)+")");
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
