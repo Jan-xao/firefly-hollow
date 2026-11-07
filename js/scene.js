@@ -619,6 +619,38 @@
           const px=Math.floor(x), py=Math.floor(y), len=Math.round((heavy?4:2.5)+layer*(heavy?2.5:1.5)+r.k*2.5);
           const alpha=(0.09+layer*.08+r.k*.14)*(0.65+ratio*.45);
           const col="rgba(172,206,216,"+alpha+")";
+          const dx=Math.round(len*tilt);
+          if(dx===0)rect(g,px,py,1,len,col);
+          else line(g,px,py,px+dx,py+len,col);
+        }
+        const splashRatio=weather==="thunder"?0.72:clamp((wp.splash??55)/100,0,1);
+        if(heavy && splashRatio>0.08){
+          rect(g,0,Math.round(H*.56),W,Math.round(H*.44),"rgba(176,204,210,"+(0.08*splashRatio*(0.5+ratio*.5))+")");
+        }
+        const splashes=Math.round((heavy?54:34)*splashRatio);
+        for(let i=0;i<splashes;i++){
+          const r=this.rain[i], f=(t*(heavy?1.08:.82)+r.k*9)%1;
+          if(f>.74){
+            const x=Math.round(r.x), y=Math.round(239+(r.y%245)), w=f>.9?5:3;
+            rect(g,x-w,y,w,1,"rgba(188,212,198,"+(0.26*splashRatio)+")");
+            rect(g,x+1,y,w,1,"rgba(188,212,198,"+(0.22*splashRatio)+")");
+          }
+          const rf=(t*1.25+r.depth*7+r.k*3)%1;
+          if(i%3===0){
+            const pt=sampleStream(0.08+r.k*0.84), rad=(1+rf*6);
+            g.strokeStyle="rgba(212,238,236,"+((1-rf)*0.34*splashRatio)+")";
+            g.lineWidth=1;
+            g.beginPath();g.ellipse(Math.round(pt.x+(r.depth-.5)*pt.halfW),Math.round(pt.y),rad,rad*.45,0,0,Math.PI*2);g.stroke();
+          }
+        }
+        if(weather==="thunder"){
+          const lPct=clamp((wp.lightning??65)/100,0,1);
+          if(lPct>0.02){
+            const period=Math.max(2.2,11.5-lPct*8.8), cycleIdx=Math.floor(t/period), phase=t%period;
+            const flash1=phase<0.15, flash2=phase>0.23&&phase<0.34;
+            if(flash1||flash2){
+              if(cycleIdx!==this.lastBoltCycle){
+                this.lastBoltCycle=cycleIdx;
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
