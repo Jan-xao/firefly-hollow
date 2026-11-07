@@ -715,6 +715,38 @@
         const ratio=clamp((wp.intensity??65)/100,0.15,1), wDir=clamp((wp.wind??-35)/100,-1,1);
         const bounceRatio=clamp((wp.bounce??70)/100,0,1), count=Math.round(115*ratio);
         rect(g,0,0,W,H,"rgba(18,36,44,"+(0.06+ratio*0.1)+")");
+        for(let i=0;i<count;i++){
+          const r=this.rain[i], spd=r.speed*(1.55+r.depth*.45);
+          const y=(r.y+t*spd)%H, x=((r.x+t*spd*wDir*0.58)%W+W)%W;
+          const px=Math.round(x), py=Math.round(y);
+          if(i%4===0)line(g,px,py,px+Math.round(wDir*3),py+5,"rgba(186,216,226,.22)");
+          rect(g,px,py,2,2,"#f1fbff");
+          rect(g,px+1,py+1,1,1,"#7faaa7");
+          if(bounceRatio>0.04 && i%2===0){
+            const f=(t*1.55+r.k*7)%1;
+            if(f>.78){
+              const hop=Math.sin(((f-.78)/.22)*Math.PI)*(3+bounceRatio*11);
+              const bx=Math.round(r.x+(f-.78)*wDir*38), by=Math.round(240+(r.y%240)-hop);
+              rect(g,bx,by,2,1,"rgba(240,252,255,"+(0.5+bounceRatio*0.35)+")");
+            }
+          }
+        }
+      }else if(weather==="typhoon"){
+        const ratio=clamp((wp.intensity??90)/100,0.2,1), wDir=clamp((wp.wind??-85)/100,-1,1);
+        const debrisRatio=clamp((wp.debris??80)/100,0,1);
+        rect(g,0,0,W,H,"rgba(12,26,34,"+(0.12+ratio*0.16)+")");
+        const rCount=Math.round(this.rain.length*(0.35+ratio*0.65));
+        for(let i=0;i<rCount;i++){
+          const r=this.rain[i], gustPulse=1+Math.sin(t*2.4+r.depth*2)*0.18;
+          const spd=r.speed*(1.6+r.depth*.8)*gustPulse, y=(r.y+t*spd)%H, x=((r.x+t*spd*wDir*1.05)%W+W)%W;
+          const px=Math.floor(x), py=Math.floor(y), len=Math.round(5+r.k*7);
+          line(g,px,py,px+Math.round(len*wDir*1.05),py+len,"rgba(182,216,222,"+(0.14+r.k*0.24)+")");
+        }
+        if(Math.abs(wDir)>0.1){
+          g.save();
+          g.strokeStyle="rgba(205,232,230,"+(0.06+Math.abs(wDir)*0.08)+")";g.lineWidth=1;
+          for(let i=0;i<4;i++){
+            const wy=110+i*95, shift=((t*(180+i*35)*(wDir>=0?1:-1))%W+W)%W;
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
