@@ -779,6 +779,38 @@
         g.restore();
         if(sunshower>0.03){
           const dCount=Math.round(68*sunshower);
+          for(let i=0;i<dCount;i++){
+            const r=this.rain[i], x=(r.x+t*r.speed*.06)%W, y=(r.y+t*r.speed*.95)%H;
+            rect(g,Math.round(x),Math.round(y),1,3,"rgba(248,236,186,"+(0.16+r.k*0.22)+")");
+          }
+        }
+      }
+      if(season==="春"||season==="秋"||season==="冬"){
+        for(const d of this.seasonDrops){
+          const y=(d.y+t*d.speed)%H;
+          const x=(d.x+t*d.drift+Math.sin(t*1.2+d.phase)*10+W*4)%W;
+          const px=Math.round(x), py=Math.round(y);
+          if(season==="春"){
+            rect(g,px,py,d.k>.5?2:1,1,d.k>.35?"rgba(243,205,212,.72)":"rgba(255,241,195,.65)");
+          }else if(season==="秋"){
+            const col=d.k>.66?"rgba(223,146,80,.8)":d.k>.33?"rgba(205,118,105,.78)":"rgba(237,182,95,.75)";
+            rect(g,px,py,2,d.k>.5?2:1,col);
+          }else{
+            rect(g,px,py,d.k>.75?2:1,d.k>.75?2:1,"rgba(244,238,220,"+(0.42+d.k*.38)+")");
+          }
+        }
+      }
+      const fireflyAlpha=Math.max(mix.nightness,(1-this.lightLevel)*.85,season==="夏"?0.55:0);
+      if(fireflyAlpha>0.06){
+        for(const m of this.motes){
+          const q=((Math.sin(t*m.speed+m.phase)+1)/2)*fireflyAlpha;if(q<.35)continue;
+          const x=Math.round(m.x+Math.sin(t*.35+m.phase)*7),y=Math.round(m.y+Math.cos(t*.38+m.phase)*4);
+          glow(g,x,y,3.5+q*2,"rgba(231,231,123,"+(q*.28)+")","rgba(216,229,124,0)");
+          rect(g,x,y,q>.9?2:1,1,"rgba(254,247,177,"+(q*.94)+")");
+          if(q>.94)rect(g,x,y-1,1,3,"rgba(255,250,194,.65)");
+        }
+      }
+    }
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
