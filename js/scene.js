@@ -747,6 +747,38 @@
           g.strokeStyle="rgba(205,232,230,"+(0.06+Math.abs(wDir)*0.08)+")";g.lineWidth=1;
           for(let i=0;i<4;i++){
             const wy=110+i*95, shift=((t*(180+i*35)*(wDir>=0?1:-1))%W+W)%W;
+            g.beginPath();g.moveTo(shift-90,wy);g.quadraticCurveTo(shift,wy-12,shift+95,wy+4);g.stroke();
+          }
+          g.restore();
+        }
+        const leafCount=Math.round(this.windLeaves.length*debrisRatio);
+        for(let i=0;i<leafCount;i++){
+          const lf=this.windLeaves[i], dirSign=wDir>=0?1:-1;
+          const x=((lf.x+t*lf.speed*(0.6+Math.abs(wDir)*0.8)*dirSign)%W+W)%W;
+          const y=(lf.y+t*lf.vy+Math.sin(t*7+lf.phase)*10)%H;
+          rect(g,Math.round(x),Math.round(y),3,2,lf.k>.45?"#79965b":"#df9250");
+        }
+      }else if(weather==="rainbow"){
+        const vivid=(wp.vividness??75)/100, sunshower=(wp.sunshower??25)/100, beams=(wp.sunbeams??60)/100;
+        if(beams>0.03 && mix.nightness<0.65){
+          g.save();g.globalCompositeOperation="screen";
+          for(let i=0;i<2;i++){
+            const x=190+i*210+Math.sin(t*.2+i)*10;
+            poly(g,[[x,0],[x+64,0],[x+220,H],[x+115,H]],"rgba(255,232,168,"+(0.055*beams*(1-mix.nightness))+")");
+          }
+          g.restore();
+        }
+        g.save();
+        const bands=["rgba(218,118,108,","rgba(235,164,92,","rgba(255,226,130,","rgba(138,188,120,","rgba(126,188,205,","rgba(132,148,210,"];
+        bands.forEach((col,i)=>{
+          g.strokeStyle=col+(0.06+vivid*0.2)+")"; g.lineWidth=4;
+          g.beginPath(); g.arc(620,250,158-i*4,Math.PI*1.04,Math.PI*1.76); g.stroke();
+          g.strokeStyle=col+(0.025+vivid*0.065)+")"; g.lineWidth=3;
+          g.beginPath(); g.arc(620,250,184-i*3,Math.PI*1.08,Math.PI*1.72); g.stroke();
+        });
+        g.restore();
+        if(sunshower>0.03){
+          const dCount=Math.round(68*sunshower);
     effects(t){
       const g=this.g;
       this.fx=this.fx.filter(e=>t-e.start<e.dur);
