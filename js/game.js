@@ -454,6 +454,29 @@
       action("focus-start","开启 "+focusMin+" 分钟专注并静赏","",false,"full primary")+
       '<p class="footnote">开启后会自动进入静赏风景，刷新或切换标签页也不会中断计时。</p>';
   }
+  function formatWeatherParam(def, val){
+    if(def.type==="wind"){
+      if(val===0)return "无风 0";
+      const prefix=Math.abs(val)>=60?(val<0?"强左风 ":"强右风 "):(val<0?"左风 ":"右风 ");
+      return prefix+(val>0?"+":"")+val;
+    }
+    return val+"%";
+  }
+  function skyPanel(){
+    const cal=Farm.calendar(s), w=weather();
+    const mode=s.clockMode||(s.clockRuns?"auto":"manual");
+    const minOfDay=Math.floor(((s.minute%1440)+1440)%1440);
+    const modeTabs='<div class="bag-top"><div class="panel-tabs mode-tabs" aria-label="时间模式">'+
+      [["realtime","现实时间"],["auto","昼夜流转"],["manual","手动调节"]].map(([m,lbl])=>
+        '<button class="tab '+(mode===m?"active":"")+'" aria-pressed="'+(mode===m)+'" data-action="clock-mode" data-mode="'+m+'">'+lbl+'</button>'
+      ).join("")+'</div></div>';
+    const sliderBox='<div class="sky-slider-box"><div class="sky-slider-head"><span>天色与时间轴</span><strong id="sky-time-readout">'+
+      cal.time+' · '+cal.phase.name+'</strong></div>'+
+      '<input type="range" id="time-slider" class="time-slider" min="0" max="1439" step="5" value="'+minOfDay+'" aria-label="调节时间与渐进光影">'+
+      '<div class="sky-slider-scale"><span>星夜 00:00</span><span>晨曦 06:20</span><span>白昼 11:00</span><span>黄昏 18:40</span></div></div>';
+    function box(label,value,pic,act,extra){
+      return '<div class="setting"><span class="setting-label">'+label+'</span><div class="sky-picture">'+icon(pic)+'</div>'+
+        '<div class="setting-control"><button class="arrow-button prev" aria-label="上一个'+label+'" data-action="'+act+'" data-dir="-1"></button><strong>'+value+
   function mailPanel(){
     const unlocked=s.mail?.unlocked||["welcome"];
     const list=Farm.LETTER_IDS.map(id=>{
