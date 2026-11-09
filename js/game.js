@@ -477,6 +477,29 @@
     function box(label,value,pic,act,extra){
       return '<div class="setting"><span class="setting-label">'+label+'</span><div class="sky-picture">'+icon(pic)+'</div>'+
         '<div class="setting-control"><button class="arrow-button prev" aria-label="上一个'+label+'" data-action="'+act+'" data-dir="-1"></button><strong>'+value+
+        '</strong><button class="arrow-button" aria-label="下一个'+label+'" data-action="'+act+'" data-dir="1"></button></div>'+extra+'</div>';
+    }
+    const phaseNote='<div class="switch-row static-note"><span>'+(mode==="realtime"?"同步本地时钟":mode==="auto"?"24分钟一昼夜":"已定格时刻")+'</span></div>';
+    const weatherAuto='<button class="switch-row" role="switch" aria-checked="'+s.weatherRuns+'" data-action="weather-auto"><span>天气轮换</span><i class="switch"></i></button>';
+    const seasonBar='<div class="season-bar"><span>当前季节</span><div class="setting-control"><button class="arrow-button prev" aria-label="上一季节" data-action="season" data-dir="-1"></button><strong>'+
+      cal.season+'季</strong><button class="arrow-button" aria-label="下一季节" data-action="season" data-dir="1"></button></div></div>';
+    const weatherGrid='<div class="weather-grid" role="group" aria-label="选择天气">'+Farm.WEATHER.map(item=>
+      '<button type="button" class="weather-chip '+(item.id===s.weather?"active":"")+'" aria-pressed="'+(item.id===s.weather)+'" data-action="pick-weather" data-weather="'+item.id+'">'+
+      icon(item.icon)+'<span>'+item.name+'</span></button>'
+    ).join("")+'</div>';
+    const paramDefs=Farm.WEATHER_PARAMS[s.weather]||[], wp=Farm.weatherParams(s);
+    const tuneBox=paramDefs.length?'<div class="weather-tune-box"><div class="weather-tune-head"><span>当前天气参数 · '+w.name+'</span>'+
+      '<button type="button" class="weather-reset-btn" data-action="weather-reset">恢复默认</button></div>'+
+      paramDefs.map(def=>{
+        const val=wp[def.key];
+        return '<div class="weather-slider-row"><div class="weather-slider-meta"><span>'+def.label+'</span><strong id="wp-val-'+def.key+'">'+formatWeatherParam(def,val)+'</strong></div>'+
+          '<input type="range" class="weather-slider" data-weather-param="'+def.key+'" min="'+def.min+'" max="'+def.max+'" step="'+def.step+'" value="'+val+'" aria-label="'+w.name+def.label+'"></div>';
+      }).join("")+'</div>':"";
+    return modeTabs+sliderBox+'<div class="settings-grid">'+
+      box("时段",cal.phase.name,cal.phase.icon,"phase",phaseNote)+
+      box("天气",w.name,w.icon,"weather",weatherAuto)+
+      '</div>'+weatherGrid+tuneBox+seasonBar+'<p class="setting-note">'+icon(w.icon)+w.detail+'</p>';
+  }
   function mailPanel(){
     const unlocked=s.mail?.unlocked||["welcome"];
     const list=Farm.LETTER_IDS.map(id=>{
