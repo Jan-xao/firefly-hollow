@@ -738,6 +738,16 @@
     renderHud();write();
   });
   body.addEventListener("change",e=>{
+    if(e.target.matches(".weather-slider")){
+      slidingWeather=false;dialog.classList.remove("peeking");
+      Farm.setWeatherParam(s,s.weather,e.target.dataset.weatherParam,Number(e.target.value));
+      renderHud();write();return;
+    }
+    if(e.target.id!=="time-slider")return;
+    slidingTime=false;dialog.classList.remove("peeking");
+    Farm.setManualMinute(s,Number(e.target.value));
+    paintPanel();renderHud();write();
+  });
   function toggleQuiet(){
     quiet=!quiet;
     $("game").classList.toggle("quiet",quiet);$("leave-view").hidden=!quiet;$("spots").inert=quiet;
