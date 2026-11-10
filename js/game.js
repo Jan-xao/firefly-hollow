@@ -697,6 +697,47 @@
         finish(res,"heart","fox",{float:"栗栗吃得好香",floatIcon:"heart",floatTone:"pink"});return;
       }
       case "rest": {const r=Farm.sleep(s,Date.now());closePanel();finish(r,null,null,{sound:"dew"});return;}
+      case "phase": Farm.changePhase(s,Number(dir));if(s.sound)audio.chime("click");break;
+      case "weather": Farm.changeWeather(s,Number(dir));if(s.sound)audio.chime("click");break;
+      case "pick-weather": Farm.setWeather(s,button.dataset.weather);if(s.sound)audio.chime("click");break;
+      case "clock-mode": Farm.setClockMode(s,button.dataset.mode,Date.now());if(s.sound)audio.chime("click");break;
+      case "season": Farm.changeSeason(s,Number(dir));if(s.sound)audio.chime("click");break;
+      case "weather-auto": s.weatherRuns=!s.weatherRuns;if(s.sound)audio.chime("click");break;
+      case "weather-reset": Farm.resetWeatherParams(s,s.weather);if(s.sound)audio.chime("click");break;
+      default:return;
+    }
+    paintPanel();renderHud();write();
+  });
+  body.addEventListener("pointerdown",e=>{
+    if(e.target.id==="time-slider"){slidingTime=true;dialog.classList.add("peeking");}
+    else if(e.target.matches(".weather-slider")){slidingWeather=true;dialog.classList.add("peeking");}
+  });
+  const endSlide=()=>{
+    dialog.classList.remove("peeking");
+    const wasTime=slidingTime;
+    slidingTime=false;slidingWeather=false;
+    if(wasTime&&panel==="sky")paintPanel();
+  };
+  window.addEventListener("pointerup",endSlide);
+  window.addEventListener("pointercancel",endSlide);
+  body.addEventListener("input",e=>{
+    if(e.target.matches(".weather-slider")){
+      const key=e.target.dataset.weatherParam, defs=Farm.WEATHER_PARAMS[s.weather]||[];
+      const def=defs.find(d=>d.key===key);if(!def)return;
+      Farm.setWeatherParam(s,s.weather,key,Number(e.target.value));
+      const wp=Farm.weatherParams(s);
+      put("wp-val-"+key,formatWeatherParam(def,wp[key]));
+      audio.set(s.sound,s.weather,wp,{night:Farm.lightMix(s.minute).nightness>0.55,lightsOn:s.lightsOn!==false});
+      audioState="";
+      return;
+    }
+    if(e.target.id!=="time-slider")return;
+    Farm.setManualMinute(s,Number(e.target.value));
+    const cal=Farm.calendar(s);
+    put("sky-time-readout",cal.time+" · "+cal.phase.name);
+    renderHud();write();
+  });
+  body.addEventListener("change",e=>{
   function toggleQuiet(){
     quiet=!quiet;
     $("game").classList.toggle("quiet",quiet);$("leave-view").hidden=!quiet;$("spots").inert=quiet;
