@@ -532,6 +532,18 @@
     s.minute = nextDay * DAY + min;
   }
   function lightMix(minuteOfDay) {
+    const m = ((minuteOfDay % DAY) + DAY) % DAY;
+    const smooth = x => { const k = clamp(x, 0, 1); return k * k * (3 - 2 * k); };
+    const NIGHT = { dawn: 0.38, day: 0, dusk: 0.62, night: 1 };
+    const LIGHT = { dawn: 0.65, day: 0.25, dusk: 1, night: 1.45 };
+    let from = "night", to = "night", t = 0;
+    if (m >= 260 && m < 380) { from = "night"; to = "dawn"; t = smooth((m - 260) / 120); }
+    else if (m >= 380 && m < 440) { from = "dawn"; to = "dawn"; t = 0; }
+    else if (m >= 440 && m < 560) { from = "dawn"; to = "day"; t = smooth((m - 440) / 120); }
+    else if (m >= 560 && m < 980) { from = "day"; to = "day"; t = 0; }
+    else if (m >= 980 && m < 1120) { from = "day"; to = "dusk"; t = smooth((m - 980) / 140); }
+    else if (m >= 1120 && m < 1180) { from = "dusk"; to = "dusk"; t = 0; }
+    else if (m >= 1180 && m < 1320) { from = "dusk"; to = "night"; t = smooth((m - 1180) / 140); }
   }
   function setWeather(s, id) {
     if (!WEATHER.some(w => w.id === id)) return;
