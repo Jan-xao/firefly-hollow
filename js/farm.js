@@ -508,6 +508,18 @@
       phase: PHASES[phase]
     };
   }
+  function setClockMode(s, mode, now = Date.now()) {
+    if (!["auto", "realtime", "manual"].includes(mode)) return;
+    s.clockMode = mode;
+    s.clockRuns = mode === "auto";
+    if (mode === "realtime") {
+      const d = new Date(now);
+      s.minute = Math.floor(s.minute / DAY) * DAY + d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    }
+  }
+  function setManualMinute(s, minOfDay) {
+    const m = clamp(Math.round(minOfDay), 0, DAY - 1);
+    s.minute = Math.floor(s.minute / DAY) * DAY + m;
   }
   function setWeather(s, id) {
     if (!WEATHER.some(w => w.id === id)) return;
