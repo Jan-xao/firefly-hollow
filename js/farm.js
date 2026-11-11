@@ -520,6 +520,18 @@
   function setManualMinute(s, minOfDay) {
     const m = clamp(Math.round(minOfDay), 0, DAY - 1);
     s.minute = Math.floor(s.minute / DAY) * DAY + m;
+    s.clockMode = "manual";
+    s.clockRuns = false;
+  }
+  function changeSeason(s, delta) {
+    const day = Math.floor(s.minute / DAY);
+    const min = s.minute % DAY;
+    const seasonIdx = Math.floor(day / 28) % 4;
+    const nextIdx = (seasonIdx + delta + 4) % 4;
+    const nextDay = nextIdx * 28 + (day % 28);
+    s.minute = nextDay * DAY + min;
+  }
+  function lightMix(minuteOfDay) {
   }
   function setWeather(s, id) {
     if (!WEATHER.some(w => w.id === id)) return;
