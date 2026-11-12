@@ -544,6 +544,18 @@
     else if (m >= 980 && m < 1120) { from = "day"; to = "dusk"; t = smooth((m - 980) / 140); }
     else if (m >= 1120 && m < 1180) { from = "dusk"; to = "dusk"; t = 0; }
     else if (m >= 1180 && m < 1320) { from = "dusk"; to = "night"; t = smooth((m - 1180) / 140); }
+    return {
+      from, to, t,
+      nightness: NIGHT[from] + (NIGHT[to] - NIGHT[from]) * t,
+      light: LIGHT[from] + (LIGHT[to] - LIGHT[from]) * t
+    };
+  }
+  function changePhase(s, delta) {
+    const index = indexOf(PHASES, calendar(s).phase.id);
+    const next = PHASES[(index + delta + PHASES.length) % PHASES.length];
+    s.minute = Math.floor(s.minute / DAY) * DAY + next.minute;
+    s.clockMode = "manual";
+    s.clockRuns = false;
   }
   function setWeather(s, id) {
     if (!WEATHER.some(w => w.id === id)) return;
