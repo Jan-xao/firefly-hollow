@@ -500,6 +500,16 @@
           }
           const hx=Math.round(x+Math.cos(-Math.PI/2+remAngle)*4), hy=Math.round(cy+Math.sin(-Math.PI/2+remAngle)*4);
           line(g,x,cy,hx,hy,"#fff1c3");
+          rect(g,x,cy,1,1,"#fff1c3");
+          g.restore();
+          continue;
+        }
+        g.save();
+        g.globalAlpha=alpha;
+        g.drawImage(badge,Math.floor(x-badge.width/2),baseY-Math.floor(badge.height/2)+bob);
+        g.restore();
+      }
+    }
     drawFox(g,t){
       const p=this.fox,mode=this.foxMode,fa=this.foxAct;
       const u=fa?clamp((t-fa.start)/fa.dur,0,1):0, act=fa&&!p.walking?fa.act:"";
