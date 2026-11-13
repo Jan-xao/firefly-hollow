@@ -232,6 +232,16 @@
     });
   }
   const foxRoute=[[281,319],[293,307],[300,296],[292,308],[275,320],[259,333],[248,327],[263,316]];
+  const streamNodes=[[662,82,15],[656,130,22],[658,176,25],[672,226,23],[682,268,21],[684,322,19],[694,380,18],[708,442,18],[722,504,20]];
+  function sampleStream(u){
+    const s=clamp(u,0,1)*(streamNodes.length-1), i=Math.min(streamNodes.length-2,Math.floor(s)), f=s-i;
+    const a=streamNodes[i], b=streamNodes[i+1];
+    return {x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,halfW:a[2]+(b[2]-a[2])*f};
+  }
+  function underBridge(x,y){
+    const top=205+(x-635)*.22;
+    return y>top && y<top+47;
+  }
   function foxPosition(t) {
     const index=Math.floor(t/8)%foxRoute.length, step=t%8;
     const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
