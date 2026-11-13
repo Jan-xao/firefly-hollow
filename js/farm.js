@@ -608,6 +608,14 @@
     }
     return { mag: clamp(w.wind || 0.6, 0.2, 4.2), vec: (w.wind || 0.6) * 0.35 };
   }
+  function toggleLights(s) {
+    s.lightsOn = s.lightsOn === false;
+    return {
+      ok: true,
+      text: s.lightsOn ? "已点亮小筑的暖灯。" : "已进入关灯模式，萤火与夜色正温柔相伴。",
+      icon: "lantern"
+    };
+  }
   function changeWeather(s, delta) {
     setWeather(s, WEATHER[(indexOf(WEATHER, s.weather) + delta + WEATHER.length) % WEATHER.length].id);
   }
