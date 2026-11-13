@@ -585,6 +585,16 @@
       }
       this.foxSpot.style.transform="translate("+(p.x-foxRoute[0][0])+"px,"+(p.y-foxRoute[0][1])+"px)";
     }
+    drawStream(g,t,mix,wind){
+      const flowMul=.85+Math.min(2.2,wind)*.25, season=Farm.calendar(this.state).season;
+      const ribRGB=mix.nightness>.5?"218,242,235":"182,226,219";
+      for(const r of this.streamRibbons){
+        const u=(r.u+t*r.spd*flowMul)%1, pt=sampleStream(u), pt2=sampleStream(Math.min(1,u+.015));
+        const x=Math.round(pt.x+r.lane*pt.halfW+Math.sin(t*1.8+r.phase)*1.4), y=Math.round(pt.y);
+        if(underBridge(x,y))continue;
+        const dx=Math.round((pt2.x-pt.x)*.35), a=.22+.28*((Math.sin(t*2.6+r.phase)+1)/2);
+        const col="rgba("+ribRGB+","+a+")";
+        rect(g,x,y,1,2,col);
     environment(t,mix,wind=1,windVec=0){
       const g=this.g, weather=this.state.weather, season=Farm.calendar(this.state).season;
       const wp=Farm.weatherParams(this.state,weather);
