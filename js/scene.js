@@ -489,6 +489,17 @@
           g.globalAlpha=.9;
           g.fillStyle="#483c34";
           g.beginPath();g.arc(x,cy,6.2,0,Math.PI*2);g.fill();
+          rect(g,x-1,cy-7,2,1,"#c9b27a");
+          g.fillStyle="#1d352c";
+          g.beginPath();g.arc(x,cy,5,0,Math.PI*2);g.fill();
+          if(remAngle>0.05){
+            g.fillStyle=p.wet?"#e6bf70":"#d69b63";
+            g.beginPath();g.moveTo(x,cy);
+            g.arc(x,cy,4.8,-Math.PI/2,-Math.PI/2+remAngle);
+            g.closePath();g.fill();
+          }
+          const hx=Math.round(x+Math.cos(-Math.PI/2+remAngle)*4), hy=Math.round(cy+Math.sin(-Math.PI/2+remAngle)*4);
+          line(g,x,cy,hx,hy,"#fff1c3");
     drawFox(g,t){
       const p=this.fox,mode=this.foxMode,fa=this.foxAct;
       const u=fa?clamp((t-fa.start)/fa.dur,0,1):0, act=fa&&!p.walking?fa.act:"";
