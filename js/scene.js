@@ -595,6 +595,15 @@
         const dx=Math.round((pt2.x-pt.x)*.35), a=.22+.28*((Math.sin(t*2.6+r.phase)+1)/2);
         const col="rgba("+ribRGB+","+a+")";
         rect(g,x,y,1,2,col);
+        rect(g,x+dx,y+Math.floor(r.len*.5),1,2,col);
+        if(r.len>5)rect(g,x+dx,y+r.len,1,1,col);
+      }
+      for(const fm of this.streamFoam){
+        const u=(fm.u+((t*.018*flowMul)%.03))%1, pt=sampleStream(u);
+        const x=Math.round(pt.x+fm.lane*pt.halfW), y=Math.round(pt.y+Math.sin(t*2.4+fm.phase)*1.2);
+        if(underBridge(x,y))continue;
+        const a=.18+.32*((Math.sin(t*fm.spd*2+fm.phase)+1)/2);
+        rect(g,x,y,2,1,"rgba(232,248,242,"+a+")");
     environment(t,mix,wind=1,windVec=0){
       const g=this.g, weather=this.state.weather, season=Farm.calendar(this.state).season;
       const wp=Farm.weatherParams(this.state,weather);
