@@ -134,6 +134,11 @@ button.surface:hover,.seed-choice:hover { border-color:rgba(229,210,151,.58); ba
 .world-tip,.notice { pointer-events:none; position:absolute; z-index:3; border-radius:9px; color:var(--paper); border:1px solid var(--line); box-shadow:0 3px 12px #081a1470; }
 .world-tip { transform:translate(-50%,-100%); padding:7px 11px; font-size:12px; background:#20392fee; white-space:nowrap; display:inline-flex; align-items:center; gap:7px; }
 .world-tip .tip-text { display:block; }
+.world-tip .tip-dial { position:relative; width:17px; height:17px; border-radius:50%; flex:none; border:1.5px solid #c9b27a; background:conic-gradient(var(--dial-col,#e5c77c) var(--rem,0%),rgba(230,229,195,.14) 0); box-shadow:inset 0 0 0 1px rgba(17,33,27,.45); }
+.world-tip .tip-dial.dry { --dial-col:#d69b63; }
+.world-tip .tip-dial::after { content:""; position:absolute; width:3px; height:3px; border-radius:50%; background:#fff1c3; left:50%; top:50%; transform:translate(-50%,-50%); }
+.world-tip .tip-hand { position:absolute; left:50%; bottom:50%; width:1.5px; height:6px; border-radius:1px; background:#fff1c3; transform-origin:50% 100%; transform:translateX(-50%) rotate(var(--deg,0deg)); }
+.world-tip .tip-time { font:600 12px/1 var(--mono); color:#ffe59d; padding-left:7px; border-left:1px solid var(--line); letter-spacing:.04em; }
 .world-tip:after { content:""; position:absolute; width:5px; height:5px; background:#2a4034; border:solid var(--line); border-width:0 1px 1px 0; transform:rotate(45deg); bottom:-4px; left:calc(50% - 3px); }
 .notice { left:50%; bottom:calc(var(--bottom) + 128px); transform:translateX(-50%); max-width:min(420px,90vw); width:max-content; padding:7px 13px; display:flex; align-items:center; gap:6px; background:#e6dbb8; color:#314237; font-size:13px; font-weight:600; }
 .notice [data-icon] { width:25px; height:25px; }
