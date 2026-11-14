@@ -329,3 +329,12 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .atlas-copy { flex:1; min-width:0; }
 .atlas-copy strong { display:block; font-size:12px; font-weight:600; color:var(--paper); }
 .atlas-copy span { display:block; font-size:10px; line-height:1.4; color:var(--muted); margin-top:2px; }
+.lights-off .surface { opacity:.74; transition:opacity .35s ease,border-color .2s ease; }
+.lights-off .surface:hover,.lights-off .surface:focus-visible { opacity:1; }
+.lights-off .brand-seal [data-icon] { filter:brightness(.55) saturate(.5); transition:filter .4s ease; }
+.lights-off #lights-toggle { border-color:rgba(168,203,208,.55); background:linear-gradient(150deg,rgba(26,45,48,.92),rgba(14,28,32,.94)); }
+.lights-off #lights-toggle [data-icon] { filter:brightness(.6) saturate(.45); }
+.lights-off .vignette { opacity:.92; }
+@media (min-width:1600px) {
+  :root { --bottom:34px; }
+  .topbar { top:33px; } .quest-card { top:98px; }
