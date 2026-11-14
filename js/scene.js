@@ -604,6 +604,25 @@
         if(underBridge(x,y))continue;
         const a=.18+.32*((Math.sin(t*fm.spd*2+fm.phase)+1)/2);
         rect(g,x,y,2,1,"rgba(232,248,242,"+a+")");
+      }
+      const leafCol=season==="春"?"#f3cdd4":season==="秋"?"#df9250":season==="冬"?"#e8f6f2":"#a4b76b";
+      for(const lf of this.streamLeaves){
+        const u=(lf.u+t*lf.spd*flowMul)%1, pt=sampleStream(u);
+        const x=Math.round(pt.x+lf.lane*pt.halfW+Math.sin(t*1.4+lf.phase)*2), y=Math.round(pt.y);
+        if(underBridge(x,y))continue;
+        rect(g,x,y+1,2,1,"rgba(20,42,46,.3)");
+        rect(g,x,y,2,1,leafCol);
+      }
+      for(const fs of this.streamFish){
+        const u=.4+((fs.u+t*fs.spd)%.45), pt=sampleStream(u);
+        const x=Math.round(pt.x+(fs.lane+Math.sin(t*.8+fs.phase)*.22)*pt.halfW), y=Math.round(pt.y);
+        if(underBridge(x,y))continue;
+        const wag=Math.sin(t*7+fs.phase)>0?1:-1;
+        rect(g,x,y,1,2,"rgba(35,66,72,.58)");
+        rect(g,x+wag,y-2,1,1,"rgba(56,98,102,.48)");
+        rect(g,x,y+2,1,1,"rgba(180,224,218,.28)");
+      }
+    }
     environment(t,mix,wind=1,windVec=0){
       const g=this.g, weather=this.state.weather, season=Farm.calendar(this.state).season;
       const wp=Farm.weatherParams(this.state,weather);
