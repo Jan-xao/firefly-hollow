@@ -338,3 +338,12 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 @media (min-width:1600px) {
   :root { --bottom:34px; }
   .topbar { top:33px; } .quest-card { top:98px; }
+}
+@media (max-width:760px) {
+  :root { --edge:14px; --bottom:max(14px,env(safe-area-inset-bottom)); }
+  .topbar { top:max(14px,env(safe-area-inset-top)); }
+  .identity { gap:8px; } .brand-seal { width:38px; height:41px; border-radius:9px 3px; }
+  .brand-seal [data-icon] { width:33px; height:33px; }
+  .brand-type h1 { font-size:24px; } .brand-type>span { font-size:7px; letter-spacing:.19em; margin-top:3px; }
+  .clock { gap:7px; padding:2px 10px 2px 6px; min-height:36px; font-size:12px; }
+  .clock-icon { width:25px; height:25px; } .clock time { font-size:12px; }
