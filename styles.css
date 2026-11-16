@@ -347,3 +347,12 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
   .brand-type h1 { font-size:24px; } .brand-type>span { font-size:7px; letter-spacing:.19em; margin-top:3px; }
   .clock { gap:7px; padding:2px 10px 2px 6px; min-height:36px; font-size:12px; }
   .clock-icon { width:25px; height:25px; } .clock time { font-size:12px; }
+  .top-actions { gap:6px; } .top-actions .square { width:37px; height:37px; }
+  .wallet { min-width:62px; min-height:37px; gap:3px; padding:1px 9px 1px 4px; } .wallet strong { font-size:15px; }
+  .quest-card { top:65px; width:176px; padding:10px 12px; }
+  .quest-body { margin:9px 0 7px; font-size:12px; }
+  .tool { width:53px; height:57px; } .tool [data-icon] { width:34px; height:33px; }
+  .toolbelt { gap:2px; border-radius:14px; padding:5px; }
+  .hint-row { min-height:22px; } .tool-hint,.seed-choice { font-size:11px; padding:4px 10px; }
+  .weather-button { height:35px; padding:2px 8px; gap:3px; font-size:12px; }
+  .corner-actions .square { width:33px; height:33px; }
