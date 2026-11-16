@@ -365,3 +365,21 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 @media (max-width:540px) {
   .quest-card { top:max(65px,calc(env(safe-area-inset-top) + 51px)); width:147px; padding:8px 10px; border-radius:10px; }
   .quest-heading { font-size:10px; gap:4px; } .quest-heading [data-icon] { width:20px; height:20px; }
+  .quest-body { font-size:11px; margin:7px 0 5px; letter-spacing:0; } #quest-num { font-size:10px; }
+  .tool-area { bottom:calc(var(--bottom) + 1px); gap:9px; }
+  .tool { width:clamp(48px,13vw,61px); height:59px; }
+  .weather-button,.corner-actions { bottom:calc(var(--bottom) + 83px); }
+  .weather-button { height:31px; border-radius:9px; gap:1px; padding:1px 6px; }
+  .weather-button [data-icon] { width:22px; height:22px; }
+  .corner-actions { gap:4px; } .corner-actions .square { width:30px; height:31px; border-radius:9px; padding:5px; }
+  .corner-actions [data-icon] { width:22px; height:22px; }
+  .tool-hint::before { display:none; } .hint-row { gap:3px; } .tool-hint,.seed-choice,.quick-pill { font-size:10px; letter-spacing:0; padding:4px 6px; }
+  .notice { bottom:calc(var(--bottom) + 133px); }
+  .panel-shell { padding:18px; } .panel-head h2 { font-size:21px; }
+}
+@media (max-width:460px) {
+  .shop-buy-row { flex-wrap:wrap; }
+  .shop-row-ctrl { width:100%; justify-content:flex-end; margin-top:2px; }
+  .cart-bar { flex-wrap:wrap; }
+  .cart-meta { order:-1; flex-basis:100%; }
+  .cart-bar .action.primary { margin-left:auto; }
