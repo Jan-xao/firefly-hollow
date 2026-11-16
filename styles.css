@@ -356,3 +356,12 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
   .hint-row { min-height:22px; } .tool-hint,.seed-choice { font-size:11px; padding:4px 10px; }
   .weather-button { height:35px; padding:2px 8px; gap:3px; font-size:12px; }
   .corner-actions .square { width:33px; height:33px; }
+}
+@media (max-width:660px) {
+  .topbar { grid-template-columns:1fr auto; }
+  .clock { position:absolute; top:51px; left:0; border-radius:10px; }
+  .top-actions { grid-column:2; }
+}
+@media (max-width:540px) {
+  .quest-card { top:max(65px,calc(env(safe-area-inset-top) + 51px)); width:147px; padding:8px 10px; border-radius:10px; }
+  .quest-heading { font-size:10px; gap:4px; } .quest-heading [data-icon] { width:20px; height:20px; }
