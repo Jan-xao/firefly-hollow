@@ -798,6 +798,7 @@
   for(const [el,name,arg] of [
     ["clock-button","sky"],["sky-button","sky"],["journal","journal","habits"],["bag","bag"],["shop","shop"],["wallet","shop"],["help","help"],["seed-choice","seeds"],["focus-pill","focus"]
   ])$(el).addEventListener("click",()=>openPanel(name,arg));
+  $("lights-toggle").addEventListener("click",toggleLights);
   $("view-mode").addEventListener("click",toggleQuiet);$("leave-view").addEventListener("click",toggleQuiet);
   $("close-panel").addEventListener("click",closePanel);
   dialog.addEventListener("cancel",e=>{e.preventDefault();closePanel();});
