@@ -812,6 +812,7 @@
     const key=e.key.toLowerCase();
     if(quiet){if(key==="v"||key==="escape"){e.preventDefault();toggleQuiet();}else if(key==="l"){e.preventDefault();toggleLights();}else if(key==="m"){e.preventDefault();toggleSoundButton();}return;}
     if("12".includes(key)&&key.length===1){e.preventDefault();chooseTool(toolNames[Number(key)-1]);return;}
+    if(key==="l"){e.preventDefault();toggleLights();return;}
     if(key==="v"){toggleQuiet();return;}
     const target={b:"bag",s:"shop",j:"journal",t:"sky",h:"help",f:"focus"}[key];
     if(target){e.preventDefault();openPanel(target);}
