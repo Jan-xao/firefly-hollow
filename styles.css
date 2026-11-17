@@ -383,3 +383,20 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
   .cart-bar { flex-wrap:wrap; }
   .cart-meta { order:-1; flex-basis:100%; }
   .cart-bar .action.primary { margin-left:auto; }
+}
+@media (max-width:359px) {
+  .corner-actions #view-mode { display:none; }
+  .tool { width:46px; }
+  .setting { padding:10px 7px; }
+}
+@media (max-height:540px) and (min-width:541px) {
+  :root { --bottom:9px; --edge:12px; }
+  .topbar { top:9px; } .quest-card { top:55px; padding:8px 11px; width:170px; }
+  .brand-seal { width:36px; height:38px; } .brand-seal [data-icon] { width:32px; height:32px; }
+  .brand-type h1 { font-size:23px; } .brand-type>span { font-size:7px; }
+  .tool-area { gap:4px; } .tool { width:48px; height:47px; padding:1px 3px; font-size:10px; }
+  .tool [data-icon] { width:30px; height:28px; } .toolbelt { padding:4px; }
+  .hint-row { min-height:17px; } .tool-hint,.seed-choice { padding:2px 7px; font-size:10px; }
+  dialog { max-height:93dvh; }
+}
+@media (prefers-reduced-motion:reduce) { .track i { transition:none; } }
