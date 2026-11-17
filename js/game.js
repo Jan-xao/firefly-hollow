@@ -52,6 +52,35 @@
     if(!p.tended)return name+" · "+(p.wet?"可浇水（点击浇水）":"缺水（点击浇水）");
     return name+" · "+(growth<.28?"幼苗":growth<.67?"生长中":"快成熟了");
   }
+  function showTip(id) {
+    hoverId=id;positionFoxSay();
+    const el=$("world-tip");
+    if(!id || panel || quiet || !scene){el.hidden=true;return;}
+    const unread=id==="mail"?Farm.unreadMailCount(s):0;
+    const text=id==="home"?"林间小屋 · 休息":id==="fox"?(s.foxEvent?"小狐狸 · 栗栗（有话想对你说）":"小狐狸 · 栗栗"):id==="shop"?"林间集市 · 买卖种子与收成":id==="mail"?(unread?"林间信箱（有 "+unread+" 封新信）":"林间信箱 · 珍藏明信片"):currentPlotLabel(Number(id));
+    let textEl=el.querySelector(".tip-text"), dialEl=el.querySelector(".tip-dial"), timeEl=el.querySelector(".tip-time");
+    if(!textEl){
+      el.innerHTML='<span class="tip-dial" hidden><i class="tip-hand"></i></span><span class="tip-text"></span><time class="tip-time" hidden></time>';
+      textEl=el.querySelector(".tip-text"); dialEl=el.querySelector(".tip-dial"); timeEl=el.querySelector(".tip-time");
+    }
+    if(textEl.textContent!==text)textEl.textContent=text;
+    const p=/^\d+$/.test(id)?s.plots[Number(id)]:null;
+    if(p && p.growth<1){
+      const remRatio=Math.max(0,Math.min(1,1-p.growth));
+      dialEl.hidden=false; timeEl.hidden=false;
+      dialEl.classList.toggle("dry",!p.wet);
+      dialEl.style.setProperty("--rem",Math.round(remRatio*100)+"%");
+      dialEl.style.setProperty("--deg",Math.round(remRatio*360)+"deg");
+      const timeStr=fmtSec(Farm.remaining(p));
+      if(timeEl.textContent!==timeStr)timeEl.textContent=timeStr;
+    }else{
+      dialEl.hidden=true; timeEl.hidden=true;
+    }
+    el.hidden=false;
+    const a=scene.anchor(id), room=el.offsetWidth/2+8;
+    el.style.left=Math.max(room,Math.min(window.innerWidth-room,a.x))+"px";
+    el.style.top=Math.max(45,a.y-6)+"px";
+  }
   function renderHud() {
     const d=Farm.calendar(s), w=weather(), hs=Farm.habitSummary(s);
     put("day-label",d.season+" · 第 "+d.day+" 天");put("clock-label",d.time);put("coins",s.coins);
@@ -697,6 +726,7 @@
         finish(res,"heart","fox",{float:"栗栗吃得好香",floatIcon:"heart",floatTone:"pink"});return;
       }
       case "rest": {const r=Farm.sleep(s,Date.now());closePanel();finish(r,null,null,{sound:"dew"});return;}
+      case "toggle-lights": toggleLights();return;
       case "phase": Farm.changePhase(s,Number(dir));if(s.sound)audio.chime("click");break;
       case "weather": Farm.changeWeather(s,Number(dir));if(s.sound)audio.chime("click");break;
       case "pick-weather": Farm.setWeather(s,button.dataset.weather);if(s.sound)audio.chime("click");break;
