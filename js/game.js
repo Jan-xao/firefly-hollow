@@ -778,6 +778,10 @@
     Farm.setManualMinute(s,Number(e.target.value));
     paintPanel();renderHud();write();
   });
+  function toggleLights(){
+    sync();
+    finish(Farm.toggleLights(s),null,null,{sound:"lights"});
+  }
   function toggleQuiet(){
     quiet=!quiet;
     $("game").classList.toggle("quiet",quiet);$("leave-view").hidden=!quiet;$("spots").inert=quiet;
