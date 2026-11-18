@@ -747,6 +747,11 @@
     const orders = [];
     let totalQty = 0, totalCost = 0;
     for (const item of items) {
+      if (!item || !IDS.includes(item.crop)) continue;
+      const raw = Math.floor(Number(item.qty) || 0);
+      if (raw <= 0) continue;
+      const qty = Math.min(99, raw);
+      const c = CROPS[item.crop];
   }
   function sellRare(s, crop) {
     if (!IDS.includes(crop)) return fail("请选择作物。");
