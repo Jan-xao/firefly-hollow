@@ -672,6 +672,12 @@
     s.stats.watered++;
     return { ok: true, text: "浇好水了，生长进度 +25%", icon: "can" };
   }
+  function waterAll(s) {
+    const targets = s.plots.map((p, i) => p && p.growth < 1 && !p.tended ? i : -1).filter(i => i >= 0);
+    if (!targets.length) return fail("当前没有需要浇水的作物。");
+    for (const idx of targets) water(s, idx);
+    return { ok: true, indices: targets, text: "已一键为 " + targets.length + " 块菜地浇水，生长进度 +25%", icon: "can" };
+  }
   function useDew(s, n) {
     const p = s.plots[n];
     if (!p) return fail("这里还是空地，先播下种子再用晨露吧。");
