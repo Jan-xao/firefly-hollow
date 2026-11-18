@@ -649,6 +649,13 @@
     s.stats.planted++;
     return { ok: true, text: "种下了" + CROPS[crop].name, icon: "sprout" };
   }
+  function plantAll(s, crop) {
+    const empties = s.plots.map((p, i) => !p ? i : -1).filter(i => i >= 0);
+    if (!empties.length) return fail("当前没有空菜地可以播种。");
+    if (!IDS.includes(crop) || !s.seeds[crop]) return fail("这种种子用完了，先买几包吧。");
+    const count = Math.min(empties.length, s.seeds[crop]);
+    const indices = empties.slice(0, count);
+  }
   function water(s, n) {
     const p = s.plots[n];
     if (!p) return fail("这里还是空地，先播下一粒种子吧。");
