@@ -741,6 +741,12 @@
     return { ok: true, text: "售出" + c.name + "，叶币 +" + c.sell, icon: "coin" };
   }
 
+  // 批量购买多种种子，统一校验余额后扣款并入囊
+  function buyBatch(s, items) {
+    if (!Array.isArray(items) || !items.length) return fail("请先勾选要购买的种子。");
+    const orders = [];
+    let totalQty = 0, totalCost = 0;
+    for (const item of items) {
   }
   function sellRare(s, crop) {
     if (!IDS.includes(crop)) return fail("请选择作物。");
