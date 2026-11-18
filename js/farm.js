@@ -655,6 +655,12 @@
     if (!IDS.includes(crop) || !s.seeds[crop]) return fail("这种种子用完了，先买几包吧。");
     const count = Math.min(empties.length, s.seeds[crop]);
     const indices = empties.slice(0, count);
+    for (const idx of indices) plant(s, idx, crop);
+    return {
+      ok: true, indices, crop,
+      text: "已一键播下 " + indices.length + " 块" + CROPS[crop].name + (indices.length < empties.length ? "（该种子已用完）" : ""),
+      icon: "sprout"
+    };
   }
   function water(s, n) {
     const p = s.plots[n];
