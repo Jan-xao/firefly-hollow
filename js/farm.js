@@ -752,6 +752,16 @@
       if (raw <= 0) continue;
       const qty = Math.min(99, raw);
       const c = CROPS[item.crop];
+      orders.push({ crop: item.crop, qty, cost: c.buy * qty, name: c.name });
+      totalQty += qty;
+      totalCost += c.buy * qty;
+    }
+    if (!orders.length) return fail("请先勾选要购买的种子。");
+    if (s.coins < totalCost) return fail("叶币不足，共需 " + totalCost + " 叶币。");
+    s.coins -= totalCost;
+    for (const o of orders) s.seeds[o.crop] += o.qty;
+    const summary = orders.map(o => o.name + "×" + o.qty).join("、");
+    return { ok: true, totalQty, totalCost, text: "购入种子：" + summary + "（-" + totalCost + " 叶币）", icon: "seedbag" };
   }
   function sellRare(s, crop) {
     if (!IDS.includes(crop)) return fail("请选择作物。");
