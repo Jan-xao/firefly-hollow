@@ -191,6 +191,12 @@ dialog.peeking::backdrop { background:rgba(11,22,19,.14); }
 .bag-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:13px; gap:8px; }
 .shop-balance { gap:3px; color:var(--gold); font:600 14px/1 var(--mono); }
 .shop-balance [data-icon] { width:25px; height:25px; }
+.shop-buy-row { gap:8px; }
+.shop-buy-row .item-art { width:35px; height:35px; flex:none; }
+.shop-buy-row.selected { border-color:#c8b47c99; background:#264035cc; }
+.shop-check { position:relative; display:inline-grid; place-items:center; width:20px; height:20px; flex:none; cursor:pointer; }
+.shop-check input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+.shop-check-box { width:18px; height:18px; border-radius:5px; border:1.5px solid #b6b18a88; background:#142720; display:grid; place-items:center; transition:background .15s, border-color .15s; }
 .stat-box { padding:11px 13px; background:#162e2580; border:1px solid #a8af8240; border-radius:10px; margin-bottom:13px; }
 .stat-box>[data-icon] { width:39px; height:39px; }
 .stat-box .track { margin-top:7px; height:4px; }
