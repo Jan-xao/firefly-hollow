@@ -92,6 +92,10 @@ button.surface:hover,.seed-choice:hover { border-color:rgba(229,210,151,.58); ba
 .tool-hint,.seed-choice,.quick-pill { display:inline-flex; align-items:center; gap:7px; font-size:12px; line-height:1.3; letter-spacing:.05em; white-space:nowrap; border-radius:20px; padding:6px 13px; color:#ece7cf; background:rgba(19,37,30,.84); border:1px solid rgba(218,209,159,.19); }
 .tool-hint::before { content:""; width:5px; height:5px; background:#d3bd77; transform:rotate(45deg); }
 .seed-choice { color:var(--gold); }
+.quick-pill { padding:5px 11px; color:#d7eab2; border-color:rgba(164,183,107,.42); }
+.quick-pill [data-icon] { width:18px; height:18px; }
+.quick-pill:hover { border-color:rgba(229,210,151,.68); background-color:#32483a; }
+.quick-pill#water-all { color:#c2ece7; border-color:rgba(168,203,208,.45); }
 .toolbelt { display:flex; align-items:stretch; gap:4px; border-radius:17px; padding:6px; box-shadow:0 6px 21px #07181077,inset 0 0 0 3px #24392f,inset 0 0 0 4px rgba(206,190,136,.12); }
 .tool { position:relative; width:64px; height:65px; border:1px solid transparent; border-radius:10px; background:transparent; padding:3px 4px 5px; display:flex; flex-flow:column; align-items:center; justify-content:center; gap:0; font-size:11px; font-weight:550; letter-spacing:.09em; color:#c3cbb7; }
 .tool [data-icon] { width:41px; height:39px; filter:drop-shadow(0 2px 0 #12251cb3); }
