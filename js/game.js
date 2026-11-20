@@ -14,6 +14,12 @@
   let scene, noticeTimer, panelTimer, storageOK=true, audioState="", slidingTime=false, slidingWeather=false;
   let foxSayData=null, foxSayTimer=null, foxNextTimer=null, lastAmbientLine="", lastFoxSayX=-1, lastFoxSayY=-1, foxJustInteracted=false;
   let foxExpr="normal", foxPlayAct="";
+  let shopCart={};
+  function cartEntry(id){ return shopCart[id]||(shopCart[id]={checked:false,qty:1}); }
+  function cartSummary(){
+    let count=0, cost=0, checkedCount=0;
+    for(const id of Farm.IDS){
+      const it=cartEntry(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const fmtSec = sec => {
     const m = Math.floor(sec / 60), r = sec % 60;
