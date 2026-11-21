@@ -361,6 +361,16 @@
       }).join("");
     }else if(shopTab==="sell"){
       listHtml=Farm.IDS.map(id=>{
+        const c=crops[id], qty=s.goods[id];
+        return '<div class="item-row">'+icon(c.icon,"item-art")+details(c.name,"持有 "+qty+" 份 · 收购价 "+c.sell+" 叶币")+
+          action("sell","售一份",'data-crop="'+id+'"',qty===0)+'</div>';
+      }).join("")+rareRowsHtml();
+    }else{
+      listHtml=Farm.IDS.map(id=>{
+        const c=crops[id], it=cartEntry(id);
+        return '<div class="item-row shop-buy-row'+(it.checked?" selected":"")+'">'+
+          '<label class="shop-check" aria-label="勾选'+c.name+'种子">'+
+            '<input type="checkbox" data-action="cart-toggle" data-crop="'+id+'"'+(it.checked?" checked":"")+'>'+
             action("buy","买一包",'data-crop="'+id+'"',s.coins<c.buy)+
           '</div>'+
         '</div>';
