@@ -122,6 +122,17 @@
     $("seed-choice").hidden=tool!=="care";
     put("seed-choice",crops[s.chosen].short+" ×"+s.seeds[s.chosen]+" ▾");
     $("seed-choice").setAttribute("aria-label","切换种子，当前"+crops[s.chosen].name);
+    const emptyCount=s.plots.filter(p=>!p).length;
+    const waterCount=s.plots.filter(p=>p && p.growth<1 && !p.tended).length;
+    const plantAllBtn=$("plant-all"), waterAllBtn=$("water-all");
+    if(plantAllBtn){
+      plantAllBtn.hidden=emptyCount===0;
+      if(emptyCount)plantAllBtn.lastElementChild.textContent="一键播种 ("+emptyCount+")";
+    }
+    if(waterAllBtn){
+      waterAllBtn.hidden=waterCount===0;
+      if(waterCount)waterAllBtn.lastElementChild.textContent="一键浇水 ("+waterCount+")";
+    }
     if(scene)scene.plotButtons.forEach((b,i)=>{
       const p=s.plots[i], op=plotAction(i);
       b.setAttribute("aria-label","第 "+(i+1)+" 块菜地，"+currentPlotLabel(i));
