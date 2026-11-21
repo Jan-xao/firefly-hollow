@@ -20,6 +20,11 @@
     let count=0, cost=0, checkedCount=0;
     for(const id of Farm.IDS){
       const it=cartEntry(id);
+      if(it.checked){ checkedCount++; count+=it.qty; cost+=it.qty*crops[id].buy; }
+    }
+    return {count, cost, checkedCount, allChecked:checkedCount===Farm.IDS.length};
+  }
+
   const esc = v => String(v ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const fmtSec = sec => {
     const m = Math.floor(sec / 60), r = sec % 60;
