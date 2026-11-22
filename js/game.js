@@ -727,6 +727,12 @@
         if(res.ok && fromShop)openShopConfirm(res);
         return;
       }
+      case "cart-step": {
+        const it=cartEntry(crop), d=Number(dir)||0;
+        it.qty=Math.max(1,Math.min(99,it.qty+d));
+        if(d>0)it.checked=true;
+        if(s.sound)audio.chime("click");
+        paintPanel();return;
       case "sell-rare": {
         finish(Farm.sellRare(s,crop),null,null,{
           sound:"coin", floatTarget:"wallet",
