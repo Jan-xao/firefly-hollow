@@ -733,6 +733,12 @@
         if(d>0)it.checked=true;
         if(s.sound)audio.chime("click");
         paintPanel();return;
+      }
+      case "cart-all": {
+        const next=!cartSummary().allChecked;
+        Farm.IDS.forEach(k=>{ cartEntry(k).checked=next; });
+        if(s.sound)audio.chime("click");
+        paintPanel();return;
       case "sell-rare": {
         finish(Farm.sellRare(s,crop),null,null,{
           sound:"coin", floatTarget:"wallet",
