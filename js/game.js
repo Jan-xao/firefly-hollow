@@ -371,6 +371,16 @@
         return '<div class="item-row shop-buy-row'+(it.checked?" selected":"")+'">'+
           '<label class="shop-check" aria-label="勾选'+c.name+'种子">'+
             '<input type="checkbox" data-action="cart-toggle" data-crop="'+id+'"'+(it.checked?" checked":"")+'>'+
+            '<span class="shop-check-box" aria-hidden="true"></span>'+
+          '</label>'+
+          icon(c.icon,"item-art")+
+          details(c.name,"持有 "+s.seeds[id]+" · "+c.buy+" 叶币/包")+
+          '<div class="shop-row-ctrl">'+
+            '<div class="qty-stepper" role="group" aria-label="'+c.name+'购买数量">'+
+              '<button type="button" class="step-btn" data-action="cart-step" data-crop="'+id+'" data-dir="-1" aria-label="减少'+c.name+'数量"'+(it.qty<=1?" disabled":"")+'>−</button>'+
+              '<span class="step-qty">'+it.qty+'</span>'+
+              '<button type="button" class="step-btn" data-action="cart-step" data-crop="'+id+'" data-dir="1" aria-label="增加'+c.name+'数量"'+(it.qty>=99?" disabled":"")+'>+</button>'+
+            '</div>'+
             action("buy","买一包",'data-crop="'+id+'"',s.coins<c.buy)+
           '</div>'+
         '</div>';
