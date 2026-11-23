@@ -833,6 +833,11 @@
     renderHud();write();
   });
   body.addEventListener("change",e=>{
+    if(e.target.matches('input[data-action="cart-toggle"]')){
+      const crop=e.target.dataset.crop;
+      if(crop){ cartEntry(crop).checked=e.target.checked; paintPanel(); }
+      return;
+    }
     if(e.target.matches(".weather-slider")){
       slidingWeather=false;dialog.classList.remove("peeking");
       Farm.setWeatherParam(s,s.weather,e.target.dataset.weatherParam,Number(e.target.value));
