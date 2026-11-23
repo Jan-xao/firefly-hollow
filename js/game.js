@@ -869,6 +869,15 @@
     ["clock-button","sky"],["sky-button","sky"],["journal","journal","habits"],["bag","bag"],["shop","shop"],["wallet","shop"],["help","help"],["seed-choice","seeds"],["focus-pill","focus"]
   ])$(el).addEventListener("click",()=>openPanel(name,arg));
   $("lights-toggle").addEventListener("click",toggleLights);
+  $("plant-all").addEventListener("click",()=>openPanel("seeds","all"));
+  $("water-all").addEventListener("click",()=>{
+    sync();
+    const res=Farm.waterAll(s);
+    if(res.ok){
+      if(scene)res.indices.forEach(idx=>scene.effect(idx,"water"));
+      finish(res,null,null,{sound:"water",floatTarget:res.indices[0],float:"一键浇水 "+res.indices.length+" 块",floatIcon:"can",floatTone:"water"});
+    }else finish(res);
+  });
   $("view-mode").addEventListener("click",toggleQuiet);$("leave-view").addEventListener("click",toggleQuiet);
   $("close-panel").addEventListener("click",closePanel);
   dialog.addEventListener("cancel",e=>{e.preventDefault();closePanel();});
