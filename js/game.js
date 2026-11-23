@@ -739,6 +739,17 @@
         Farm.IDS.forEach(k=>{ cartEntry(k).checked=next; });
         if(s.sound)audio.chime("click");
         paintPanel();return;
+      }
+      case "cart-buy": {
+        const items=Farm.IDS.filter(k=>cartEntry(k).checked).map(k=>({crop:k,qty:cartEntry(k).qty}));
+        const res=Farm.buyBatch(s,items);
+        if(res.ok){
+          shopCart={};
+          finish(res,null,null,{sound:"coin",floatTarget:"wallet",float:"-"+res.totalCost+" 叶币",floatIcon:"coin",floatTone:"dim"});
+          openShopConfirm(res);
+        }else finish(res);
+        return;
+      }
       case "sell-rare": {
         finish(Farm.sellRare(s,crop),null,null,{
           sound:"coin", floatTarget:"wallet",
