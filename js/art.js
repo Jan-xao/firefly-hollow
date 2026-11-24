@@ -130,6 +130,33 @@
       "......KKKK..KKKK.........."
     ],
     fox_curious: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOOIKOOKIRK....","KWWWSK..KROOWWKWKWKWOK....",
+      "KWWOAOK.KROWIWWKKWWIOK....",".KSOAORK.KOOWWWDWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    fox_sleep: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOOOOOOOORK....","KWWWSK..KROOWWDDWWDDOK....",
+      "KWWOAOK.KROWIWWKKWWIOK....",".KSOAORK.KOOWWWSWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    fox_surprised: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOOKIOIKORK....","KWWWSK..KROOWWWKWWKWOK....",
+      "KWWOAOK.KROWIWWKKWWIOK....",".KSOAORK.KOOWWWXWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    emote_music: [
     heart: [
       "..DDD..DDD..",".DhehDDhehD.","DheeehheehhD","DheeheeehhhD","DheeeeehhhhD",".DheeehhhhD.",
       "..DheehhhD..","...DhhhhD...","....DhhD....",".....DD....."
