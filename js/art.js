@@ -102,6 +102,34 @@
       ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
       "......KKKK..KKKK.........."
     ],
+    fox_blink: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOODDOODDRK....","KWWWSK..KROOWWWWWWWWOK....",
+      "KWWOAOK.KROWIWWKKWWIOK....",".KSOAORK.KOOWWWSWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    fox_happy: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOODKOOKDRK....","KWWWSK..KROOWWWWWWWWOK....",
+      "KWWOAOK.KROWeeWKKWeeOK....",".KSOAORK.KOOWWWhWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    fox_blush: [
+      "..........KK......KK......","..........KOK....KOK......","..........KOOK..KOOK......",
+      ".........KOSOKKKKOSOK.....",".........KOSOOOOOOSOK.....",".........KROOAAOOOORK.....",
+      "..KK.....KOOAAOOAAAOK.....",".KWWK...KROOOODDOODDRK....","KWWWSK..KROeWWWWWWWeOK....",
+      "KWWOAOK.KROWehWKKWheOK....",".KSOAORK.KOOWWWhWWWOK.....",".KROAORKKKROOWWWWWOK......",
+      "..KROAAORROOOOWWWORK......","...KROOOOOOOOOWWSORK......","....KROOAOOOOOWWSORK......",
+      ".....KROOOOOOOOSORK.......","......KRRRRRROOORK........","......KRBDKKRNBDK.........",
+      "......KKKK..KKKK.........."
+    ],
+    fox_curious: [
     heart: [
       "..DDD..DDD..",".DhehDDhehD.","DheeehheehhD","DheeheeehhhD","DheeeeehhhhD",".DheeehhhhD.",
       "..DheehhhD..","...DhhhhD...","....DhhD....",".....DD....."
