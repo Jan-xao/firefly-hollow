@@ -157,6 +157,33 @@
       "......KKKK..KKKK.........."
     ],
     emote_music: [
+      "....DDDDD..",
+      "...DYYYYYD.",
+      "...DYIIIYD.",
+      "...DYDDDID.",
+      "..DDYD..DDD",
+      ".DYYYD.DYYD",
+      ".DYIYD.DYID",
+      "..DDD...DD.",
+      "..........."
+    ],
+    emote_question: [
+      "..DDDDD..",
+      ".DIIIIID.",
+      ".DIWWWID.",
+      "..DDDIID.",
+      "...DDIID.",
+      "...DDDD..",
+      "...DIID..",
+      "...DDDD..",
+      "........."
+    ],
+    emote_exclaim: [
+      "...DDDD..",
+      "..DYYYYD.",
+      "..DYIIYD.",
+      "..DYIIYD.",
+      "..DYYYYD.",
     heart: [
       "..DDD..DDD..",".DhehDDhehD.","DheeehheehhD","DheeheeehhhD","DheeeeehhhhD",".DheeehhhhD.",
       "..DheehhhD..","...DhhhhD...","....DhhD....",".....DD....."
