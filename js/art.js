@@ -184,6 +184,33 @@
       "..DYIIYD.",
       "..DYIIYD.",
       "..DYYYYD.",
+      "...DDDD..",
+      "..DYYYYD.",
+      "...DDDD..",
+      "........."
+    ],
+    emote_sparkle: [
+      "....D....",
+      "...DID...",
+      "..DYIYD..",
+      ".DIYIID..",
+      "DIIIIIIID",
+      ".DIYIID..",
+      "..DYIYD..",
+      "...DID...",
+      "....D...."
+    ],
+    emote_zzz: [
+      "UUUU..UUU",
+      "UCCC..UCU",
+      "..UC..UC.",
+      ".UCC.UUU.",
+      "UUUU.....",
+      "....UUUU.",
+      "....UUCC.",
+      ".....UUU.",
+      "........."
+    ],
     heart: [
       "..DDD..DDD..",".DhehDDhehD.","DheeehheehhD","DheeheeehhhD","DheeeeehhhhD",".DheeehhhhD.",
       "..DheehhhD..","...DhhhhD...","....DhhD....",".....DD....."
