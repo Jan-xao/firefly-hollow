@@ -868,6 +868,10 @@
     s.lastFoxInteract = now;
     return { ok: true, text: "栗栗收下了" + CROPS[crop].name + "，亲密度 +" + gain, icon: "heart" };
   }
+  function markFoxInteract(s, now = Date.now()) {
+    s.lastFoxInteract = now;
+  }
+
   // Habit & growth functions
   function dimLevel(xp) {
     return Math.floor(Math.sqrt(Math.max(0, xp) / 10 + 1));
