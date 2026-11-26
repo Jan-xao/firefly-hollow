@@ -1033,6 +1033,55 @@
     s.daily.mood = mood;
     return { ok: true, text: "已记录今日心情：" + MOODS[mood].name, icon: "heart" };
   }
+  function inspectGarden(s) {
+    const ripe = [], dry = [], soon = [], growing = [];
+    let emptyCount = 0;
+    for (const p of s.plots) {
+      if (!p) { emptyCount++; continue; }
+      const name = CROPS[p.crop].name;
+      if (p.growth >= 1) ripe.push(name);
+      else if (!p.wet) dry.push(name);
+      else if (p.growth >= 0.72) soon.push(name);
+      else growing.push(name);
+    }
+    return { ripe, dry, soon, growing, emptyCount };
+  }
+  function pickWeightedBucket(buckets) {
+    const total = buckets.reduce((sum, b) => sum + b.weight, 0);
+    let r = Math.random() * total;
+    for (const b of buckets) {
+      r -= b.weight;
+      if (r <= 0) return b;
+    }
+    return buckets[0];
+  }
+  // 根据互动时间间隔、作物生长状况与昼夜氛围，随机生成栗栗的自言自语或窃窃私语
+  function foxAmbientLine(s, now = Date.now(), lastLine = "") {
+    const g = inspectGarden(s);
+    const gapSec = s.lastFoxInteract ? Math.max(0, (now - s.lastFoxInteract) / 1000) : Infinity;
+    const phase = calendar(s).phase.id;
+    const isDim = phase === "dusk" || phase === "night" || s.lightsOn === false;
+    const buckets = [];
+
+    if (gapSec < 120) buckets.push({ kind: "interact", tag: "刚互动过", whisper: false, weight: 3, pool: FOX_LINES.interact.justNow, crop: "", count: 0 });
+    else if (gapSec <= 1200) buckets.push({ kind: "interact", tag: "相伴时刻", whisper: false, weight: 2, pool: FOX_LINES.interact.recent, crop: "", count: 0 });
+    else buckets.push({ kind: "interact", tag: "好久不见", whisper: false, weight: 3, pool: FOX_LINES.interact.long, crop: "", count: 0 });
+
+    if (g.ripe.length) buckets.push({ kind: "crops", tag: "丰收提醒", whisper: false, weight: 4, pool: FOX_LINES.crops.ripe, crop: g.ripe[0], count: g.ripe.length });
+    else if (g.dry.length) buckets.push({ kind: "crops", tag: "照看提醒", whisper: false, weight: 4, pool: FOX_LINES.crops.dry, crop: g.dry[0], count: g.dry.length });
+    else if (g.soon.length) buckets.push({ kind: "crops", tag: "田间观察", whisper: false, weight: 2, pool: FOX_LINES.crops.soon, crop: g.soon[0], count: g.soon.length });
+    else if (g.emptyCount === s.plots.length) buckets.push({ kind: "crops", tag: "田间邀约", whisper: false, weight: 2, pool: FOX_LINES.crops.empty, crop: "", count: 0 });
+    else if (g.growing.length) buckets.push({ kind: "crops", tag: "田间观察", whisper: false, weight: 2, pool: FOX_LINES.crops.growing, crop: g.growing[0], count: g.growing.length });
+
+    buckets.push({ kind: "whisper", tag: "窃窃私语", whisper: true, weight: isDim ? 4 : 3, pool: FOX_LINES.whisper, crop: "", count: 0 });
+    buckets.push({ kind: "ambient", tag: "溪畔闲聊", whisper: false, weight: 2, pool: FOX_LINES.ambient[s.weather] || FOX_LINES.ambient.rain, crop: "", count: 0 });
+
+    const chosen = pickWeightedBucket(buckets);
+    const rendered = chosen.pool.map(raw => raw.replace("{crop}", chosen.crop).replace("{count}", String(chosen.count)));
+    const candidates = rendered.length > 1 ? rendered.filter(t => t !== lastLine) : rendered;
+    const line = candidates[Math.floor(Math.random() * candidates.length)];
+    return { line, kind: chosen.kind, whisper: chosen.whisper, tag: chosen.tag };
+  }
   function foxTalk(s, lastLine = "", now = Date.now()) {
     const active = activeHabits(s);
     const maxStreak = active.reduce((m, h) => Math.max(m, h.streak), 0);
