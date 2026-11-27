@@ -242,6 +242,35 @@
     const top=205+(x-635)*.22;
     return y>top && y<top+47;
   }
+  const NAV_CELL=16, NAV_COLS=48, NAV_ROWS=32;
+  function streamAtY(y){
+    if(y<streamNodes[0][1]-12||y>streamNodes[streamNodes.length-1][1]+12)return null;
+    for(let i=0;i<streamNodes.length-1;i++){
+      const a=streamNodes[i], b=streamNodes[i+1];
+      if(y>=a[1]&&y<=b[1]){
+        const f=(y-a[1])/Math.max(1,b[1]-a[1]);
+        return {x:a[0]+(b[0]-a[0])*f, halfW:a[2]+(b[2]-a[2])*f};
+      }
+    }
+    const edge=y<=streamNodes[0][1]?streamNodes[0]:streamNodes[streamNodes.length-1];
+    return {x:edge[0], halfW:edge[2]};
+  }
+  // 判定寻路网格通行代价：0 为障碍物，>1 为倾向绕行的菜地
+  function navCellCost(c,r){
+    if(c<2||c>46||r<10||r>30)return 0;
+    const x=c*NAV_CELL+8, y=r*NAV_CELL+8;
+    const atDoor=x>=292&&x<=346&&y>=230;
+    if(x>=136&&x<=406&&y<=240&&!atDoor)return 0;
+    if((x<560&&y<=210)||(x>=560&&y<=185))return 0;
+    if(x<=145&&y<=298)return 0;
+    if(x<=72&&y>=435)return 0;
+    if(Math.abs(x-shopPos.x)<18&&y>=246&&y<=272)return 0;
+    if(Math.abs(x-mailPos.x)<12&&y>=218&&y<=236)return 0;
+    const st=streamAtY(y);
+    if(st&&Math.abs(x-st.x)<st.halfW+7&&!underBridge(x,y))return 0;
+    for(const p of plots){
+      if(Math.abs(x-p.x)<32&&Math.abs(y-p.y)<18)return 2.4;
+    }
   function foxPosition(t) {
     const index=Math.floor(t/8)%foxRoute.length, step=t%8;
     const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
