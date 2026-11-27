@@ -271,6 +271,52 @@
     for(const p of plots){
       if(Math.abs(x-p.x)<32&&Math.abs(y-p.y)<18)return 2.4;
     }
+    return 1;
+  }
+  function buildNavGrid(){
+    const grid=new Float32Array(NAV_COLS*NAV_ROWS);
+    for(let r=0;r<NAV_ROWS;r++){
+      for(let c=0;c<NAV_COLS;c++)grid[r*NAV_COLS+c]=navCellCost(c,r);
+    }
+    return grid;
+  }
+  function nearestWalkable(grid,sc,sr){
+    const startC=clamp(sc,0,NAV_COLS-1), startR=clamp(sr,0,NAV_ROWS-1);
+    if(grid[startR*NAV_COLS+startC]>0)return [startC,startR];
+    const seen=new Uint8Array(NAV_COLS*NAV_ROWS);
+    const q=[[startC,startR]];
+    seen[startR*NAV_COLS+startC]=1;
+    for(let head=0;head<q.length;head++){
+      const [c,r]=q[head];
+      for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){
+        const nc=c+dc, nr=r+dr;
+        if(nc<0||nc>=NAV_COLS||nr<0||nr>=NAV_ROWS)continue;
+        const ni=nr*NAV_COLS+nc;
+        if(seen[ni])continue;
+        if(grid[ni]>0)return [nc,nr];
+        seen[ni]=1;
+        q.push([nc,nr]);
+      }
+    }
+    return [startC,startR];
+  }
+  // 8 方向 A* 寻路，并合并共线节点以获得平滑路点
+  function findPath(grid,sx,sy,tx,ty){
+    const rawSC=Math.floor(sx/NAV_CELL), rawSR=Math.floor(sy/NAV_CELL);
+    const rawTC=clamp(Math.floor(tx/NAV_CELL),0,NAV_COLS-1), rawTR=clamp(Math.floor(ty/NAV_CELL),0,NAV_ROWS-1);
+    const goalDirectlyWalkable=grid[rawTR*NAV_COLS+rawTC]>0;
+    const [sc,sr]=nearestWalkable(grid,rawSC,rawSR);
+    const [tc,tr]=nearestWalkable(grid,rawTC,rawTR);
+    const endX=goalDirectlyWalkable?Math.round(clamp(tx,34,W-28)):tc*NAV_CELL+8;
+    const endY=goalDirectlyWalkable?Math.round(clamp(ty,168,H-20)):tr*NAV_CELL+8;
+    if(sc===tc&&sr===tr)return [[endX,endY]];
+
+    const N=NAV_COLS*NAV_ROWS, sIdx=sr*NAV_COLS+sc, gIdx=tr*NAV_COLS+tc;
+    const gScore=new Float32Array(N).fill(Infinity);
+    const fScore=new Float32Array(N).fill(Infinity);
+    const came=new Int32Array(N).fill(-1);
+    const closed=new Uint8Array(N);
+    const open=[sIdx];
   function foxPosition(t) {
     const index=Math.floor(t/8)%foxRoute.length, step=t%8;
     const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
