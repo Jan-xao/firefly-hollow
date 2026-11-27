@@ -317,6 +317,51 @@
     const came=new Int32Array(N).fill(-1);
     const closed=new Uint8Array(N);
     const open=[sIdx];
+    gScore[sIdx]=0;
+    fScore[sIdx]=Math.hypot(tc-sc,tr-sr);
+
+    while(open.length){
+      let bestPos=0;
+      for(let i=1;i<open.length;i++)if(fScore[open[i]]<fScore[open[bestPos]])bestPos=i;
+      const cur=open.splice(bestPos,1)[0];
+      if(cur===gIdx){
+        const cells=[];
+        for(let p=cur;p!==-1;p=came[p])cells.push([p%NAV_COLS,Math.floor(p/NAV_COLS)]);
+        cells.reverse();
+        const pts=[];
+        for(let i=1;i<cells.length;i++){
+          const prev=cells[i-1], now=cells[i], next=cells[i+1];
+          if(next&&now[0]-prev[0]===next[0]-now[0]&&now[1]-prev[1]===next[1]-now[1])continue;
+          pts.push([now[0]*NAV_CELL+8,now[1]*NAV_CELL+8]);
+        }
+        if(pts.length)pts[pts.length-1]=[endX,endY];
+        else pts.push([endX,endY]);
+        return pts;
+      }
+      closed[cur]=1;
+      const cc=cur%NAV_COLS, cr=Math.floor(cur/NAV_COLS);
+      for(let dr=-1;dr<=1;dr++){
+        for(let dc=-1;dc<=1;dc++){
+          if(!dc&&!dr)continue;
+          const nc=cc+dc, nr=cr+dr;
+          if(nc<0||nc>=NAV_COLS||nr<0||nr>=NAV_ROWS)continue;
+          const ni=nr*NAV_COLS+nc;
+          if(closed[ni]||grid[ni]<=0)continue;
+          if(dc&&dr&&(grid[cr*NAV_COLS+nc]<=0||grid[nr*NAV_COLS+cc]<=0))continue;
+          const stepCost=(dc&&dr?1.414:1)*grid[ni];
+          const cand=gScore[cur]+stepCost;
+          if(cand<gScore[ni]){
+            came[ni]=cur;
+            gScore[ni]=cand;
+            fScore[ni]=cand+Math.hypot(tc-nc,tr-nr);
+            if(!open.includes(ni))open.push(ni);
+          }
+        }
+      }
+    }
+    return [[endX,endY]];
+  }
+  // 预绘制像素风林间大风车塔身，与主屋瓦顶及木石配色保持一致
   function foxPosition(t) {
     const index=Math.floor(t/8)%foxRoute.length, step=t%8;
     const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
