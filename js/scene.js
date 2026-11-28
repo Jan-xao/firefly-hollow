@@ -466,6 +466,13 @@
         this.sendFoxTo(wx,wy);
       });
     }
+    sendFoxTo(wx,wy){
+      const path=findPath(this.navGrid,this.fox.x,this.fox.y,wx,wy);
+      if(!path.length)return;
+      this.foxVisit=null;
+      this.foxPos={x:this.fox.x,y:this.fox.y};
+      this.foxGoto={path,idx:0,goal:path[path.length-1],arrivedAt:0,stayDur:5.5,startedAt:performance.now()/1000};
+    }
     foxReact(plotIdx){
       const target=plots[plotIdx]; if(!target)return;
       this.foxGoto=null;
