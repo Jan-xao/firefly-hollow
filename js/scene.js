@@ -473,6 +473,13 @@
       this.foxPos={x:this.fox.x,y:this.fox.y};
       this.foxGoto={path,idx:0,goal:path[path.length-1],arrivedAt:0,stayDur:5.5,startedAt:performance.now()/1000};
     }
+    anchor(id){
+      const pos=id==="fox"?{x:this.fox.x,y:this.fox.y-27}:id==="home"?{x:311,y:162}:id==="shop"?{x:shopPos.x,y:shopPos.y-30}:id==="mail"?{x:mailPos.x,y:mailPos.y-24}:{x:plots[+id].x,y:plots[+id].y-23};
+      return {x:pos.x*this.scale+this.origin.x,y:pos.y*this.scale+this.origin.y};
+    }
+    foxAction(act,expr="normal",emote="",dur=2.4){
+      this.foxAct={act,expr,emote,start:performance.now()/1000,dur};
+    }
     foxReact(plotIdx){
       const target=plots[plotIdx]; if(!target)return;
       this.foxGoto=null;
@@ -701,6 +708,27 @@
         rot=Math.sin(u*Math.PI*4)*.06; sx=1+Math.sin(u*Math.PI)*.04; sy=1-Math.sin(u*Math.PI)*.03;
       }else if(mode==="sleep"&&!p.walking){
         const br=Math.sin(t*2.1)*.04; sx=1+br; sy=.8-br;
+      }else if(mode==="goto"&&p.walking){
+        dy=Math.floor(t*11)%2; rot=p.right?.05:-.05;
+      }else if(mode==="visit"&&!p.walking){
+        dy=Math.sin(t*8)>.2?1:0;
+      }else if(p.walking){
+        dy=Math.floor(this.foxTime*7)%2;
+      }else{
+        dy=Math.sin(t*2)>.85?1:0;
+      }
+      let expr=fa?.expr&&fa.expr!=="normal"?fa.expr:"";
+      if(!expr){
+        if(mode==="sleep")expr="sleep";
+        else if(mode==="visit")expr="happy";
+        else if(mode==="focus")expr="curious";
+        else if((t%3.6)<0.16)expr="blink";
+        else expr="normal";
+      }
+      const src=Pixel.get(expr==="normal"?"fox":"fox_"+expr)||Pixel.get("fox");
+      g.save();g.translate(p.x,p.y);
+      g.fillStyle="rgba(27,43,31,.38)";g.beginPath();g.ellipse(0,0,Math.round(12*sx),3,0,0,Math.PI*2);g.fill();
+      g.translate(0,-dy);
       if(rot)g.rotate(rot);
       g.scale(flipX?-sx:sx,sy);
       g.drawImage(src,-Math.floor(src.width/2),-src.height);
