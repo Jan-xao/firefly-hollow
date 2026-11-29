@@ -1155,6 +1155,54 @@
       if(this.foxMode==="patrol"){
         this.fox=foxPosition(this.foxTime);
         this.foxPos={x:this.fox.x,y:this.fox.y};
+      }else if(this.foxMode==="goto"){
+        const gt=this.foxGoto;
+        if(gt.arrivedAt){
+          this.fox={x:gt.goal[0],y:gt.goal[1],right:this.fox.right,walking:false};
+        }else{
+          let rem=dt*78, right=this.fox.right;
+          while(gt.idx<gt.path.length&&rem>0){
+            const [gx,gy]=gt.path[gt.idx], dx=gx-this.foxPos.x, dy=gy-this.foxPos.y, dist=Math.hypot(dx,dy);
+            if(Math.abs(dx)>0.2)right=dx>=0;
+            if(dist<=rem){
+              this.foxPos.x=gx;this.foxPos.y=gy;rem-=dist;gt.idx++;
+            }else{
+              this.foxPos.x+=dx/dist*rem;this.foxPos.y+=dy/dist*rem;rem=0;
+            }
+          }
+          const arrived=gt.idx>=gt.path.length;
+          if(arrived){
+            gt.arrivedAt=t;
+            const picks=[["hop","happy","emote_sparkle"],["sniff","curious","emote_question"],["spin","happy","emote_music"]];
+            const pick=picks[Math.floor(Math.random()*picks.length)];
+            this.foxAction(pick[0],pick[1],pick[2],2.2);
+            this.pawDust.push({x:this.foxPos.x+(right?-4:4),y:this.foxPos.y,start:t,dur:0.45});
+            if(this.pawDust.length%2===1)this.hooks.step?.();
+          }
+          this.fox={x:Math.round(this.foxPos.x),y:Math.round(this.foxPos.y),right,walking:!arrived};
+        }
+      }else{
+        const goal=this.foxMode==="visit"?{x:this.foxVisit.targetX,y:this.foxVisit.targetY}:this.foxMode==="focus"?{x:316,y:254}:{x:304,y:258};
+        const dx=goal.x-this.foxPos.x, dy=goal.y-this.foxPos.y, dist=Math.hypot(dx,dy);
+        if(dist>1.5){
+          const step=Math.min(dist,dt*48);
+          this.foxPos.x+=dx/dist*step;this.foxPos.y+=dy/dist*step;
+          this.fox={x:Math.round(this.foxPos.x),y:Math.round(this.foxPos.y),right:dx>=0,walking:true};
+        }else{
+          this.foxPos={x:goal.x,y:goal.y};
+          this.fox={x:goal.x,y:goal.y,right:this.foxMode==="visit"?true:false,walking:false};
+        }
+      }
+      if(!this.fox.walking && !this.foxAct && this.foxMode!=="sleep" && this.foxMode!=="focus" && !this.stillFox){
+        if(!this.foxIdleAt)this.foxIdleAt=t+3.2+Math.random()*2.8;
+        else if(t>=this.foxIdleAt){
+          const idles=[["sit","happy","emote_music",2.5],["stretch","sleep","emote_sparkle",2.3],["sniff","curious","emote_question",2.1],["spin","happy","emote_music",1.9],["hop","happy","emote_sparkle",1.8]];
+          const pick=idles[Math.floor(Math.random()*idles.length)];
+          this.foxAction(pick[0],pick[1],pick[2],pick[3]);
+          this.foxIdleAt=t+5.5+Math.random()*4.0;
+        }
+      }else if(this.fox.walking){
+        this.foxIdleAt=0;
       }
 
       g.drawImage(this.maps[mix.from],0,0);
