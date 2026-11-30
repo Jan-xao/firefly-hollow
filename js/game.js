@@ -644,6 +644,8 @@
       const m=Farm.MOODS[id], active=s.daily.mood===id;
       return '<button type="button" class="mood-btn '+(active?"active":"")+'" data-action="set-mood" data-mood="'+id+'" aria-pressed="'+active+'">'+m.name+'</button>';
     }).join("");
+    const playBtns=Object.entries(FOX_PLAY).map(([k,cfg])=>
+      '<button type="button" class="play-btn'+(foxPlayAct===k?" active":"")+'" data-action="fox-play" data-play="'+k+'" aria-pressed="'+(foxPlayAct===k)+'">'+cfg.label+'</button>'
     ).join("");
     return '<div class="friend-intro">'+icon(exprIcon,"friend-portrait"+(foxPlayAct?" react":""))+'<div class="item-copy"><span class="item-name">'+Farm.bond(s)+
       '</span><span class="item-detail">亲密度 '+s.affection+' / 100</span>'+track(s.affection)+'</div></div>'+
@@ -766,6 +768,26 @@
           if(scene)scene.foxAction(mAct[0],mAct[1],mAct[2],2.2);
         }
         finish(res,"heart","fox");return;
+      }
+      case "fox-next": {
+        const now=Date.now();
+        Farm.markFoxInteract(s,now);foxJustInteracted=true;foxPlayAct="";
+        foxSpeech=Farm.foxTalk(s,lastFoxLine,now);
+        lastFoxLine=foxSpeech.line;
+        foxExpr=foxSpeech.whisper?"curious":(foxSpeech.tag==="丰收提醒"||foxSpeech.tag==="刚互动过")?"happy":"normal";
+        if(s.sound)audio.chime(foxSpeech.whisper?"fox-curious":"fox-happy");
+        paintPanel();write();return;
+      }
+      case "fox-play": {
+        const cfg=FOX_PLAY[button.dataset.play];if(!cfg)return;
+        const now=Date.now();
+        foxPlayAct=button.dataset.play;foxExpr=cfg.expr;
+        foxJustInteracted=true;Farm.markFoxInteract(s,now);
+        foxSpeech={prefix:"栗栗朝你摇了摇尾巴：",line:cfg.line,tag:cfg.tag,whisper:cfg.whisper};
+        lastFoxLine=cfg.line;
+        if(scene)scene.foxAction(foxPlayAct,cfg.expr,cfg.emote,2.4);
+        if(s.sound)audio.chime(foxPlayAct==="stretch"?"fox-sleep":foxPlayAct==="blush"?"heart":"fox-happy");
+        paintPanel();write();return;
       }
       case "sell": case "buy": case "quick-buy": {
         const isSell=act==="sell", delta=isSell?crops[crop].sell:crops[crop].buy;
