@@ -14,6 +14,12 @@
   let scene, noticeTimer, panelTimer, storageOK=true, audioState="", slidingTime=false, slidingWeather=false;
   let foxSayData=null, foxSayTimer=null, foxNextTimer=null, lastAmbientLine="", lastFoxSayX=-1, lastFoxSayY=-1, foxJustInteracted=false;
   let foxExpr="normal", foxPlayAct="";
+  const FOX_PLAY={
+    hop:     { label:"开心蹦跳", expr:"happy", emote:"emote_sparkle", line:"咻——我跳得比萝卜叶子还要高！", tag:"蹦蹦跳跳", whisper:false },
+    spin:    { label:"追尾转圈", expr:"happy", emote:"emote_music",   line:"呀！差点咬到自己蓬松的尾巴尖了，嘿嘿！", tag:"转圈嬉戏", whisper:false },
+    stretch: { label:"伸个懒腰", expr:"sleep", emote:"emote_sparkle", line:"唔……前爪往前一伸，整只狐狸都舒展开啦。", tag:"慵懒伸展", whisper:false },
+    blush:   { label:"贴贴卖萌", expr:"blush", emote:"heart",         line:"脸、脸有点热热的……不过还是想靠在你身边。", tag:"害羞贴贴", whisper:false }
+  };
   let shopCart={};
   function cartEntry(id){ return shopCart[id]||(shopCart[id]={checked:false,qty:1}); }
   function cartSummary(){
@@ -247,6 +253,51 @@
     seeds:["种子袋","seedbag"], fox:["溪畔的栗栗","fox"], home:["林间小屋","lantern"], mail:["林间信箱","mail"],
     help:["游玩指南","book"], focus:["专注沙漏","timer"]
   };
+  function positionFoxSay(){
+    if(!foxSayData||!scene)return;
+    const el=$("fox-say");if(!el)return;
+    const hide=Boolean(panel||quiet||hoverId==="fox");
+    el.classList.toggle("muted-hide",hide);
+    if(hide)return;
+    const a=scene.anchor("fox");
+    const x=Math.max(122,Math.min(window.innerWidth-122,a.x));
+    const y=Math.max(106,Math.min(window.innerHeight-96,a.y-8));
+    if(Math.abs(x-lastFoxSayX)>0.5||Math.abs(y-lastFoxSayY)>0.5){
+      lastFoxSayX=x;lastFoxSayY=y;
+      el.style.left=Math.round(x)+"px";
+      el.style.top=Math.round(y)+"px";
+    }
+  }
+  function showFoxSay(payload,dur=5600){
+    const el=$("fox-say");if(!el||!payload?.line)return;
+    clearTimeout(foxSayTimer);
+    foxSayData=payload;
+    lastAmbientLine=payload.line;
+    el.classList.toggle("whisper",Boolean(payload.whisper));
+    el.innerHTML=(payload.whisper?'<span class="fox-say-tag">悄悄话</span>':"")+'<span></span>';
+    el.lastElementChild.textContent=payload.line;
+    el.hidden=false;
+    lastFoxSayX=-1;lastFoxSayY=-1;
+    positionFoxSay();
+    requestAnimationFrame(()=>el.classList.add("show"));
+    foxSayTimer=setTimeout(()=>{
+      el.classList.remove("show");
+      foxSayData=null;
+      foxSayTimer=setTimeout(()=>{if(!foxSayData)el.hidden=true;},280);
+    },dur);
+  }
+  function scheduleFoxSay(delayMs=null){
+    clearTimeout(foxNextTimer);
+    const ms=delayMs!==null?delayMs:(11500+Math.floor(Math.random()*9500));
+    foxNextTimer=setTimeout(()=>{
+      if(!panel&&!quiet&&!document.hidden){
+        sync();
+        const say=Farm.foxAmbientLine(s,Date.now(),lastAmbientLine);
+        showFoxSay(say,say.whisper?6400:5400);
+      }
+      scheduleFoxSay();
+    },ms);
+  }
   function openPanel(name,arg=null){
     sync();
     if(!panel)lastFocus=document.activeElement;
