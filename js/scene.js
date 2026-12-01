@@ -635,6 +635,72 @@
         g.restore();
       }
     }
+    drawBigWindmill(g,t,wind,windVec,effLight,drawGlowOnly=false){
+      const {x,y}=bigWindmillPos, spr=this.bigWindmillTower;
+      const topX=x-Math.floor(spr.width/2), topY=y-spr.height+2;
+      const wx=x-3, wy=topY+53;
+      if(drawGlowOnly){
+        if(effLight>0.04){
+          g.save();
+          rect(g,wx,wy,7,8,"rgba(255,214,122,"+Math.min(0.95,0.65+effLight*0.25)+")");
+          rect(g,wx+2,wy+2,3,4,"rgba(255,244,205,"+Math.min(1,0.75+effLight*0.2)+")");
+          rect(g,wx+3,wy,1,8,"#483c34");
+          rect(g,wx,wy+4,7,1,"#483c34");
+          g.globalCompositeOperation="screen";
+          glow(g,x,wy+4,16,"rgba(255,186,78,"+(0.28*effLight)+")");
+          g.restore();
+        }
+        return;
+      }
+      g.save();
+      g.fillStyle="rgba(18,32,25,.42)";
+      g.beginPath();g.ellipse(x,y+1,21,5.5,0,0,Math.PI*2);g.fill();
+      g.drawImage(spr,topX,topY);
+      // 未开灯状态窗户变暗，开灯时微亮
+      rect(g,wx,wy,7,8,effLight>0.04?"#f4c76b":"#172a33");
+      rect(g,wx+3,wy,1,8,"#483c34");
+      rect(g,wx,wy+4,7,1,"#483c34");
+      // 随风转动的大风车四叶风帆
+      const cx=x, cy=topY+29, ang=this.windmillAngle;
+      const flutterScale=Math.min(1.5,Math.abs(windVec)*0.45);
+      const bladeLen=34;
+      for(let pass=0;pass<2;pass++){
+        const isShadow=pass===0;
+        const ox=isShadow?1:0, oy=isShadow?2:0;
+        for(let i=0;i<4;i++){
+          const a=ang+i*Math.PI/2;
+          const ux=Math.cos(a), uy=Math.sin(a);
+          const px=-uy, py=ux;
+          const sway=flutterScale>0.08?Math.sin(t*13+i*1.6)*flutterScale:0;
+          const p1=[cx+ox+ux*8+px*1, cy+oy+uy*8+py*1];
+          const p2=[cx+ox+ux*32+px*(1+sway), cy+oy+uy*32+py*(1+sway)];
+          const p3=[cx+ox+ux*32+px*(7.5+sway), cy+oy+uy*32+py*(7.5+sway)];
+          const p4=[cx+ox+ux*8+px*6.5, cy+oy+uy*8+py*6.5];
+          if(isShadow){
+            poly(g,[p1,p2,p3,p4],"rgba(18,31,26,.28)");
+            continue;
+          }
+          poly(g,[p1,p2,p3,p4],"#e8d8b5");
+          line(g,p1[0],p1[1],p4[0],p4[1],"#483c34");
+          line(g,p2[0],p2[1],p3[0],p3[1],"#483c34");
+          line(g,p4[0],p4[1],p3[0],p3[1],"#70503a");
+          for(const r of [14,20,26]){
+            const rx1=cx+ux*r+px, ry1=cy+uy*r+py;
+            const rx2=cx+ux*r+px*(6.8+sway*(r/32)), ry2=cy+uy*r+py*(6.8+sway*(r/32));
+            line(g,rx1,ry1,rx2,ry2,"#966643");
+          }
+          const tx=Math.round(cx+ux*bladeLen), ty=Math.round(cy+uy*bladeLen);
+          line(g,cx,cy,tx,ty,"#483c34");
+          line(g,cx+px*0.8,cy+py*0.8,tx+px*0.8,ty+py*0.8,"#966643");
+        }
+      }
+      // 中心转轴鼓
+      rect(g,cx-3,cy-3,7,7,"#242f31");
+      rect(g,cx-2,cy-2,5,5,"#70503a");
+      rect(g,cx-1,cy-1,3,3,"#df9250");
+      rect(g,cx,cy,1,1,"#ffdb85");
+      g.restore();
+    }
     drawDecorFront(g,t,light){
       const d=this.state.decor;
       if(!d)return;
