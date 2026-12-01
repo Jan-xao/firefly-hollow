@@ -1314,6 +1314,7 @@
             const picks=[["hop","happy","emote_sparkle"],["sniff","curious","emote_question"],["spin","happy","emote_music"]];
             const pick=picks[Math.floor(Math.random()*picks.length)];
             this.foxAction(pick[0],pick[1],pick[2],2.2);
+          }else if(!this.pawDust.length||t-this.pawDust[this.pawDust.length-1].start>=0.13){
             this.pawDust.push({x:this.foxPos.x+(right?-4:4),y:this.foxPos.y,start:t,dur:0.45});
             if(this.pawDust.length%2===1)this.hooks.step?.();
           }
