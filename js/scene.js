@@ -364,6 +364,76 @@
     return [[endX,endY]];
   }
   // 预绘制像素风林间大风车塔身，与主屋瓦顶及木石配色保持一致
+  function buildBigWindmillTower(){
+    const c=buffer(48,92), g=c.getContext("2d");
+    const cx=24;
+    // 顶部风向标尖顶
+    rect(g,cx,2,1,5,"#483c34");
+    rect(g,cx-1,4,3,2,"#df9250");
+    rect(g,cx,3,1,2,"#ffdb85");
+    // 苔藓青瓦圆锥顶
+    for(let row=0;row<22;row++){
+      const y=7+row, hw=Math.round(2+row*0.74);
+      rect(g,cx-hw-1,y,hw*2+3,1,"#242f31");
+      rect(g,cx-hw,y,hw*2+1,1,"#395e56");
+      const litW=Math.max(1,Math.round(hw*0.9));
+      rect(g,cx-hw,y,litW,1,"#4d786a");
+      if(row%4===2){
+        for(let x=cx-hw+1;x<=cx+hw-1;x+=3)rect(g,x,y,2,1,"#2b4843");
+      }
+      if(row%5===1&&hw>3)rect(g,cx-hw+2,y,2,1,"#79965b");
+      if(row%6===3&&hw>5)rect(g,cx+2,y,2,1,"#526e4b");
+    }
+    // 屋檐木梁
+    rect(g,cx-18,28,37,2,"#242f31");
+    rect(g,cx-17,28,35,1,"#70503a");
+    // 米白灰泥与木架塔身
+    for(let row=0;row<39;row++){
+      const y=30+row, hw=Math.round(12+row*0.09);
+      rect(g,cx-hw-1,y,hw*2+3,1,"#483c34");
+      rect(g,cx-hw,y,hw*2+1,1,"#cab696");
+      rect(g,cx-hw,y,Math.round(hw*1.1),1,"#e9dbc0");
+      rect(g,cx+hw-2,y,3,1,"#a88e70");
+      // 垂直边柱与中柱
+      rect(g,cx-hw,y,2,1,"#70503a");
+      rect(g,cx+hw-1,y,2,1,"#5a4232");
+    }
+    // 木桁架横梁与斜撑
+    rect(g,cx-14,47,29,2,"#483c34");
+    rect(g,cx-13,47,27,1,"#70503a");
+    line(g,cx-12,31,cx-4,46,"#70503a");
+    line(g,cx+12,31,cx+4,46,"#5a4232");
+    line(g,cx-13,49,cx-4,67,"#70503a");
+    line(g,cx+13,49,cx+4,67,"#5a4232");
+    // 小观景窗外框（窗芯发光在实时渲染时控制）
+    rect(g,cx-4,52,9,10,"#483c34");
+    rect(g,cx-3,53,7,8,"#1d3138");
+    // 爬藤苔藓点缀
+    rect(g,cx-14,58,3,4,"#526e4b");
+    rect(g,cx-13,59,2,2,"#79965b");
+    rect(g,cx+11,36,3,3,"#526e4b");
+    // 底部石头基座
+    for(let row=0;row<20;row++){
+      const y=69+row, hw=Math.round(15+row*0.14);
+      rect(g,cx-hw-1,y,hw*2+3,1,"#242f31");
+      rect(g,cx-hw,y,hw*2+1,1,"#68736c");
+      rect(g,cx-hw,y,hw,1,"#848f85");
+      if(row%4===0)rect(g,cx-hw,y,hw*2+1,1,"#4f5954");
+      for(let sx=cx-hw+((row%2)*4);sx<cx+hw-1;sx+=7)rect(g,sx,y,1,3,"#483c34");
+    }
+    // 拱形木门与石阶
+    rect(g,cx-5,73,11,16,"#242f31");
+    rect(g,cx-4,74,9,15,"#8c5f3f");
+    rect(g,cx-2,74,3,15,"#a3724c");
+    rect(g,cx,74,1,15,"#584031");
+    rect(g,cx+2,81,1,2,"#ffdb85");
+    rect(g,cx-7,88,15,2,"#9aa599");
+    rect(g,cx-8,90,17,2,"#68736c");
+    // 基座草丛
+    rect(g,cx-18,86,4,3,"#526e4b");rect(g,cx-17,85,2,2,"#79965b");
+    rect(g,cx+15,86,4,3,"#526e4b");rect(g,cx+16,85,2,2,"#79965b");
+    return c;
+  }
   function foxPosition(t) {
     const index=Math.floor(t/8)%foxRoute.length, step=t%8;
     const a=foxRoute[index], b=foxRoute[(index+1)%foxRoute.length];
