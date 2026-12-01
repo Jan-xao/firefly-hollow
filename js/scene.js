@@ -3,6 +3,7 @@
   const W = 768, H = 512;
   const shopPos = { x: 510, y: 268 };
   const mailPos = { x: 414, y: 232 };
+  const bigWindmillPos = { x: 582, y: 312 };
   const mailboxSprite = Pixel.sprite([
     "...DDDDDD...",
     "..DBRRRRBD..",
@@ -271,6 +272,7 @@
     for(const p of plots){
       if(Math.abs(x-p.x)<32&&Math.abs(y-p.y)<18)return 2.4;
     }
+    if(Math.abs(x-bigWindmillPos.x)<22&&y>=bigWindmillPos.y-26&&y<=bigWindmillPos.y+8)return 0;
     return 1;
   }
   function buildNavGrid(){
