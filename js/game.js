@@ -343,6 +343,13 @@
       scheduleFoxSay(2200);
     }
   }
+  function openShopConfirm(res){
+    if(!shopConfirm || !res?.ok)return;
+    put("shop-confirm-text",res.text+"，当前剩余 "+s.coins+" 叶币。是否继续在种子铺选购？");
+    Pixel.icons(shopConfirm);
+    if(!shopConfirm.open)shopConfirm.showModal();
+    $("shop-confirm-stay")?.focus({preventScroll:true});
+  }
   function seedPanel(){
     const emptyCount=s.plots.filter(p=>!p).length;
     const isAll=seedTarget==="all";
@@ -958,6 +965,20 @@
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePanel();
+  });
+  $("shop-confirm-stay")?.addEventListener("click",()=>{
+    if(s.sound)audio.chime("click");
+    if(shopConfirm?.open)shopConfirm.close();
+  });
+  $("shop-confirm-leave")?.addEventListener("click",()=>{
+    if(shopConfirm?.open)shopConfirm.close();
+    closePanel();
+  });
+  shopConfirm?.addEventListener("cancel",e=>{e.preventDefault();shopConfirm.close();});
+  shopConfirm?.addEventListener("click",e=>{
+    if(e.target!==shopConfirm)return;
+    const r=shopConfirm.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shopConfirm.close();
   });
   document.addEventListener("keydown",e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.isComposing||panel)return;
