@@ -27,3 +27,32 @@
     async unlock() {
       const Context = window.AudioContext || window.webkitAudioContext;
       if (!Context) return false;
+      try {
+        if (!this.ctx) {
+          this.ctx = new Context();
+          const c = this.ctx;
+          // 总线限幅器避免多路环境声与音乐叠加削波
+          this.comp = c.createDynamicsCompressor();
+          this.comp.threshold.value = -14;
+          this.comp.ratio.value = 4;
+          this.comp.connect(c.destination);
+
+          this.output = c.createGain();
+          this.output.gain.value = 0;
+          this.output.connect(this.comp);
+
+          this.sfxGain = c.createGain();
+          this.sfxGain.gain.value = 0.85;
+          this.sfxGain.connect(this.output);
+
+          this.bgmGain = c.createGain();
+          this.bgmGain.gain.value = 0.28;
+          this.bgmGain.connect(this.output);
+
+          this.weatherGain = c.createGain();
+          this.weatherGain.connect(this.output);
+          this.filter = c.createBiquadFilter();
+          this.filter.type = "lowpass";
+          this.filter.Q.value = 0.35;
+          this.filter.connect(this.weatherGain);
+
