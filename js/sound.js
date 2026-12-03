@@ -113,3 +113,60 @@
             const env = Math.pow(1 - i / td.length, 1.45);
             td[i] = (tPrev * 3.2 + (Math.random() * 2 - 1) * 0.25) * env;
           }
+          this.thunderBuffer = tb;
+
+          this.nextNoteAt = c.currentTime + 0.2;
+          this.nextNatureAt = c.currentTime + 0.8;
+          this.timer = setInterval(() => this.scheduler(), 220);
+        }
+        await this.ctx.resume();
+        this.applyState();
+        return this.ctx.state === "running";
+      } catch {
+        return false;
+      }
+    }
+    set(on, weather, params = null, opts = null) {
+      this.enabled = Boolean(on);
+      this.weather = weather || "rain";
+      this.params = params;
+      if (opts) {
+        this.night = Boolean(opts.night);
+        this.lightsOn = opts.lightsOn !== false;
+      }
+      this.applyState();
+    }
+    applyState() {
+      if (!this.ctx) return;
+      const c = this.ctx, t = c.currentTime;
+      const active = this.enabled && !document.hidden;
+      this.output.gain.setTargetAtTime(active ? 0.62 : 0, t, 0.12);
+      const profiles = {
+        typhoon: [0.64, 2600], heavy_rain: [0.60, 4800], thunder: [0.62, 4400], hail: [0.54, 5200],
+        blizzard: [0.46, 1850], rain: [0.44, 4100], snow: [0.16, 720], mist: [0.18, 820],
+        overcast: [0.16, 900], cloudy: [0.14, 1020], clear: [0.12, 1180], rainbow: [0.13, 1220]
+      };
+      let [gain, freq] = profiles[this.weather] || [0.14, 1000];
+      let wMag = 0.25;
+      const params = this.params;
+      if (params && typeof params === "object") {
+        const amtRaw = params.intensity ?? params.density ?? params.gloom ?? params.sunshower ?? params.cloudCover;
+        if (amtRaw !== undefined) {
+          const amtScale = 0.48 + (amtRaw / 100) * 0.82;
+          gain = Math.min(0.8, Math.max(0.08, gain * amtScale));
+          freq = Math.min(6200, Math.max(460, freq * (0.75 + (amtRaw / 100) * 0.45)));
+        }
+        const windRaw = params.wind ?? params.breeze;
+        if (windRaw !== undefined) {
+          wMag = Math.abs(windRaw) / 100;
+          gain = Math.min(0.84, gain + wMag * 0.14);
+          freq = Math.min(6500, freq + wMag * 750);
+        }
+      }
+      this.weatherGain.gain.setTargetAtTime(gain, t, 0.35);
+      this.filter.frequency.setTargetAtTime(freq, t, 0.35);
+      const windLevel = Math.max(0.015, wMag * (["typhoon", "blizzard"].includes(this.weather) ? 0.24 : 0.11));
+      this.windGain.gain.setTargetAtTime(windLevel, t, 0.4);
+      this.windFilter.frequency.setTargetAtTime(240 + wMag * 380, t, 0.4);
+      this.streamGain.gain.setTargetAtTime(["rain", "heavy_rain", "thunder", "typhoon"].includes(this.weather) ? 0.17 : 0.13, t, 0.4);
+      this.bgmGain.gain.setTargetAtTime(this.lightsOn === false ? 0.2 : 0.27, t, 0.4);
