@@ -170,3 +170,60 @@
       this.windFilter.frequency.setTargetAtTime(240 + wMag * 380, t, 0.4);
       this.streamGain.gain.setTargetAtTime(["rain", "heavy_rain", "thunder", "typhoon"].includes(this.weather) ? 0.17 : 0.13, t, 0.4);
       this.bgmGain.gain.setTargetAtTime(this.lightsOn === false ? 0.2 : 0.27, t, 0.4);
+      if (active && this.nextNoteAt < t) this.nextNoteAt = t + 0.1;
+      if (active && this.nextNatureAt < t) this.nextNatureAt = t + 0.4;
+    }
+    scheduler() {
+      if (!this.ready() || !this.enabled || document.hidden) return;
+      const c = this.ctx, now = c.currentTime;
+      // 温和的五声调林间木琴/八音盒循环背景乐
+      while (this.nextNoteAt < now + 0.45) {
+        this.scheduleBgmBeat(this.nextNoteAt);
+        this.nextNoteAt += 0.62;
+      }
+      // 随机自然点缀（鸟鸣、虫吟、水滴、风铃）
+      if (now >= this.nextNatureAt) {
+        this.playNatureAccent(now + 0.05);
+        const fast = ["rain", "heavy_rain", "thunder", "hail"].includes(this.weather);
+        this.nextNatureAt = now + (fast ? 0.8 + Math.random() * 1.4 : 2.2 + Math.random() * 3.4);
+      }
+      // 溪水滤频微微摆动，更显流水生机
+      this.streamFilter.frequency.setTargetAtTime(610 + Math.sin(now * 0.7) * 140, now, 0.25);
+    }
+    scheduleBgmBeat(at) {
+      const phrase = MELODY_PHRASES[this.phraseIdx];
+      const hz = phrase[this.stepIdx];
+      const warmMul = this.lightsOn === false ? 0.85 : 1;
+      if (this.stepIdx === 0) {
+        const root = BASS_ROOTS[this.phraseIdx];
+        this.toneOn(this.bgmGain, root, at, 1.9, 0.075, "sine");
+        this.toneOn(this.bgmGain, root * 1.5, at + 0.03, 1.5, 0.035, "sine");
+      }
+      if (hz > 0) {
+        const pitch = this.night && !this.lightsOn ? hz * 0.5 : hz;
+        this.toneOn(this.bgmGain, pitch, at, 0.92, 0.085 * warmMul, "triangle");
+        this.toneOn(this.bgmGain, pitch * 2, at, 0.38, 0.018 * warmMul, "sine");
+      }
+      this.stepIdx++;
+      if (this.stepIdx >= phrase.length) {
+        this.stepIdx = 0;
+        this.phraseIdx = (this.phraseIdx + 1) % MELODY_PHRASES.length;
+      }
+    }
+    playNatureAccent(at) {
+      const w = this.weather;
+      if (w === "rain" || w === "heavy_rain" || w === "thunder") {
+        const hz = 920 + Math.random() * 980;
+        this.toneOn(this.weatherGain, hz, at, 0.075, 0.028, "sine", hz * 1.32);
+        return;
+      }
+      if (w === "hail") {
+        const hz = 1600 + Math.random() * 1100;
+        this.toneOn(this.weatherGain, hz, at, 0.04, 0.032, "triangle", hz * 0.72);
+        return;
+      }
+      if (this.night || this.lightsOn === false) {
+        // 夜晚细碎温柔的草丛虫鸣
+        for (let i = 0; i < 3; i++) {
+          this.toneOn(this.sfxGain, 3700 + (i % 2) * 180, at + i * 0.06, 0.032, 0.012, "sine");
+        }
