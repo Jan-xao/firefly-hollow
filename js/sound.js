@@ -227,5 +227,37 @@
         for (let i = 0; i < 3; i++) {
           this.toneOn(this.sfxGain, 3700 + (i % 2) * 180, at + i * 0.06, 0.032, 0.012, "sine");
         }
+        return;
+      }
+      if (w === "clear" || w === "cloudy" || w === "rainbow") {
+        // 清晨/白昼林间鸟鸣
+        const base = 1850 + Math.random() * 650;
+        this.toneOn(this.sfxGain, base, at, 0.09, 0.03, "sine", base * 1.28);
+        this.toneOn(this.sfxGain, base * 1.18, at + 0.13, 0.11, 0.028, "sine", base * 0.92);
+      }
+    }
+    thunder() {
+      if (!this.ready() || !this.thunderBuffer || !this.enabled || document.hidden) return;
+      const c = this.ctx, at = c.currentTime;
+      const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain();
+      src.buffer = this.thunderBuffer;
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(340, at);
+      lp.frequency.exponentialRampToValueAtTime(95, at + 1.35);
+      g.gain.setValueAtTime(0.01, at);
+      g.gain.linearRampToValueAtTime(0.45, at + 0.08);
+      g.gain.exponentialRampToValueAtTime(0.001, at + 1.4);
+      src.connect(lp); lp.connect(g); g.connect(this.sfxGain);
+      src.start(at);
+      src.onended = () => { src.disconnect(); lp.disconnect(); g.disconnect(); };
+    }
+    toneOn(bus, hz, at, dur, peak, type = "sine", slideTo = 0) {
+      const c = this.ctx, osc = c.createOscillator(), env = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(Math.max(40, hz), at);
+      if (slideTo > 0) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), at + dur);
+      env.gain.setValueAtTime(0.0001, at);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), at + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
   window.WoodlandAudio = WoodlandAudio;
 })();
