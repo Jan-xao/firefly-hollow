@@ -227,3 +227,5 @@
         for (let i = 0; i < 3; i++) {
           this.toneOn(this.sfxGain, 3700 + (i % 2) * 180, at + i * 0.06, 0.032, 0.012, "sine");
         }
+  window.WoodlandAudio = WoodlandAudio;
+})();
