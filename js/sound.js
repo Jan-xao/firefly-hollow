@@ -259,5 +259,36 @@
       env.gain.setValueAtTime(0.0001, at);
       env.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), at + 0.012);
       env.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      osc.connect(env); env.connect(bus);
+      osc.start(at); osc.stop(at + dur + 0.025);
+      osc.onended = () => { osc.disconnect(); env.disconnect(); };
+    }
+    tone(hz, delay, dur, peak, type = "sine", slideTo = 0) {
+      if (!this.ctx) return;
+      this.toneOn(this.sfxGain, hz, this.ctx.currentTime + delay, dur, peak, type, slideTo);
+    }
+    chime(kind, meta = null) {
+      if (!this.ready() || !this.enabled || document.hidden) return;
+      const c = this.ctx, at = c.currentTime;
+      if (kind === "walk") {
+        if (!this.stepBuffer) return;
+        const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain();
+        src.buffer = this.stepBuffer; lp.type = "lowpass"; lp.frequency.value = 650; g.gain.value = 0.036;
+        src.connect(lp); lp.connect(g); g.connect(this.sfxGain); src.start(at);
+        src.onended = () => { src.disconnect(); lp.disconnect(); g.disconnect(); };
+        return;
+      }
+      if (kind === "click") {
+        this.tone(680, 0, 0.045, 0.036, "triangle", 520);
+        return;
+      }
+      if (kind === "open") {
+        this.tone(440, 0, 0.09, 0.045, "triangle", 587);
+        this.tone(659, 0.04, 0.14, 0.045, "sine");
+        return;
+      }
+      if (kind === "close") {
+        this.tone(523, 0, 0.1, 0.04, "sine", 392);
+        return;
   window.WoodlandAudio = WoodlandAudio;
 })();
