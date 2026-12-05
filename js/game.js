@@ -980,12 +980,36 @@
     const r=shopConfirm.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shopConfirm.close();
   });
+  async function toggleSoundButton(){
+    sync();
+    if(!s.sound){
+      if(!(await audio.unlock())){feedback({ok:false,text:"此浏览器暂时无法播放声音。"});return;}
+      sync();s.sound=true;s.soundTouched=true;audioState="";renderHud();write();
+      audio.chime("open");return;
+    }
+    if(!audio.ready()){
+      if(!(await audio.unlock())){feedback({ok:false,text:"此浏览器暂时无法播放声音。"});return;}
+      audioState="";renderHud();audio.chime("open");
+      feedback({ok:true,icon:"sound",text:"已激活林间配乐与环境声。"});return;
+    }
+    s.sound=false;s.soundTouched=true;audioState="";renderHud();write();
+  }
+  $("sound").addEventListener("click",toggleSoundButton);
+  function restoreSound(e){
+    if(e?.target?.closest?.("#sound"))return;
+    if(s.sound && !audio.ready()){
+      audio.unlock().then(ok=>{if(ok){audioState="";renderHud();}});
+    }
+  }
+  document.addEventListener("pointerdown",restoreSound);
+  document.addEventListener("keydown",restoreSound);
   document.addEventListener("keydown",e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.isComposing||panel)return;
     const key=e.key.toLowerCase();
     if(quiet){if(key==="v"||key==="escape"){e.preventDefault();toggleQuiet();}else if(key==="l"){e.preventDefault();toggleLights();}else if(key==="m"){e.preventDefault();toggleSoundButton();}return;}
     if("12".includes(key)&&key.length===1){e.preventDefault();chooseTool(toolNames[Number(key)-1]);return;}
     if(key==="l"){e.preventDefault();toggleLights();return;}
+    if(key==="m"){e.preventDefault();toggleSoundButton();return;}
     if(key==="v"){toggleQuiet();return;}
     const target={b:"bag",s:"shop",j:"journal",t:"sky",h:"help",f:"focus"}[key];
     if(target){e.preventDefault();openPanel(target);}
