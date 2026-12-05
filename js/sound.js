@@ -290,5 +290,67 @@
       if (kind === "close") {
         this.tone(523, 0, 0.1, 0.04, "sine", 392);
         return;
+      }
+      if (kind === "lights") {
+        this.tone(587, 0, 0.08, 0.05, "triangle", 440);
+        this.tone(784, 0.05, 0.24, 0.055, "sine");
+        return;
+      }
+      if (kind === "error") {
+        this.tone(240, 0, 0.08, 0.06, "triangle", 190);
+        this.tone(190, 0.075, 0.1, 0.055, "triangle", 160);
+        return;
+      }
+      if (kind === "fox-happy") {
+        this.tone(660, 0, 0.08, 0.06, "sine", 880);
+        this.tone(880, 0.07, 0.13, 0.06, "sine", 1046);
+        return;
+      }
+      if (kind === "fox-curious") {
+        this.tone(580, 0, 0.14, 0.055, "sine", 860);
+        return;
+      }
+      if (kind === "fox-sleep") {
+        this.tone(460, 0, 0.18, 0.045, "sine", 340);
+        return;
+      }
+      if (kind === "plant") {
+        if (this.soilBuffer) {
+          const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain();
+          src.buffer = this.soilBuffer; lp.type = "lowpass"; lp.frequency.value = 920; g.gain.value = 0.11;
+          src.connect(lp); lp.connect(g); g.connect(this.sfxGain); src.start(at);
+          src.onended = () => { src.disconnect(); lp.disconnect(); g.disconnect(); };
+        }
+        this.tone(587, 0.02, 0.15, 0.075, "triangle", 440);
+        return;
+      }
+      if (kind === "water") {
+        this.tone(420, 0, 0.12, 0.095, "sine", 780);
+        this.tone(580, 0.075, 0.15, 0.09, "sine", 980);
+        return;
+      }
+      if (kind === "dew") {
+        [659, 988, 1318, 1568].forEach((hz, i) => this.tone(hz, i * 0.065, 0.42, 0.08));
+        return;
+      }
+      if (kind === "harvest") {
+        this.tone(480, 0, 0.11, 0.08, "sine", 820);
+        const notes = meta?.rare ? [659, 880, 1046, 1318, 1568] : [659, 880, 988, 1318];
+        notes.forEach((hz, i) => this.tone(hz, 0.04 + i * 0.055, 0.36, 0.09));
+        return;
+      }
+      if (kind === "quest") {
+        [523, 659, 784, 1046].forEach((hz, i) => this.tone(hz, i * 0.08, 0.44, 0.09, "triangle"));
+        return;
+      }
+      if (kind === "coin") {
+        this.tone(988, 0, 0.12, 0.08, "triangle");
+        this.tone(1319, 0.065, 0.24, 0.09, "triangle");
+        return;
+      }
+      const notes = kind === "heart" ? [659, 784, 988] : [659];
+      notes.forEach((hz, i) => this.tone(hz, i * 0.08, 0.32, 0.095));
+    }
+  }
   window.WoodlandAudio = WoodlandAudio;
 })();
